@@ -1,19 +1,19 @@
 ---
 name: review-pr
-description: Review of a GitHub pull request (one GPT Sol seat; a council only when the PR touches auth or database migrations) in the PR-body format of the `pr` skill (Summary, Evidence, Merge Danger, linked issues) plus MoSCoW findings, shown in the session and optionally posted as a PR review. Use when the user says "review PR", gives a PR number or URL to review, or wants feedback on a PR without fixing it.
+description: Review of a GitHub pull request (one GPT 6.2 Sol seat, or GPT 6.2 Astra for UI, as sol-loop says) in the PR-body format of the `pr` skill (Summary, Evidence, Merge Danger, linked issues) plus MoSCoW findings, shown in the session and optionally posted as a PR review. Use when the user says "review PR", gives a PR number or URL to review, or wants feedback on a PR without fixing it.
 ---
 
 # review-pr
 
 Review one pull request without fixing it. Verify its claims (evidence,
-merge danger, closed issues) instead of trusting them, pick the review
-depth with the council gate, sort findings into MoSCoW, and show the result
+merge danger, closed issues) instead of trusting them, rate the merge
+danger, sort findings into MoSCoW, and show the result
 in the session. Post to the PR only if the user says so.
 
 Single sources, used as written:
 
-- `~/.agents/skills/sol-loop/SKILL.md`: seats and one-way doors ("Modes"),
-  hot spots (step 2), seat briefs (step 3).
+- `~/.agents/skills/sol-loop/SKILL.md`: seat, models and one-way doors
+  ("Modes"), the brief (step 2).
 - `~/.agents/skills/sol-loop/rubric.md`: lenses, evidence rule, finding
   format.
 - The `pr` skill: the repo's `.claude/skills/pr/SKILL.md` if present, else
@@ -50,21 +50,7 @@ spec for the seats.
 **Claims.** Copy the PR body's Evidence and Merge Danger sections as the
 author's claims. Missing sections are claims of "none".
 
-## 2. Council gate, merge danger and depth
-
-**Council gate.** The council is expensive. Run it only when the PR
-touches either of these; otherwise run one Sol seat:
-
-- **Auth:** authentication or authorization code or config: login,
-  sessions, tokens or JWTs, identity providers (OAuth, OIDC, Cognito,
-  Entra), API keys and shared secrets, permission or role checks,
-  policies, tenant guards and RLS.
-- **Database migrations:** any migration file or schema change: an EF or
-  other ORM migration, a `.sql` migration or runner script, a model
-  snapshot, or a DbContext model change that needs a migration.
-
-Check the changed file paths and the diff content; a path name alone is
-not enough. Name the files that open the gate, or say "gate closed".
+## 2. Merge danger and depth
 
 Rate the merge yourself from the diff, before the seats run:
 
@@ -78,14 +64,11 @@ Depth follows the rating; apply every row that matches:
 
 | Rating | Depth |
 | --- | --- |
-| gate closed | sol-loop default: one Sol seat (Astra for a UI diff; models per sol-loop "Modes"), high effort, no hot spots, no blast seat |
-| gate open | council: Sol (or Astra), Sonnet, Grok, plus ≤3 Haiku hot spots |
-| gate open and one-way door | ≤5 Haiku hot spots; name the one fact the merge is safe because of, and prove it by running code (blast-radius steps 2 and 5) |
-| gate open and wide or public blast | add a blast seat (`claude-sonnet-5.5`) |
+| any | one review seat per sol-loop "Modes" (Sol, or Astra for a UI diff), high effort; tell it where the risk is |
+| one-way door | name the one fact the merge is safe because of, and prove it by running code (blast-radius steps 2 and 5) |
+| wide or public blast | add a blast seat on `gpt-6.2-sol`, high effort |
 
-With the gate closed, still rate door and blast radius for the report and
-tell Sol where the risk is. Say the gate, rating and depth in one line
-before you start the seats.
+Say the rating and depth in one line before you start the seats.
 
 ## 3. Verify the evidence
 
@@ -97,8 +80,7 @@ result), _not reproduced_ (command and what happened instead) or _not run_
 
 ## 4. Seats
 
-Gate open: find hot spots as `sol-loop` step 2 says, up to the cap from
-step 2 here. Gate closed: skip hot spots. Start all seats in one response with the `sol-loop` step 3 briefs. Set
+Start all seats in one response; the review seat uses the `sol-loop` step 2 brief. Set
 `Repo:` to the worktree, use `git diff <base> <headRefOid>`, put the issue
 criteria in `Spec:`, and add:
 
@@ -121,11 +103,11 @@ likely and how bad, and what you cleared.
 ```
 
 Wait for each completion notice and read each result once. Report a failed
-seat in the output; a seat runs only on its own model.
+seat in the output; a seat runs only on its listed model.
 
 ## 5. Triage
 
-Drop findings with no concrete case. Merge duplicates under the first id.
+Drop findings with no concrete case. Merge duplicates across seats under the first id.
 Check each finding against the code yourself; you, not the seat, set the
 group:
 
@@ -185,17 +167,16 @@ and its proof, when step 2 asked for one>
 
 ## Seats
 
-| Seat | Score |
+| Seat | Verdict |
 | --- | --- |
-| GPT Sol | 7/10 |
-| Claude Sonnet | 8/10 |
-| Grok | no score |
+| GPT Sol (or GPT Astra) | CHANGES |
+| Blast (GPT Sol) | <safety fact proven or unproven> |
 
 Not checked: <one line, if any>
 ```
 
 Number findings across groups, so the user can say "post 1 and 3". Skip
-empty groups. With the gate closed, the Seats table has only GPT Sol. Write `no score` where a seat gave none; never invent one.
+empty groups. List only the seats that ran.
 
 ## 7. Post, if asked
 
