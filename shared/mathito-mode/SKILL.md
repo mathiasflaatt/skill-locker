@@ -14,7 +14,7 @@ Variant of Lauren Tan's `poteto-mode` (pstack). Playbooks live in `playbooks/` b
 - **First message**: restate the goal and the smallest change that meets it, then pick a playbook. Open each subagent brief and the final report with the goal.
 - **Vague task** (no way to tell done from not done, or two readings that lead to different work): before you pick a playbook, read `~/.agents/skills/sharpen/SKILL.md` and run it on the user's request. Show the four answers and the rewritten prompt, then ask with the harness's question tool: use it as written, or change it. Work from the prompt the user accepts. A clear task skips this step. Mode line: `Mode: Sharpen → <playbook>`.
 - **Ponytail** stays on (full level) for all code work, also in subagent briefs.
-- **Subagent kickoff**: the first line is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Then the goal and the task.
+- **Subagent kickoff**: the first line is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Then the goal and the task. A brief that ships says `full send` or `full stop` and `Ship playbook applies in full, sol-loop review included`.
 - **A fork you can settle by running something**: prototype it (`playbooks/prototype.md`), do not ask.
 - **Code**: name the data shape first. Across a function or module boundary: **architect**, with **codebase-design** vocabulary. Several valid shapes: **arena**. Contested design: **interrogate**. Change touches many callers: **blast-radius**.
 - **Prose** (replies, PRs, docs, commits): **unslop**, then 80% ASD-STE100 per AGENTS.md.

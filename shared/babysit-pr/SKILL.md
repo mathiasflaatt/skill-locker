@@ -39,6 +39,7 @@ command. It ends on its own.
 
 - **Only the session that owns the PR waits on it.** A delegated subagent (a
   reviewer, a Sol round) never starts `pr-wait`.
+  This rule covers waiting only; it never skips a review step.
 - **An exit is news, not a merge decision.** Check the merge gate yourself.
 
 Start it again after you push, after you handle an exit 1, and after a resume.

@@ -26,7 +26,7 @@ Full stop never merges: no merge, no auto-merge, no merge queue, no push to the 
 
 ## Step 0: confirm the target
 
-**Full send always asks first**, with the harness's question tool (see "Asking the user"). The question shows the user's words quoted and the mode you heard; the target (PR link or "new PR", `head-branch → base-branch`, and whether the base is the default branch or another PR's branch); and what each mode does on that base, heard mode first: full send "merges into `<base>` by `<merge method>`", full stop "PR stays open and unmerged; `<base>` is unchanged". Run the mode and target the user picks. No answer: full stop.
+**Full send always asks first**, with the harness's question tool (see "Asking the user"). The question shows the user's words quoted and the mode you heard; the target (PR link or "new PR", `head-branch → base-branch`, and whether the base is the default branch or another PR's branch); and what each mode does on that base, heard mode first: full send "merges into `<base>` by `<merge method>`", full stop "PR stays open and unmerged; `<base>` is unchanged". Run the mode and target the user picks. No answer: full stop. A worker whose kickoff says the operator confirmed the mode and names `head → base` has its answer: quote it in the first update. Any other kickoff: ask.
 
 **Full stop skips the question** when all of these are true; otherwise ask as above:
 
@@ -42,9 +42,9 @@ When you skip it, put the target (`head → base`, PR link) in your first update
 
 1. **Finish the change.** Ponytail (full) stays on until step 7, also in every implementer brief. Smallest change that meets the goal; fix the case that happened. On the default branch: branch first.
 2. **Prove it.** Proof for every change. See "Proof".
-3. **Review** with **sol-loop** against the branch base. Fix real findings in one implementer subagent. Loop until Sol approves.
+3. **Review** with **sol-loop** against the branch base. Fix real findings in one implementer subagent. Loop until Sol approves. **Hard gate:** no merge, and no "ready to merge" verdict, without Sol's APPROVE on the final diff, whatever a kickoff lists. If sol-loop cannot run, stop and ask.
 4. **PR** with **pr**, rebased on the latest default branch, ready for review (not draft). One line in the body says how you proved the change.
-5. **Babysit** with **babysit-pr**: one `pr-wait` under Monitor. Fix real findings and CI failures, and prove each fix before you push it.
+5. **Babysit** with **babysit-pr**: one `pr-wait` under Monitor. Fix real findings and CI failures, and prove each fix before you push it. A mathito-mode worker skips this step only; steps 3 and 6 still run.
 6. **Gate.** Check the merge gate on the latest commit. Proof and review must cover the final diff; recheck behavior changes and real conflict fixes first. Fetch the base and read the live PR: head, base, checks, reviews, mergeability; open, not draft, not set to merge without the user. If someone else merged it, report that.
    - Full send: merge by the repo's method (check allowed methods and recent merged PRs). With a merge queue or auto-merge, stay until GitHub reports it merged. Never `--admin` or another bypass.
    - Full stop: leave it open. The verdict is **ready to merge** (gate passes), **waiting for required approval** (only human approval remains; confirm that is the real blocker), or **blocked** (what blocks it, what you tried, what is needed).
@@ -68,6 +68,7 @@ No way to prove a change means no full confidence: ask the user.
 All true on the latest commit:
 
 - Proof covers every change in the diff.
+- Sol (Astra for UI) approved the final diff in step 3.
 - Required checks are green.
 - Review bots have finished, and each finding is fixed or dismissed with a written reason. Automated "needs human review" requests can be ignored when you have high confidence.
 - No human review still requests changes.

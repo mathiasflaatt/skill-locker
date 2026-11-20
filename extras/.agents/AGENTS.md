@@ -25,7 +25,7 @@ Prefer `edit`. Script (`sed`/python) OK for many-place/many-file changes; fail o
 A lead that coordinates workers across turns (implement-spec, a swarm, fix rounds) is _event-driven_: it acts on a message, then ends its turn. T3 delivers queued messages, from workers and from the user, only between runs. A run that stays open never sees them, and a user steer that breaks into it cancels the native subagents running inside it.
 
 - One lead owns the whole run and launches every worker itself. No separate orchestrator layer.
-- Start each worker that outlives the current turn as a top-level thread: `t3_thread_launch` with `message` set (no `message` makes an idle thread), the lead's thread id in the brief, and the order to report with `t3_thread_send`. Use native subagents only for work the lead waits for in the same turn.
+- Start each worker that outlives the current turn as a top-level thread: `t3_thread_launch` with `message` set (no `message` makes an idle thread), the lead's thread id in the brief, and the order to report with `t3_thread_send`. A brief that ships says `Ship playbook applies in full, sol-loop review included`. Use native subagents only for work the lead waits for in the same turn.
 - After you launch or send, end the turn. Anything that holds the run open blocks the queue: an attached shell, `sleep`, a wait or poll loop, `t3_thread_wait`, running background subagents.
 - Recurring status: `schedule_task` on this thread, `everyMs`. Delete it when the run ends.
 - On every wake, `t3_queue list` first and handle each queued report before new work.
