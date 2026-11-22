@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Review of a GitHub pull request (one GPT 6.2 Sol seat, or GPT 6.2 Astra for UI, as sol-loop says) in the PR-body format of the `pr` skill (Summary, Evidence, Merge Danger, linked issues) plus MoSCoW findings, shown in the session and optionally posted as a PR review. Use when the user says "review PR", gives a PR number or URL to review, or wants feedback on a PR without fixing it.
+description: Review of a GitHub pull request (the sol-loop seats: GPT 6.2 Sol or GPT 6.1 Astra for major UI, plus Gemini 4 Neon) in the PR-body format of the `pr` skill (Summary, Evidence, Merge Danger, linked issues) plus MoSCoW findings, shown in the session and optionally posted as a PR review. Use when the user says "review PR", gives a PR number or URL to review, or wants feedback on a PR without fixing it.
 ---
 
 # review-pr
@@ -64,9 +64,9 @@ Depth follows the rating; apply every row that matches:
 
 | Rating | Depth |
 | --- | --- |
-| any | one review seat per sol-loop "Modes" (Sol, or Astra for a UI diff), high effort; tell it where the risk is |
+| any | the two review seats per sol-loop "Modes" (Sol — or Astra at <=medium effort only for important, significant UI — plus Neon); tell them where the risk is |
 | one-way door | name the one fact the merge is safe because of, and prove it by running code (blast-radius steps 2 and 5) |
-| wide or public blast | add a blast seat on `gpt-6.2-sol`, high effort |
+| wide or public blast | add a blast seat on `gpt-6.2-sol`, matching parent agent effort |
 
 Say the rating and depth in one line before you start the seats.
 
@@ -80,7 +80,7 @@ result), _not reproduced_ (command and what happened instead) or _not run_
 
 ## 4. Seats
 
-Start all seats in one response; the review seat uses the `sol-loop` step 2 brief. Set
+Start all seats in one response; each review seat uses the `sol-loop` step 2 brief. Set
 `Repo:` to the worktree, use `git diff <base> <headRefOid>`, put the issue
 criteria in `Spec:`, and add:
 
@@ -170,6 +170,7 @@ and its proof, when step 2 asked for one>
 | Seat | Verdict |
 | --- | --- |
 | GPT Sol (or GPT Astra) | CHANGES |
+| Gemini Neon | APPROVE |
 | Blast (GPT Sol) | <safety fact proven or unproven> |
 
 Not checked: <one line, if any>
