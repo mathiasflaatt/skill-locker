@@ -33,7 +33,7 @@ Extras are agent files that are not skills. A machine uses an extra only when th
 | `.copilot/hooks/no-main-merge.json` | Copilot registration for the `no-main-merge` hook. |
 | `.copilot/agents/designer.agent.md` | `designer` custom agent (Copilot). |
 | `.claude/agents/designer.agent.md` | The same agent for Claude Code (a link in the repo to the Copilot file). |
-| `.agents/agent-skills/designer/` | Private skills for `designer`: [impeccable](https://github.com/pbakaus/impeccable), Apache-2.0. |
+| `.agents/agent-skills/designer/` | Private skills for `designer`: [impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) and the design skills from [jakubkrehel/skills](https://github.com/jakubkrehel/skills) (MIT). |
 
 ### Agent-only skills
 

@@ -58,6 +58,7 @@ Most skills in this repo are copies of work by other authors. Each copy keeps it
 | `grill-with-docs` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | no |
 | `mathito-mode` (variant of `poteto-mode`, routed to the skills in this repo; `principles/` from the `principle-*` skills, `playbooks/swarm.md` from `swarm`) | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills) | MIT | yes (`principles/` no) |
 | `impeccable` (designer agent) | Paul Bakaus | [pbakaus/impeccable](https://github.com/pbakaus/impeccable/tree/main/.agents/skills/impeccable) | Apache-2.0 | no |
+| `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`, `break`, `build-design`, `explain-interface`, `interface-review`, `state-machine`, `variant` (designer agent) | Jakub Krehel | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | MIT | no |
 
 ## My own work (MIT, see `LICENSE`)
 
@@ -69,4 +70,4 @@ Most skills in this repo are copies of work by other authors. Each copy keeps it
 - `shared/review-pr/` (built on `sol-loop` and the tstack `council` skill by Theo Browne)
 - `machines/*/` skills
 - `extras/.agents/AGENTS.md`, `extras/.agents/hooks/`, `extras/.agents/lavish/` (house style for the Lavish skill by Kun Chen)
-- `extras/.copilot/agents/designer.agent.md` (uses impeccable and Matt Pocock's `prototype` skill)
+- `extras/.copilot/agents/designer.agent.md` (uses impeccable, Jakub Krehel's interfaces skills and Matt Pocock's `prototype` skill)
