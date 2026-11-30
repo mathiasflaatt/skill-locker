@@ -59,9 +59,11 @@ SKILL_LOCKER_PROTECTED_REPOS="my-org/my-repo:main"
 SKILL_LOCKER_SSH_TARGET="me@my-host"
 # PR authors whose reviews use the Linus Torvalds voice (linus-review skill).
 SKILL_LOCKER_LINUS_AUTHORS="some-login other-login"
+# Most Aspire stacks that agents may run at once on this machine (unset: no cap).
+SKILL_LOCKER_ASPIRE_MAX=2
 ```
 
-The `no-main-merge` hook does nothing when `SKILL_LOCKER_PROTECTED_REPOS` is empty. Machine skills read `SKILL_LOCKER_SSH_TARGET`.
+The `no-main-merge` hook does nothing when `SKILL_LOCKER_PROTECTED_REPOS` is empty. Machine skills read `SKILL_LOCKER_SSH_TARGET`. `~/.agents/bin/aspire-stacks` prints `SKILL_LOCKER_ASPIRE_MAX` with the live stacks, and `aspire-stacks prune` stops stale ones.
 
 If you remove a path from a machine's `extras` list, `link` removes the link. It does not restore the backup.
 

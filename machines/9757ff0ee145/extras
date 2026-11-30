@@ -5,3 +5,4 @@
 .agents/agent-skills/designer
 .copilot/agents/designer.agent.md
 .claude/agents/designer.agent.md
+.agents/bin

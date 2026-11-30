@@ -18,7 +18,7 @@ Prefer `edit`. Script (`sed`/python) OK for many-place/many-file changes; fail o
 - Integrate each reviewed slice through a merger subagent: it merges into the integration branch, resolves conflicts, runs the verify gate, and reports the merge commit. Run one merger at a time.
 - For a full ownership handoff, use the `handoff` skill. Use the Orca CLI only when the user asks for Orca; load `orca-cli` first and follow its guide.
 - Set `model` on every subagent spawn to the newest version of the chosen model family in the tool's model list (for example `gpt-6-luna`, not `gpt-5.6-luna`). The harness default for `explore` is an older version, so an omitted `model` does not give the newest version.
-- When `SKILL_LOCKER_ASPIRE_MAX` in `~/.config/skill-locker/local.env` is a positive integer, at most that many agents may run the Aspire stack (`aspire start`, Docker/startup tests) at once. Queue further Aspire-running slices. Agents doing only build/unit tests may run alongside. When the variable is unset, do not add a cap.
+- When `SKILL_LOCKER_ASPIRE_MAX` in `~/.config/skill-locker/local.env` is a positive integer, at most that many agents may run the Aspire stack (`aspire start`, Docker/startup tests) at once. Queue further Aspire-running slices. Agents doing only build/unit tests may run alongside. When the variable is unset, do not add a cap. Before you start a stack, run `~/.agents/bin/aspire-stacks prune`: it stops stacks whose checkout is removed or whose branch is deleted on origin, and prints the stacks still live with branch and age. Count those against the cap; at the cap, name them when you ask the user.
 
 # Leading long runs in T3 Code
 

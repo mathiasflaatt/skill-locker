@@ -1,0 +1,59 @@
+#!/usr/bin/env node
+// aspire-stacks [prune]: list running Aspire AppHosts with checkout, branch and age.
+// A stack is stale when its checkout is removed or its branch was deleted on origin.
+// prune stops the stale ones. The cap is SKILL_LOCKER_ASPIRE_MAX in ~/.config/skill-locker/local.env.
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { homedir } from 'node:os';
+
+const run = (cmd, argv) => { try { return execFileSync(cmd, argv, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
+
+function cap() {
+  const env = join(homedir(), '.config/skill-locker/local.env');
+  const m = existsSync(env) && readFileSync(env, 'utf8').match(/^SKILL_LOCKER_ASPIRE_MAX="?(\d+)"?/m);
+  return m ? Number(m[1]) : undefined;
+}
+
+// ps etime is [[dd-]hh:]mm:ss.
+function ageHours(pid) {
+  const etime = run('ps', ['-o', 'etime=', '-p', String(pid)]);
+  if (!etime) return undefined;
+  const [d, rest] = etime.includes('-') ? etime.split('-') : ['0', etime];
+  const [s = 0, m = 0, h = 0] = rest.split(':').map(Number).reverse();
+  return Math.round((Number(d) * 24 + h + m / 60 + s / 3600) * 10) / 10;
+}
+
+function stacks() {
+  const raw = run('aspire', ['ps', '--format', 'Json', '--non-interactive']);
+  const hosts = raw.includes('[') ? JSON.parse(raw.slice(raw.indexOf('['))) : [];
+  const fetched = new Set();
+  return hosts.map((h) => {
+    const s = { appHost: h.appHostPath, pid: h.appHostPid, cliPid: h.cliPid, ageHours: ageHours(h.appHostPid) };
+    const dir = dirname(h.appHostPath);
+    if (!existsSync(dir)) return { ...s, stale: 'checkout removed' };
+    s.checkout = run('git', ['-C', dir, 'rev-parse', '--show-toplevel']);
+    s.branch = run('git', ['-C', dir, 'branch', '--show-current']) || undefined;
+    const common = run('git', ['-C', dir, 'rev-parse', '--git-common-dir']);
+    if (s.branch && common && !fetched.has(common)) { run('git', ['-C', dir, 'fetch', '--prune', '--quiet', 'origin']); fetched.add(common); }
+    const track = s.branch && run('git', ['-C', dir, 'for-each-ref', '--format=%(upstream:track)', `refs/heads/${s.branch}`]);
+    return track === '[gone]' ? { ...s, stale: 'branch deleted on origin' } : s;
+  });
+}
+
+function stop(s) {
+  if (existsSync(s.appHost)) {
+    try { execFileSync('aspire', ['stop', '--apphost', s.appHost, '--non-interactive'], { stdio: 'ignore' }); return; } catch { /* fall back to the pids */ }
+  }
+  for (const pid of [s.pid, s.cliPid].filter(Boolean)) {
+    if (!/AppHost|aspire/i.test(run('ps', ['-o', 'command=', '-p', String(pid)]))) continue; // pid gone or reused
+    try { process.kill(pid, 'SIGTERM'); } catch { /* already gone */ }
+  }
+}
+
+const all = stacks();
+const stale = all.filter((s) => s.stale);
+if (process.argv[2] === 'prune') stale.forEach(stop);
+const live = all.length - (process.argv[2] === 'prune' ? stale.length : 0);
+process.stdout.write(`${JSON.stringify({ cap: cap() ?? null, live, stacks: all, stopped: process.argv[2] === 'prune' ? stale : undefined,
+  hint: process.argv[2] !== 'prune' && stale.length ? 'aspire-stacks prune stops the stale ones.' : undefined }, null, 2)}\n`);
