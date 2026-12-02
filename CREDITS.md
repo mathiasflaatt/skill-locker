@@ -1,6 +1,6 @@
 # Credits
 
-Most skills in this repo are copies of work by other authors. Each copy keeps its upstream `LICENSE` file in its own folder (and `NOTICE.md` for impeccable). The root [`LICENSE`](LICENSE) covers only my own work, listed at the end.
+Most skills in this repo are copies of work by other authors. Each copy keeps its upstream `LICENSE` file in its own folder. The root [`LICENSE`](LICENSE) covers only my own work, listed at the end.
 
 "Changed" means the copy here is different from the upstream version: I edited it, or upstream changed after I copied it. Go to the upstream repo for the current version.
 
@@ -57,7 +57,7 @@ Most skills in this repo are copies of work by other authors. Each copy keeps it
 | `explaining-visually` | Andreas Rødland | [rodlandA/claude-workflow-kit](https://github.com/rodlandA/claude-workflow-kit/tree/main/skills/explaining-visually) | MIT | no |
 | `grill-with-docs` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | no |
 | `mathito-mode` (variant of `poteto-mode`, routed to the skills in this repo; `principles/` from the `principle-*` skills, `playbooks/swarm.md` from `swarm`) | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills) | MIT | yes (`principles/` no) |
-| `impeccable` (designer agent) | Paul Bakaus | [pbakaus/impeccable](https://github.com/pbakaus/impeccable/tree/main/.agents/skills/impeccable) | Apache-2.0 | no |
+| `hallmark` (designer agent) | Together AI | [Nutlope/hallmark](https://github.com/Nutlope/hallmark/tree/main/skills/hallmark) | MIT | no |
 | `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`, `break`, `build-design`, `explain-interface`, `interface-review`, `state-machine`, `variant` (designer agent) | Jakub Krehel | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | MIT | no |
 
 ## My own work (MIT, see `LICENSE`)
@@ -70,4 +70,4 @@ Most skills in this repo are copies of work by other authors. Each copy keeps it
 - `shared/review-pr/` (built on `sol-loop` and the tstack `council` skill by Theo Browne)
 - `machines/*/` skills
 - `extras/.agents/AGENTS.md`, `extras/.agents/hooks/`, `extras/.agents/lavish/` (house style for the Lavish skill by Kun Chen)
-- `extras/.copilot/agents/designer.agent.md` (uses impeccable, Jakub Krehel's interfaces skills and Matt Pocock's `prototype` skill)
+- `extras/.copilot/agents/designer.agent.md` (uses hallmark, Jakub Krehel's interfaces skills and Matt Pocock's `prototype` skill)

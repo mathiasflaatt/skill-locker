@@ -33,11 +33,11 @@ Extras are agent files that are not skills. A machine uses an extra only when th
 | `.copilot/hooks/no-main-merge.json` | Copilot registration for the `no-main-merge` hook. |
 | `.copilot/agents/designer.agent.md` | `designer` custom agent (Copilot). |
 | `.claude/agents/designer.agent.md` | The same agent for Claude Code (a link in the repo to the Copilot file). |
-| `.agents/agent-skills/designer/` | Private skills for `designer`: [impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) and the design skills from [jakubkrehel/skills](https://github.com/jakubkrehel/skills) (MIT). |
+| `.agents/agent-skills/designer/` | Private skills for `designer`: [hallmark](https://github.com/Nutlope/hallmark) (MIT) and the design skills from [jakubkrehel/skills](https://github.com/jakubkrehel/skills) (MIT). |
 
 ### Agent-only skills
 
-A skill that only one custom agent uses goes in `extras/.agents/agent-skills/<agent>/<skill>/`. No agent scans that folder, so the skill stays out of the default skill list. The agent file tells the agent to read the skill's `SKILL.md` by path. impeccable downloads its engine to `~/.impeccable/` on first run.
+A skill that only one custom agent uses goes in `extras/.agents/agent-skills/<agent>/<skill>/`. No agent scans that folder, so the skill stays out of the default skill list. The agent file tells the agent to read the skill's `SKILL.md` by path.
 
 Each agent reads `AGENTS.md` through a per-machine link, so make these links on a new machine:
 

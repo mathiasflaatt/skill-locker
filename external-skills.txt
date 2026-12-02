@@ -20,11 +20,15 @@ typescript-best-practices
 
 # Bold terms in copied skills that are not skill names.
 0-1
+atmospheric
 breadth-first
 code-first
 comp-first
+editorial
 model-invoked
+modern-minimal
 no-ops
 one-shot
+playful
 red-capable
 user-invoked
