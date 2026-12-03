@@ -1,6 +1,6 @@
 ---
 name: sol-loop
-description: Review a change in a loop until approved, running two whole-diff reviewers in parallel: GPT 6.2 Sol (or GPT 6.1 Astra at <=medium effort only for important, significant UI changes) alongside Gemini 4 Neon. Use when the user says "sol loop", asks to review and fix their own branch, PR, or work in progress, or asks for a review report on local changes. For feedback on a PR without fixing it, use review-pr.
+description: 'Review a change in a loop until approved, running two whole-diff reviewers in parallel: GPT 6.2 Sol (or GPT 6.1 Astra at <=medium effort only for important, significant UI changes) alongside Gemini 4 Neon. Use when the user says "sol loop", asks to review and fix their own branch, PR, or work in progress, or asks for a review report on local changes. For feedback on a PR without fixing it, use review-pr.'
 ---
 
 # sol-loop

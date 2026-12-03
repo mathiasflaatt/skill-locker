@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Review of a GitHub pull request (the sol-loop seats: GPT 6.2 Sol or GPT 6.1 Astra for major UI, plus Gemini 4 Neon) in the PR-body format of the `pr` skill (Summary, Evidence, Merge Danger, linked issues) plus MoSCoW findings, shown in the session and optionally posted as a PR review. Use when the user says "review PR", gives a PR number or URL to review, or wants feedback on a PR without fixing it.
+description: 'Review of a GitHub pull request (the sol-loop seats: GPT 6.2 Sol or GPT 6.1 Astra for major UI, plus Gemini 4 Neon) in the PR-body format of the `pr` skill (Summary, Evidence, Merge Danger, linked issues) plus MoSCoW findings, shown in the session and optionally posted as a PR review. Use when the user says "review PR", gives a PR number or URL to review, or wants feedback on a PR without fixing it.'
 ---
 
 # review-pr
