@@ -1,13 +1,13 @@
 ---
 name: sol-loop
-description: 'Review a change in a loop until approved, running two whole-diff reviewers in parallel: GPT 6.2 Sol (or GPT 6.1 Astra at <=medium effort only for important, significant UI changes) alongside Gemini 4 Neon. Use when the user says "sol loop", asks to review and fix their own branch, PR, or work in progress, or asks for a review report on local changes. For feedback on a PR without fixing it, use review-pr.'
+description: 'Review a change in a loop until approved, running two whole-diff reviewers in parallel: GPT 6.2 Sol alongside Gemini 4 Neon. Use when the user says "sol loop", asks to review and fix their own branch, PR, or work in progress, or asks for a review report on local changes. For feedback on a PR without fixing it, use review-pr.'
 ---
 
 # sol-loop
 
 Review a change in rounds and fix between rounds, until both reviewers
-approve. Each round runs two whole-diff seats in parallel: **Sol** (or
-**Astra** only for important, significant UI changes) alongside **Neon**.
+approve. Each round runs two whole-diff seats in parallel: **Sol**
+alongside **Neon**.
 These are the only reviewers.
 
 Make the smallest changes that satisfy the reviewers. Fight scope creep,
@@ -32,27 +32,12 @@ format of `rubric.md`.
 Seats and models (two per round, run in parallel):
 
 - **Sol** (seat id `S`, `gpt-6.2-sol`, matching parent agent effort):
-  default whole-diff seat. Use Sol for every diff unless it meets the
-  Astra bar below — including backend-heavy diffs with small UI wiring,
-  copy/label edits, minor style or spacing tweaks, and isolated
-  single-component fixes.
-- **Astra** (seat id `S`, `gpt-6.1-astra`, `reasoning_effort: "medium"`,
-  never higher than `medium`): replaces Sol only when **both** hold:
-  1. **Important UI change:** alters user-facing layout, navigation,
-     interaction flows, visual design, or complex components/views/screens.
-  2. **Significant amount:** UI changes make up a substantial part of the
-     diff (multiple components/views or a major screen/flow rewrite, not a
-     few small hunks).
-  When in doubt, use Sol.
+  whole-diff seat for every diff, UI included.
 - **Neon** (seat id `N`, `gemini-4-neon`, matching parent agent effort):
-  second whole-diff seat. Runs in parallel alongside Sol or Astra in both
-  scenarios.
+  second whole-diff seat, in parallel with Sol.
 
-Use these exact model ids. If `gpt-6.1-astra` is absent from the tool's
-model list, fall back to `gpt-6.2-astra` at `reasoning_effort: "medium"`
-(never higher) and note the fallback in the report; if no Astra model is
-available, fall back to Sol and say so. If Sol or Neon is missing, stop
-and report it as a blocker.
+Use these exact model ids. If Sol or Neon is missing, stop and report it
+as a blocker.
 
 ## Budget
 
@@ -104,10 +89,9 @@ Gather for the brief:
 
 Start both seats (`S` and `N`) in one response with the `task` tool:
 `agent_type: "code-review"`, `mode: "background"`, `model` set per seat.
-For **Sol** and **Neon**, match the parent agent's reasoning effort (omit
+Match the parent agent's reasoning effort (omit
 `reasoning_effort` to inherit it, or pass the parent's effort capped at
-what the model accepts). For **Astra**, always pass
-`reasoning_effort: "medium"` (never higher than `medium`). Elsewhere
+what the model accepts). Elsewhere
 (Claude Code, Codex, an Orca terminal), use native subagents on the same
 models. Save each `agent_id`. Record model and effort only if exposed.
 
@@ -116,7 +100,7 @@ notice, then read each result once (`read_agent`). Timeout, error, or no
 reply is not approval. On a failed seat: cancel, verify stop, restart that
 seat with the ledger.
 
-Brief (use `<id>` = `S` for Sol/Astra, `N` for Neon):
+Brief (use `<id>` = `S` for Sol, `N` for Neon):
 
 ```
 Review only. Do not edit, commit, push, comment on PRs, or start subagents.

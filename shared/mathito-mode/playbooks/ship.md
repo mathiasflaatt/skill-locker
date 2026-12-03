@@ -68,7 +68,7 @@ No way to prove a change means no full confidence: ask the user.
 All true on the latest commit:
 
 - Proof covers every change in the diff.
-- The sol-loop reviewers (Sol or Astra, plus Neon) approved the final diff in step 3.
+- The sol-loop reviewers (Sol and Neon) approved the final diff in step 3.
 - Required checks are green.
 - Review bots have finished, and each finding is fixed or dismissed with a written reason. Automated "needs human review" requests can be ignored when you have high confidence.
 - No human review still requests changes.
