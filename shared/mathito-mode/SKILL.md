@@ -29,7 +29,7 @@ Pick the skills that match the stack in front of you. Load only what the task to
 
 | Work | Skills |
 |---|---|
-| Planning, design, scope | `playbooks/plan.md` (also `/planning`): routes to **grill-with-docs**, **to-spec**, a multi-PR plan or **wayfinder**, all on **explaining-visually** |
+| Planning, design, scope | `playbooks/plan.md` (also `/planning`): routes to **grill-with-docs**, **to-spec**, a multi-PR plan or **wayfinder**, all on one **lavish** page |
 | Huge or unclear change | **figure-it-out** |
 | Parallel coverage, race, audit | `playbooks/swarm.md` |
 | Bug, crash, regression, slow path | `playbooks/bug-fix.md`: **diagnosing-bugs**, **tdd** |
