@@ -35,6 +35,7 @@ Pick the skills that match the stack in front of you. Load only what the task to
 | Bug, crash, regression, slow path | `playbooks/bug-fix.md`: **diagnosing-bugs**, **tdd** |
 | New behavior | `playbooks/feature.md`: **architect**, **tdd**, **implement-spec** for a written spec |
 | Structure only | `playbooks/refactoring.md`: **improve-codebase-architecture**, **fix-architecture-issues** |
+| Backlog refinement, Jira grooming, sprint readiness | `playbooks/backlog-refinement.md`: **jira** |
 | "How / why does X work" | `playbooks/investigation.md`: **how**, **why**, **research** |
 | Domain words, ADRs, glossary | **domain-modeling** |
 | UI | **frontend-design**, or the `designer` agent; check it in the built-in browser or the iOS Simulator |

@@ -59,7 +59,7 @@ Most skills in this repo are copies of work by other authors. Each copy keeps it
 | `mathito-mode` (variant of `poteto-mode`, routed to the skills in this repo; `principles/` from the `principle-*` skills, `playbooks/swarm.md` from `swarm`) | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills) | MIT | yes (`principles/` no) |
 | `hallmark` (designer agent) | Together AI | [Nutlope/hallmark](https://github.com/Nutlope/hallmark/tree/main/skills/hallmark) | MIT | no |
 | `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`, `break`, `build-design`, `explain-interface`, `interface-review`, `state-machine`, `variant` (designer agent) | Jakub Krehel | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | MIT | no |
-| `pm` (machine skill, backlog refinement) | Adil Ali | [a53ali/ai-dev](https://github.com/a53ali/ai-dev/tree/main/skills/manager/backlog-refinement) | MIT | yes |
+| `mathito-mode/playbooks/backlog-refinement.md` (license in `mathito-mode/LICENSE-ai-dev`) | Adil Ali | [a53ali/ai-dev](https://github.com/a53ali/ai-dev/tree/main/skills/manager/backlog-refinement) | MIT | yes |
 
 ## My own work (MIT, see `LICENSE`)
 
