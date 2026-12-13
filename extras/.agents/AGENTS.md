@@ -31,8 +31,10 @@ One lead launches all workers directly. Native subagents finish within the turn.
 
 Verify machine claims with commands first.
 
-# Feedback loops use Lavish
+# Reports and interactive planning
 
-For plans, interviews, brainstorming and decisions, read `~/.agents/skills/planning/lavish.md`. Follow repo question order. Read `~/.agents/lavish/GUIDE.md` first (`example.html` nearby). Copy `~/.agents/lavish/paper.css` into the artifact folder and link `href="paper.css"` instead of CDN styles, except for app mockups matching their UI.
+In T3 Code, show HTML reports, comparisons, charts and read-only plans inline. Check self-contained HTML with `html_preview`, then show it with `html_render`. No server or browser tab. If unavailable, link the HTML file or report in chat.
+
+Use Lavish only for interactive planning where user answers shape the plan. Read `~/.agents/skills/planning/lavish.md` and `~/.agents/lavish/GUIDE.md`. Follow repo question order. Copy `~/.agents/lavish/paper.css` into the artifact folder and link `href="paper.css"` except for app mockups matching their UI.
 
 Keep one HTML artifact and live session per topic. Share the printed link with `SKILL_LOCKER_LINK_NOTE` from `~/.config/skill-locker/local.env` if set. Collect answers via `lavish-axi poll`; revise in place and announce rounds via `lavish-axi poll <file> --agent-reply "…"`.

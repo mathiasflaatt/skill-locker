@@ -2,7 +2,7 @@
 
 Request: $ARGUMENTS
 
-For explicit `/planning lavish`, build the requested HTML file; if empty, infer the subject from context.
+Only use this workflow to collect decisions that shape a plan. For reports, comparisons and read-only plans, follow AGENTS.md "Reports and interactive planning" instead.
 
 First consult the current CLI, not cached instructions. Always prefix commands (including suggested follow-ups) with `npx -y lavish-axi`:
 

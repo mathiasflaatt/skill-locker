@@ -27,7 +27,7 @@ Shared task families can match requests automatically. Call a family directly to
 
 | Entry | Modes |
 |---|---|
-| `planning` | Grill an idea, scope a plan, write a spec, slice tickets, map decisions, present Lavish feedback or visual walkthroughs |
+| `planning` | Grill an idea, scope a plan, write a spec, slice tickets, map decisions or run visual walkthroughs. T3 Code shows reports inline. Lavish is only for interactive planning. |
 | `investigate` | Explain how, trace why, rephrase the last answer |
 | `codebase-design` | Design interfaces, sketch architecture, scan or implement findings |
 | `implement` | Test-driven development, current-branch ticket or coordinated integration |

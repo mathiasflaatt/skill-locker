@@ -1,6 +1,6 @@
 ## Walkthroughs only
 
-Keep annotations in the walkthrough. For a plan or decision session, use [Lavish](lavish.md) rather than opening a second feedback surface.
+Keep annotations in the walkthrough. Use [Lavish](lavish.md) only for interactive planning. Show ordinary HTML reports inline in T3 Code.
 
 `SERVE` means `node ~/.agents/skills/planning/scripts/serve.mjs`, run from repo root for code links. **First** handle unanswered comments on your topic from `SERVE --pending`. Exit 2 here or watching means missing folder/page: pass `--dir` (worktrees have distinct names).
 

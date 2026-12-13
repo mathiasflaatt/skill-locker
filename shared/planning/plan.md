@@ -6,7 +6,7 @@
 
 One or two files with an obvious approach: give a short plan and wait for approval before switching to Feature or Bug fix.
 
-Otherwise size the scope, then ask the user to pick the route as the first `.question` form on the Lavish page (section 2), not with the harness's question tool. Your recommendation is the `rec` option, and each option has one line on why it fits or not:
+If the route is clear, use it directly. Present a read-only plan inline. Only when the user needs to choose a route, make that the first `.question` on the interactive planning page. Mark your recommendation `rec` and explain each option in one line:
 
 | Route | Scope | Output |
 |---|---|---|
@@ -19,7 +19,7 @@ Routes chain: a loose idea runs grilling in docs mode first, then the route its 
 
 ## 2. Rules for every route
 
-- **Lavish.** Read [Lavish](lavish.md) and follow AGENTS.md "Feedback loops use Lavish": one artifact file per topic (`.lavish/<topic>.html`), styled with `paper.css`, laid out by `~/.agents/lavish/GUIDE.md` (Plan mode; grill rounds use the Grill mode). Give the session link. Each route shows its work there, not in chat:
+- **Interactive planning only.** When user answers shape the plan, read [Lavish](lavish.md) and follow AGENTS.md "Reports and interactive planning". Keep one page per topic (`.lavish/<topic>.html`) for the questions and supporting context:
   - grilling (docs mode): each grill question is a `.question` form, recommended answer marked `rec`; decisions and new glossary terms move into **Settled so far** as they settle.
   - to-spec: the spec as a page (what changes and why, today versus after, steps, where in the code) before you publish it.
   - Multi-PR plan: section 3.

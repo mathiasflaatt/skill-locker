@@ -10,7 +10,7 @@ Apply the **deletion test** to each suspect: prefer opportunities where deletion
 
 ## 2. Show candidates
 
-Use [HTML-REPORT.md](HTML-REPORT.md) for scaffold, diagrams and styling. Write one self-contained `<tmpdir>/architecture-review-<timestamp>.html` outside the repo (`$TMPDIR`, fallback `/tmp`; Windows `%TEMP%`). Use Tailwind via CDN and Mermaid via CDN for graphs and sequences; handcraft CSS/SVG for editorial views like cross-sections.
+Use [HTML-REPORT.md](HTML-REPORT.md) for content and diagrams. In T3 Code use inline CSS and SVG instead of the CDN scaffold. Otherwise write `<tmpdir>/architecture-review-<timestamp>.html` outside the repo (`$TMPDIR`, fallback `/tmp`; Windows `%TEMP%`).
 
 Give each candidate a card:
 
@@ -19,7 +19,7 @@ Give each candidate a card:
 - Locality, leverage and test improvements.
 - Badge: `Strong`, `Worth exploring` or `Speculative`.
 
-End with **Top recommendation** and why. Open via Linux `xdg-open`, macOS `open` or Windows `start`. Give absolute path and ask: “Which of these would you like to explore?”
+End with **Top recommendation** and why. Show the report inline in T3 Code per AGENTS.md "Reports and interactive planning"; otherwise give the absolute path. Ask which candidate to explore.
 
 ## 3. Grill the selection
 
