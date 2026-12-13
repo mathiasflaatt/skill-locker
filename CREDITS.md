@@ -32,7 +32,7 @@ Most skills in this repo are copies of work by other authors. Each copy keeps it
 | `planning/to-spec.md` (from `to-spec`) | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec) | MIT | yes |
 | `planning/to-tickets.md` (from `to-tickets`) | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-tickets) | MIT | yes |
 | `mathito-mode/playbooks/triage.md` (from `triage`) | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/triage) | MIT | yes |
-| `investigate/wait-what.md` (from `wait-what`) | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) | MIT | yes |
+| `wait-what` and `investigate/wait-what.md` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/wait-what) | MIT | yes |
 | `planning/wayfinder.md` (from `wayfinder`) | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/wayfinder) | MIT | yes |
 | `wizard` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/wizard) | MIT | yes |
 | `writing-for-agents` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) | MIT | yes |

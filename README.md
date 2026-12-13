@@ -23,7 +23,7 @@ If a skill is in both `shared/` and `machines/<host>/`, that machine uses its ow
 
 ## Shared task families
 
-Each shared skill can match a request automatically. Call it directly to select a mode. Only the matching workflow is read; the old mode names are no longer separate commands.
+Shared task families can match requests automatically. Call a family directly to select a mode. `/wait-what` is a manual shortcut for `investigate`'s rephrase mode.
 
 | Entry | Modes |
 |---|---|
