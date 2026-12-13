@@ -1,6 +1,6 @@
 ---
 name: investigate
-description: Explain how code works, where it belongs, why decisions were made, or rephrase the last answer. For active failures use diagnosing-bugs.
+description: Explain how code works, where it belongs, why decisions were made, or rephrase the last answer. For active failures use Mathito’s bug-fix playbook.
 ---
 
 Read only the relevant instructions. Keep the investigation read-only.
@@ -9,4 +9,4 @@ Read only the relevant instructions. Keep the investigation read-only.
 - Runtime flow, ownership or layering: [how](how.md).
 - Motivation, history, thresholds or postmortems: [why](why.md).
 
-For both, trace behavior first and separate observed facts from inferred motives. Use `explaining-visually` only for requested visual walkthroughs.
+For both, trace behavior first and separate observed facts from inferred motives. Use [planning’s walkthrough](../planning/explaining-visually.md) only for requested visual walkthroughs.

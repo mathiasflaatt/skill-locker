@@ -6,6 +6,6 @@ Use `~/.agents/skills/pr/modernize.md` against intended base and architecture. S
 
 Independently verify original failure and real workflows within repo rules and permissions; mocks alone won't suffice.
 
-Requested PR: `pr`, then `babysit-pr`; reply via `~/.agents/skills/pr/leaving-pr-comments.md`.
+Requested PR: `pr`, then [PR monitoring](../mathito-mode/playbooks/babysit-pr.md); reply via `~/.agents/skills/pr/leaving-pr-comments.md`.
 
 Report inheritance, changes, verification, gaps, credits and pending decisions.

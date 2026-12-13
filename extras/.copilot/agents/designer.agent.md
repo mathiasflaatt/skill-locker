@@ -37,7 +37,7 @@ hallmark is the design authority. If another design skill loads, hallmark wins w
 ## Steps
 
 1. **Load hallmark.** Read its `SKILL.md` in full. Your invocation counts as naming Hallmark, so its `redesign` and `audit` verbs apply to existing designs. Do its pre-flight (step 0) before you ask anything.
-2. **Pick the path.**
+2. **Pick the path.** Before any UI build or redesign, follow `~/.agents/skills/prototype/SKILL.md` and `UI.md`. Validate a disposable preview first, including for small edits and supplied designs. Reuse the same validated preview when implementing.
    - **Explore** ("what could this look like?", options before a commitment): read the prototype `SKILL.md` and `UI.md`. prototype decides the structure (throwaway location and naming, one-command run, in-memory state, variant switcher, capture on a branch). hallmark decides the look: deal one theme per variant with `scripts/theme.mjs deal`, so each variant is a distinct material.
      For one component rather than a screen, use `variant` instead; for its states, `state-machine`; to stress test it, `break`.
    - **Build or redesign** a real surface: new work follows hallmark's Flow; an existing surface follows `references/redesign.md` (`redesign <target>`). A small change to an existing design is not a hallmark run: make it in the project's own system. From a Figma file or design image, use `build-design`. Load the `better-*` skill for each domain you touch (type, color, layout, motion…).

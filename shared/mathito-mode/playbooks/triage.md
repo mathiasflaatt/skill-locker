@@ -1,7 +1,4 @@
----
-name: triage
-description: Triage incoming issues or external PRs into verified, actionable briefs.
----
+### Triage
 
 Start **every** posted issue or comment with:
 
@@ -37,7 +34,7 @@ When configured, include only external PRs in discovery and mark lines `[issue]`
 2. Explore using glossary terms and respect ADRs. Search by domain concept for existing behavior; report where you looked. Surface relevant rejections from not-planned issues and ADRs.
 3. Summarize relevant code and recommend category and state with reasons (`wontfix` if implemented). Wait for direction.
 4. Before grilling, reproduce reported bug steps. For PRs check out the diff and run relevant tests or commands. Report confirmation with code path, failure or insufficient detail (favor `needs-info`).
-5. If underspecified, invoke `grilling` via Skill. Refine terms in rounds, updating `GLOSSARY.md` and ADRs as decisions land.
+5. If underspecified, follow [grilling](../../planning/grilling.md) in docs mode. Refine terms in rounds, updating `GLOSSARY.md` and ADRs as decisions land.
 6. Apply the outcome:
    - `ready-for-agent`: Post an [agent brief](AGENT-BRIEF.md) for AFK implementation or the next diff action.
    - `ready-for-human`: Same brief, explaining why implementation needs a human. For PRs this means ready for human merge.

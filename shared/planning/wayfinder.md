@@ -42,9 +42,9 @@ The **frontier** consists of open, unassigned children whose blockers are all cl
 
 AFK means the agent works alone. HITL requires live human participation. Never answer for the human.
 
-- `grilling` (HITL, default): Always invoke `grilling` via Skill for the decision conversation.
+- `grilling` (HITL, default): Always follow [grilling](grilling.md) for the decision conversation.
 - `prototype` (HITL): When appearance or behavior is unclear, invoke `prototype` via Skill. Make a cheap artifact (outline, stub, UI or logic) for the human to react to. Link it from the ticket.
-- `research` (AFK): When a decision needs facts outside the working directory, dispatch a subagent to invoke `research` via Skill. Investigate documentation, third-party APIs or knowledge bases. Capture findings on a throwaway `research/<name>` branch and put a context pointer on the ticket.
+- `research` (AFK): When a decision needs facts outside the working directory, dispatch a subagent to follow `~/.agents/skills/mathito-mode/playbooks/research.md`. Investigate documentation, third-party APIs or knowledge bases. Capture findings on a throwaway `research/<name>` branch and put a context pointer on the ticket.
 - `task` (AFK or HITL): Only for work blocking a decision, such as provisioning access to evaluate a service. It must unblock discussion rather than deliver the destination. Do it independently where possible; otherwise give the human a precise checklist. Resolve only once complete. Record actions and facts later tickets need, such as credential locations, URLs or row counts.
 
 ## Fog of war
@@ -59,7 +59,7 @@ The destination fixes scope. Classify each unknown by whether you can **phrase**
 
 Given a loose idea:
 
-1. Invoke `grilling` via Skill to name the destination before making tickets.
+1. Follow [grilling](grilling.md) to name the destination before making tickets.
 2. Grill again breadth-first across the whole effort. Identify outstanding decisions and immediate starting points. If no fog remains and one session suffices, stop and ask how to proceed.
 3. Create the map with Destination, Notes, initial fog and an empty decision index.
 4. Create all currently specifiable tickets, then wire blocking edges. Leave imprecise questions in the fog.
@@ -72,7 +72,7 @@ Given a map URL or number:
 
 1. Load the map once and orient to Destination. Invoke the skills named in Notes via Skill. Fetch related or closed ticket bodies only as needed.
 2. Take the named ticket if supplied; otherwise choose the first frontier ticket in order yourself. Claim it before starting.
-3. Resolve it according to type. When uncertain invoke `grilling` via Skill.
+3. Resolve it according to type. When uncertain follow [grilling](grilling.md).
 4. If outside scope, follow the scope rule instead. Otherwise post the answer as a **resolution comment**, link assets rather than pasting them, close the ticket and append its linked gist to Decisions so far.
 5. Reassess the map. Create newly visible tickets and wire dependencies, removing graduated fog from Not yet specified. Close newly excluded tickets under the scope rule. Update or delete invalidated tickets.
 

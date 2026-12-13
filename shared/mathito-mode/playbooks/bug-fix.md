@@ -2,11 +2,8 @@
 
 **You own the diagnosis and the verdict. Delegate the fix.**
 
-1. Load **diagnosing-bugs**. Reproduce it yourself on the real surface (app, simulator, browser, CLI). Ask the user only when no surface you control reaches it, and say why.
-2. Binary-search the cause: list hypotheses, cut the most problem space per pass, get runtime evidence. Use **investigate** (why) for regression history. Confirm the mechanism before you fix.
-3. Fix crosses a function boundary: **codebase-design** (architect mode) first. Delegate the fix with a tight scope.
-4. Verify on the same surface: the original repro passes. Wrong surface or inconclusive is not a pass.
-5. With a cheap test path, the failing test lands before the fix (**tdd**).
-6. Run `ship.md` when the user wants a PR.
+1. Follow [diagnosis](diagnosing-bugs.md) phases 1–4 on the real surface. Use **investigate** (why) for regression history. For diagnosis only, remove probes and report without applying a fix.
+2. For fixes crossing a function boundary use **codebase-design** (architect mode). Delegate a tightly scoped fix with the repro. Follow diagnosis phases 5–6 and [TDD](../../implement/tdd.md): fail before fixing, then rerun the original repro. For UI changes use **prototype** first.
+3. Run `ship.md` when the user wants a PR.
 
 **Reply:** what broke, root cause, fix, failing-then-passing repro output.

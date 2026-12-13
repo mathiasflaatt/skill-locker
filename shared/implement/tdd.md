@@ -1,8 +1,3 @@
----
-name: tdd
-description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
----
-
 Apply these rules before and during every red → green cycle. Read `GLOSSARY.md` if present for test and interface vocabulary. Respect local ADRs.
 
 ## Agree the seams

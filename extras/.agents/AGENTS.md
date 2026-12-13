@@ -1,12 +1,16 @@
 # Writing and edits
 
-Report tersely, even at grammar's expense. Use 80% ASD-STE100 for prose; project terminology (`GLOSSARY-MAP.md`, `GLOSSARY.md`, `CONTEXT.md`) wins.
+Always choose the smallest complete solution. Read `~/.agents/skills/mathito-mode/ponytail.md` once per session and apply it throughout.
+
+Apply `~/.agents/skills/mathito-mode/unslop.md` to every text output, including replies, docs, tickets and commits. Write concise, complete sentences in 80% ASD-STE100; project terminology (`GLOSSARY-MAP.md`, `GLOSSARY.md`, `CONTEXT.md`) wins.
+
+Before building or changing UI, use **prototype**. Validate the design before production edits. Reuse an existing validated prototype for the same change.
 
 Prefer `edit`. Bulk scripts must fail on missing matches. Inspect `git diff`.
 
 # Subagent delegation
 
-Use native background subagents (`task`/`Agent`) and completion notifications except for T3 leads below. Select the newest listed version of each chosen model family explicitly. Use `handoff` for ownership transfers; load `orca-cli` only for requested Orca work.
+Use native background subagents (`task`/`Agent`) and completion notifications except for T3 leads below. Select the newest listed version of each chosen model family explicitly. Use `handoff` for ownership transfers.
 
 Give parallel implementers separate `git worktree add` checkouts by absolute path. Review committed diffs. Serialize merger subagents: merge each reviewed slice into integration, resolve conflicts, verify and report merge SHA.
 
@@ -29,6 +33,6 @@ Verify machine claims with commands first.
 
 # Feedback loops use Lavish
 
-For plans, interviews, brainstorming and decisions, load `lavish`. Follow repo question order. Read `~/.agents/lavish/GUIDE.md` first (`example.html` nearby). Copy `~/.agents/lavish/paper.css` into the artifact folder and link `href="paper.css"` instead of CDN styles, except for app mockups matching their UI.
+For plans, interviews, brainstorming and decisions, read `~/.agents/skills/planning/lavish.md`. Follow repo question order. Read `~/.agents/lavish/GUIDE.md` first (`example.html` nearby). Copy `~/.agents/lavish/paper.css` into the artifact folder and link `href="paper.css"` instead of CDN styles, except for app mockups matching their UI.
 
 Keep one HTML artifact and live session per topic. Share the printed link with `SKILL_LOCKER_LINK_NOTE` from `~/.config/skill-locker/local.env` if set. Collect answers via `lavish-axi poll`; revise in place and announce rounds via `lavish-axi poll <file> --agent-reply "…"`.

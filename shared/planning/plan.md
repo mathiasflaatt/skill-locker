@@ -10,7 +10,7 @@ Otherwise size the scope, then ask the user to pick the route as the first `.que
 
 | Route | Scope | Output |
 |---|---|---|
-| **grilling** (docs mode) | An idea or design still loose. The user's thinking needs a stress test before anything is written. | Settled decisions, glossary terms, ADRs |
+| [grilling](grilling.md) (docs mode) | An idea or design still loose. The user's thinking needs a stress test before anything is written. | Settled decisions, glossary terms, ADRs |
 | [Spec](to-spec.md) | One PR's worth, already discussed. | One spec on the issue tracker |
 | **Multi-PR plan** (section 3) | Several PRs or phases, one session can hold it. | A plan page with PRs, dependencies, verification |
 | [Decision map](wayfinder.md) | Bigger than one session, wrapped in fog. | A map of decision tickets on the issue tracker |
@@ -19,7 +19,7 @@ Routes chain: a loose idea runs grilling in docs mode first, then the route its 
 
 ## 2. Rules for every route
 
-- **Lavish.** Load **lavish** and follow AGENTS.md "Feedback loops use Lavish": one artifact file per topic (`.lavish/<topic>.html`), styled with `paper.css`, laid out by `~/.agents/lavish/GUIDE.md` (Plan mode; grill rounds use the Grill mode). Give the session link. Each route shows its work there, not in chat:
+- **Lavish.** Read [Lavish](lavish.md) and follow AGENTS.md "Feedback loops use Lavish": one artifact file per topic (`.lavish/<topic>.html`), styled with `paper.css`, laid out by `~/.agents/lavish/GUIDE.md` (Plan mode; grill rounds use the Grill mode). Give the session link. Each route shows its work there, not in chat:
   - grilling (docs mode): each grill question is a `.question` form, recommended answer marked `rec`; decisions and new glossary terms move into **Settled so far** as they settle.
   - to-spec: the spec as a page (what changes and why, today versus after, steps, where in the code) before you publish it.
   - Multi-PR plan: section 3.

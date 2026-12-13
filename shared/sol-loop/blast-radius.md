@@ -24,7 +24,7 @@ Climb as high as cheap per fact; report where you stopped:
 
 ## Reply
 
-Use `unslop`; strip private details before public sharing.
+Apply [Unslop](../mathito-mode/unslop.md); strip private details before public sharing.
 
 - **What changed**, including nonobvious effects.
 - **Safety fact**, evidence level and proof; explicitly mark unproven claims.

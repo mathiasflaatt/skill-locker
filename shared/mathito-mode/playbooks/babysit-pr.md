@@ -1,8 +1,3 @@
----
-name: babysit-pr
-description: Monitor a pull request through review and CI. Use when the user asks to monitor, watch, or babysit a PR.
----
-
 # Babysit PR
 
 ## Review first
@@ -13,7 +8,7 @@ Fix in-scope bugs and CI failures; distinguish infrastructure flakes. Prefer del
 
 ## Wait
 
-Only the owning session waits; delegates still review. Shared account limits: one watcher per PR, never custom polling/sleep. Invoke this skill's `scripts/pr-wait` by absolute path:
+Only the owning session waits; delegates still review. Shared account limits: one watcher per PR, never custom polling/sleep. Invoke `~/.agents/skills/mathito-mode/scripts/pr-wait`:
 
 ```bash
 pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]

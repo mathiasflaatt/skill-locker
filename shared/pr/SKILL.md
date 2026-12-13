@@ -78,4 +78,4 @@ Screen title, body, quotes and attachments for secrets/private details. File rea
 gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>
 ```
 
-If asked to monitor, continue with `babysit-pr`. Comment only when required, via [comment rules](leaving-pr-comments.md).
+If asked to monitor, follow [PR monitoring](../mathito-mode/playbooks/babysit-pr.md). Comment only when required, via [comment rules](leaving-pr-comments.md).

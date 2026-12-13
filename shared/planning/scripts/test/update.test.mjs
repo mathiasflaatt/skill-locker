@@ -44,6 +44,13 @@ export async function checkUpdate(browser, dir) {
   const github = await fakeGithub(path.join(here, '..'));
   const fake = `http://127.0.0.1:${github.address().port}`;
   const env = { HOME: home, EXPLAINER_GITHUB_API: fake, EXPLAINER_GITHUB_RAW: fake };
+  const bundled = await startServer(dir, { port: '4896', env });
+  try {
+    const state = await (await fetch(new URL('state', bundled.url))).json();
+    check(state.canUpdate === false, 'update: a bundled explainer cannot replace its parent planning skill');
+  } finally {
+    bundled.child.kill();
+  }
   const blocker = http.createServer((req, res) => res.end('busy'));
   await new Promise((done) => blocker.listen(4893, '127.0.0.1', done));
   const { child, url } = await startServer(dir, { port: '4893', scripts: path.join(skill, 'scripts'), env });

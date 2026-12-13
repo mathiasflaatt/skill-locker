@@ -1,13 +1,8 @@
----
-name: explaining-visually
-description: Use only for requested visual walkthroughs of existing code, architecture or flows, including line-by-line annotations. Plans and feedback loops use lavish instead.
----
-
 ## Walkthroughs only
 
-Keep annotations in the walkthrough. For a plan or decision session, use `lavish` rather than opening a second feedback surface.
+Keep annotations in the walkthrough. For a plan or decision session, use [Lavish](lavish.md) rather than opening a second feedback surface.
 
-`SERVE` means `node ~/.claude/skills/explaining-visually/scripts/serve.mjs`, run from repo root for code links. **First** handle unanswered comments on your topic from `SERVE --pending`. Exit 2 here or watching means missing folder/page: pass `--dir` (worktrees have distinct names).
+`SERVE` means `node ~/.agents/skills/planning/scripts/serve.mjs`, run from repo root for code links. **First** handle unanswered comments on your topic from `SERVE --pending`. Exit 2 here or watching means missing folder/page: pass `--dir` (worktrees have distinct names).
 
 ## Write for this reader
 
@@ -81,4 +76,4 @@ Monitor events identify the source line and element. Whole-page comments use `GE
 
 ## Maintenance
 
-After shell/server changes run `npm --prefix ~/.claude/skills/explaining-visually/scripts test` (`install` once first); require `all passed`. `scripts/test/` areas: e.g. `test -- margin`. Restart for server changes. Disable page updates check via `--no-update-check` or `EXPLAINER_NO_UPDATE_CHECK=1`. Release: bump `scripts/package.json` version, merge, tag merge commit `explaining-visually-v<version>`, push tag.
+After shell/server changes run `npm --prefix ~/.agents/skills/planning/scripts test` (`install` once first); require `all passed`. `scripts/test/` areas: e.g. `test -- margin`. Restart for server changes. Update the bundled explainer through `skill-locker` only.

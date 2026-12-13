@@ -1,6 +1,6 @@
 ---
 name: mathito-mode
-description: Use for Mathito mode, cross-playbook orchestration, "figure it out", or explicit shipping requests ("ship it", "full stop", "full send").
+description: Use for Mathito mode, debugging, performance regressions, domain modeling, glossary or ADR work, issue triage, primary-source research, PR monitoring, orchestration, "figure it out", "ship it", "full stop" or "full send".
 ---
 
 # Mathito mode
@@ -13,30 +13,30 @@ Restate goal and smallest solution. Ambiguous/untestable? Run **sharpen**, show 
 
 ## Routing
 
-Use the narrowest matching family once. If already loaded, follow its selected route directly. Outside shipping, stop at the requested deliverable. For a local playbook copy its steps into your task list.
+Load the narrowest matching route once. Stop at the requested deliverable. Copy local playbook steps into your task list.
 
 - Review **sol-loop**; PR filing, rebases and comments **pr**.
-- Intake **triage**, tickets **implement**, explicit Orca **orca-cli**.
+- Incoming issues or external PR intake: [triage](playbooks/triage.md). External facts, API docs or source gathering: [research](playbooks/research.md).
 - Journey or formal skill creation and proof drift **verification**, TLA+ flows **statechart**.
-- Lessons **teach**, session retrospective **retro**. Feedback **lavish**, requested visual walkthroughs **explaining-visually**.
+- Lessons **teach**, session retrospective **retro**.
 - Linked hosts only: standalone downloads `browser-artifacts`, running services `share-local-service`.
 
-- `/mathito-mode plan`, specs, decision maps and ticket slicing: **planning**. Standalone interviews: **grilling**.
+- `/mathito-mode plan`, interviews, specs, decision maps, tickets, visual explanations and feedback: **planning**.
 - Cross-cutting work without a narrower route: [figure it out](figure-it-out.md).
-- `prototype`: settle runnable forks via **prototype**.
+- `prototype`: use **prototype** before every UI build or change and for runnable design questions.
 - `swarm`: parallel coverage/race/audit.
-- `bug-fix`: crashes/regressions/slowness; **diagnosing-bugs**, **tdd**.
-- `feature`: new behavior via **codebase-design**, **tdd**; written specs **implement**.
+- Crashes, regressions or slowness: [debugging](playbooks/bug-fix.md).
+- `feature`: new behavior via **codebase-design** and **implement** (TDD).
 - `refactoring`: structure only. Architecture scans and named findings use **codebase-design**.
 - `backlog-refinement`: grooming/sprint readiness **jira**.
-- `investigation`: explanation or clarification **investigate**, external facts **research**.
+- `investigation`: explanation or clarification **investigate**.
 - `authoring-a-skill`: skills/agent files **writing-for-agents**, **skill-locker**.
 - Pause/resume: `pause-safely`, `session-pickup`. Transfer or takeover: **handoff**.
-- Shipping requests: follow [Ship](playbooks/ship.md) once. Full stop by default, never merge. Only explicit “full send” permits the merge path; confirm first. Both require **sol-loop** approval on the final diff regardless of kickoff. If blocked, stop and ask. File **pr**, monitor **babysit-pr**. Check bot claims against code.
+- Watch-only requests: [PR monitoring](playbooks/babysit-pr.md), not Ship. Delivery: [Ship](playbooks/ship.md) includes **pr** and monitoring. Full stop never merges. Only explicit “full send” permits the merge path; confirm first. Both require **sol-loop** approval on the final diff regardless of kickoff. If blocked, stop and ask.
 
-Code: **ponytail** full throughout, including briefs. Data shape first. Alternatives **arena**; adversarial review or downstream impact **sol-loop** in the corresponding read-only mode.
+Apply [Ponytail](ponytail.md) throughout, including briefs. Data shape first. Alternatives **arena**; adversarial review or downstream impact **sol-loop** in read-only mode.
 
-- Domain/ADRs/glossary: **domain-modeling**. Library/SDK/CLI/cloud API questions: **find-docs** (ctx7) first.
+- Domain/ADRs/glossary: [domain modeling](playbooks/domain-modeling.md). Library/SDK/CLI/cloud API questions: **find-docs** (ctx7) first.
 - UI: `designer` routes private skills; otherwise **frontend-design**. Verify via browser/iOS Simulator.
 - .NET `aspire*` skills: ≤2 simultaneous stack agents. `azure-*`/`entra-*` skills: unsure → **discover-azure-skills**.
 - Kubernetes **kubernetes-manifests** (Kustomize only); Python **python-patterns**, **python-testing**; Rust **rust-patterns**, **rust-testing**; MCP **mcp-server-patterns**.
@@ -61,4 +61,4 @@ Act reversibly. Pause before shared force-pushes, deploys, deletion, external me
 Follow AGENTS.md “Subagent delegation”: background (multi-turn T3 leads instead follow “Leading long runs in T3 Code”), separate worktrees per parallel implementer, newest family model, merger per slice. Start briefs:
 `Read <path>/worker.md before anything else.` (absolute skill folder), then goal/task and file pointers. Shipping: `full send` or `full stop` plus `Ship playbook applies in full, sol-loop review included`. Read diffs; summarize yourself. Fresh retry/fix agent gets original brief, directive, prior report/branch.
 
-Prose: **unslop**, then 80% ASD-STE100 per AGENTS.md. Open final with goal/user impact. Short statements; label measured/inferred/guess. Push back honestly; run every feasible check yourself.
+Apply [Unslop](unslop.md) to every text output. Follow AGENTS.md. Lead with impact. Distinguish measurements from inference. Run feasible checks yourself.

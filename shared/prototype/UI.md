@@ -1,6 +1,6 @@
 # UI Prototype
 
-Generate **several radically different UI variations** on a single route, switchable from a floating bottom bar. The user flips between variants in the browser, picks one (or steals bits from each), then throws the rest away.
+For a prescribed design or small UI change, validate one disposable preview in context. Skip the variant switcher and comparison steps. For open choices, generate **several radically different UI variations** on a single route, switchable from a floating bottom bar. The user picks one or combines parts.
 
 If the question is about logic/state rather than what something looks like, this is the wrong branch. Use [LOGIC.md](LOGIC.md).
 

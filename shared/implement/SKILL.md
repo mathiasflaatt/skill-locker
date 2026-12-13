@@ -1,11 +1,12 @@
 ---
 name: implement
-description: Implement a requested ticket, written spec or dependent ticket set. Not for drafting plans.
+description: Implement tickets or specs, write integration tests, or develop test-first with TDD and red-green-refactor.
 ---
+
+Before production UI changes validate a **prototype**. Apply [TDD](tdd.md) at agreed seams. For testing alone, stop at the requested tests without committing or starting integration.
 
 For a coordinated spec with dependent tickets or explicit integration mode, follow [integration](implement-spec.md) instead of the local steps below.
 
 For current-branch work, clarify ambiguous tickets; fetch and announce titles first.
-Implement using `tdd` where feasible at agreed seams.
 Frequently typecheck and run focused tests.
 Finish with the full suite, invoke `code-review`, then commit on the current branch.

@@ -1,8 +1,3 @@
----
-name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
----
-
 # Diagnosing Bugs
 
 Justify any skipped phase explicitly. Read `GLOSSARY.md` if present and check relevant ADRs during exploration.
@@ -22,7 +17,7 @@ Spend most effort here. No hypotheses until one runnable command can catch the u
 7. Property/fuzz loop over 1,000 random inputs for intermittent wrong output.
 8. Bisection harness automating boot and check across commits (`git bisect run`), datasets or versions.
 9. Differential loop comparing identical input across versions or configurations.
-10. Last resort for unavoidable human actions: `scripts/hitl-loop.template.sh` to guide clicks and capture feedback.
+10. Last resort for unavoidable human actions: `~/.agents/skills/mathito-mode/scripts/hitl-loop.template.sh` to guide clicks and capture feedback.
 
 Tighten until the command:
 

@@ -450,7 +450,9 @@ async function replaceFiles(src, tag) {
 
 function updater() {
   const src = releaseSource();
-  const off = flag('no-update-check') || process.env.EXPLAINER_NO_UPDATE_CHECK === '1' || !src;
+  // A standalone update replaces the whole skill directory, including unrelated planning workflows.
+  const bundled = src && path.basename(SKILL_DIR) !== path.basename(src.subdir);
+  const off = bundled || flag('no-update-check') || process.env.EXPLAINER_NO_UPDATE_CHECK === '1' || !src;
   let latest = null;
   let busy = false;
   const check = async () => {
@@ -476,7 +478,7 @@ function updater() {
     busy = result.ok;
     return result;
   };
-  return { version: src?.version ?? null, available, install };
+  return { version: src?.version ?? null, available, install, enabled: !off };
 }
 
 const LOOPBACK = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
@@ -581,7 +583,7 @@ function serve() {
     if (rest === '/state' && req.method === 'GET') {
       lastPoll = Date.now();
       polledAt[slug] = lastPoll;
-      json(res, { ...store.state(slug), version: updates.version, update: updates.available(), canUpdate: isLocal(req) });
+      json(res, { ...store.state(slug), version: updates.version, update: updates.available(), canUpdate: updates.enabled && isLocal(req) });
       return;
     }
     if (rest === '/comments' && req.method === 'POST') {

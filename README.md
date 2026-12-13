@@ -27,17 +27,17 @@ Each shared skill can match a request automatically. Call it directly to select 
 
 | Entry | Modes |
 |---|---|
-| `planning` | Scope a plan, write a spec, slice tickets, map long-running decisions |
+| `planning` | Grill an idea, scope a plan, write a spec, slice tickets, map decisions, present Lavish feedback or visual walkthroughs |
 | `investigate` | Explain how, trace why, rephrase the last answer |
 | `codebase-design` | Design interfaces, sketch architecture, scan or implement findings |
-| `implement` | Current-branch ticket or coordinated integration |
+| `implement` | Test-driven development, current-branch ticket or coordinated integration |
 | `verification` | Create journey checks, create formal proofs, maintain proofs |
 | `sol-loop` | PR feedback, local report, adversarial review, blast radius, review and fix |
 | `pr` | Write or file, refresh a stale PR, post comments with review voice when applicable |
 | `handoff` | Transfer or take over work |
-| `mathito-mode` | Coordinate playbooks, handle unmatched work, ship with full stop or explicit full send |
+| `mathito-mode` | Debug, model the domain, triage, research, coordinate work, monitor a PR or ship with full stop or explicit full send |
 
-Other shared skills remain independent. Mathito can call them without duplicating their instructions. Designer and machine-specific skills retain their own scope.
+Personal `AGENTS.md` applies Ponytail throughout, Unslop to every text output and `prototype` before UI changes. Mathito has separate `triage` and `research` playbooks. PR monitoring alone never authorizes a merge. Designer and machine-specific skills retain their own scope.
 
 ## Extras
 

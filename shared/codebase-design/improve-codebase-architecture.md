@@ -23,9 +23,9 @@ End with **Top recommendation** and why. Open via Linux `xdg-open`, macOS `open`
 
 ## 3. Grill the selection
 
-Invoke `grilling` for constraints, dependencies, module shape, what hides behind the seam and surviving tests. For alternative interfaces invoke `codebase-design`'s parallel design-it-twice pattern.
+Follow [grilling](../planning/grilling.md) for constraints, dependencies, module shape, what hides behind the seam and surviving tests. For alternative interfaces invoke `codebase-design`'s parallel design-it-twice pattern.
 
-Invoke `domain-modeling` as decisions settle:
+Follow [domain modeling](../mathito-mode/playbooks/domain-modeling.md) as decisions settle:
 
 - Add new concepts to `GLOSSARY.md` (create when needed); sharpen fuzzy terms immediately.
 - For rejection with a durable, non-obvious reason future reviewers need, ask: “Want me to record this as an ADR so future architecture reviews don't re-suggest it?” Skip temporary objections.
