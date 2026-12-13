@@ -4,35 +4,10 @@ description: "Use for \"how does X work\", code walkthroughs before changing som
 disable-model-invocation: true
 ---
 
-# How
+Map Cursor names via `~/.agents/pstack/claude-code.md` once/session. Aim for senior onboarding, not annotated source. State ambiguous interpretations and proceed.
 
-This skill comes from pstack and uses Cursor names. Read `~/.agents/pstack/claude-code.md` once per session and map each Cursor name with it.
+Spawn every Task subagent with `subagent_type: generalPurpose` and `readonly: true`. Choose reasoning and fast or standard speed per **poteto-mode** Subagents. Set `model` from `pstack-models.mdc`: `how explorer` (default `grok-4.7-xhigh-fast`), `how explainer` (default `claude-opus-5-5-xhigh`). Missing rule or line → default; `auto`/`inherit-parent` → unset. Report rejected slugs, retry default, then closest same-family suggestion from error.
 
-Explore the codebase to answer "how does X work?" questions. Produce architectural explanations at the level of a senior engineer onboarding onto a subsystem, enough to build a working mental model, not so much that it reads like annotated source code.
-
-Every spawn is a Task subagent with `subagent_type: generalPurpose` and `readonly: true`. Explorers use the `how explorer` line in the `pstack-models.mdc` rule (default `grok-4.7-xhigh-fast`), and every explainer uses the `how explainer` line (default `claude-opus-5-5-xhigh`). Set `model` to that line's value, or to the default if the rule or the line is missing. Leave `model` unset when the value is `auto` or `inherit-parent`. If the Task tool rejects a slug, use the default and say so. If it rejects the default, use the closest valid slug of the same family from its error message. Pick each subagent's reasoning level and fast or standard speed for the job, per the Subagents section of the **poteto-mode** skill.
-
-## 1. Assess complexity
-
-If the scope is ambiguous, state your interpretation and explore. The user can redirect.
-
-- **Simple** (a single module, a small utility, a narrow question such as "how does function X work"): no explorers. Spawn one explainer that explores and explains in one pass, built from `references/explainer-prompt.md` without the explorer-findings section. Go to step 4.
-- **Complex** (a subsystem spanning multiple files or services, a cross-cutting feature, a full architectural overview): go to step 2.
-
-When in doubt, take the simple path.
-
-## 2. Explore (complex only)
-
-Decompose the question into 2 to 4 angles, each a distinct slice of the subsystem. Spawn all explorers in a single message, each with `references/explorer-prompt.md` and its angle filled in.
-
-## 3. Synthesize (complex only)
-
-Once all explorers have returned, spawn one explainer with `references/explainer-prompt.md` and every explorer's findings filled in.
-
-## 4. Present
-
-Present the explainer's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
-
-## Output format
-
-The explanation uses the sections defined in `references/explainer-prompt.md`, dropping any that do not apply: Overview, Key Concepts, How It Works, Where Things Live, Gotchas.
+1. Cross-cutting, multi-file/service subsystem or architecture overview: launch 2–4 distinct angles together using `references/explorer-prompt.md`. Await all.
+2. Always launch one explainer using `references/explainer-prompt.md` with all findings. For narrow or uncertain scope skip explorers, omit findings section and have it explore directly.
+3. Present its output with only light clarity/context edits. Keep applicable sections: Overview, Key Concepts, How It Works, Where Things Live, Gotchas.

@@ -3,10 +3,7 @@ name: leaving-pr-comments
 description: Use whenever leaving comments on GitHub.
 ---
 
-# Leaving PR Comments
-
-Prefix every agent-authored comment left on the user's behalf with this GitHub
-note callout:
+Prefix every GitHub comment (including inline reviews, bot/reviewer replies and resolution/dismissal explanations):
 
 ```md
 > [!NOTE]
@@ -15,30 +12,8 @@ note callout:
 Actual comment starts here.
 ```
 
-Use the verified public name of the model that wrote the comment, and the
-user's name or GitHub login.
+Use verified public model (otherwise harness) and user's name/login. Exclude PR descriptions, commits and explicitly unattributed verbatim requests.
 
-If the harness does not expose a model name, use the harness name. Do not guess.
+Lead with conclusion; cite code, behavior, checks or reproduction. Separate facts from judgment. Skip filler, thanks and status.
 
-Before posting, check the entire comment, including quoted text and
-attachments, for secrets and private details.
-
-Keep the attribution inside the note and the actual reply outside it. The
-context line must start with the robot emoji. Do not add a horizontal rule,
-Setext underline, heading, signature footer, or a second attribution.
-
-Apply this format to top-level PR comments, inline review comments, replies to
-bots or reviewers, and written explanations used before resolving or
-dismissing feedback. Do not add it to PR descriptions, commit messages, or text
-the user explicitly asked to post verbatim without attribution.
-
-Write the comment itself in a direct style:
-
-- Lead with the conclusion.
-- Cite the relevant code, behavior, check, or reproduction.
-- Keep it concise and avoid filler, canned thanks, or status narration.
-- Distinguish verified facts from judgment.
-
-Preview the final Markdown before posting so quoting and blank lines render as
-shown. After posting, verify that GitHub returned the comment or review URL.
-Resolve a review thread only after its response was posted successfully.
+Before posting, screen everything (quotes/attachments included) for secrets/private details. Preview exact spacing and quoting; omit rules, Setext, headings, footers and duplicate attribution. Verify GitHub returned a comment/review URL. Resolve threads only after successful replies.

@@ -1,8 +1,6 @@
 ---
 name: full-stop
-description: Trigger this if the user says 'full stop'.
+description: On "full stop".
 ---
 
-# Full Stop
-
-Read `~/.agents/skills/mathito-mode/playbooks/ship.md` and run it in **full stop** mode. Never merge. Step 3 (sol-loop until Sol approves) runs whatever your kickoff lists.
+Follow `~/.agents/skills/mathito-mode/playbooks/ship.md` (stop). Always sol-loop until Sol approves. Never merge.

@@ -5,105 +5,34 @@ description: Monitor a pull request through review and CI. Use when the user ask
 
 # Babysit PR
 
-Many repos have AI review bots. They're helpful, even if they are not always
-right.
+## Review first
 
-## Waiting
+Handle checks/comments newer than the latest push only. Verify bot findings against source; read `.macroscope/check-run-agents/*.md` if present before Macroscope replies. CodeRabbit is advisory: review without waiting or blocking merge.
 
-Never write your own watcher, polling loop, or `sleep` loop. Use one
-`pr-wait` per PR. Every watcher on a GitHub account shares one rate limit.
-Handle the existing checks and comments first, then wait.
+Fix in-scope bugs and CI failures; distinguish infrastructure flakes. Prefer deleting/narrowing code. Explain dismissals in writing, resolve declined bot comments and list scope expansion as follow-ups (unneeded tests, irrelevant edge cases, extra compatibility or minor performance costs). Use `leaving-pr-comments` for every posted comment; include visual evidence when available.
 
-Wait with `scripts/pr-wait` from this skill's directory (use its absolute
-path).
+## Wait
+
+Only the owning session waits; delegates still review. Shared account limits: one watcher per PR, never custom polling/sleep. Invoke this skill's `scripts/pr-wait` by absolute path:
 
 ```bash
 pr-wait <pr> [--repo owner/name] [--until ready|green|any-change]
 ```
 
-It prints one line per real event. It exits 0 when the `--until` condition is
-met or the PR merges, 1 when it needs you (a required check failed, conflicts,
-unresolved threads, PR closed), and 2 on bad input.
+Default `ready`: required checks green, Greptile or Macroscope reviewed HEAD, no unresolved threads. Without either bot use `green` (required checks only). `any-change` returns on first event.
 
-- `ready` (default): required checks green, Greptile or Macroscope reviewed the
-  head, and no unresolved threads. Use this to babysit.
-- `green`: required checks only. Use it when the repo has no Greptile or
-  Macroscope.
-- `any-change`: exit on the first event.
+Copilot CLI: bash `mode: "async"`, then `read_bash` once on completion; `stop_bash` before questions/handoff. Claude Code: Monitor (`timeout_ms: 3600000`). Otherwise one long command.
 
-In Copilot CLI, run it with the bash tool in `mode: "async"`; the completion
-notice wakes you, then read the output once with `read_bash`. Stop it with
-`stop_bash` before you hand off or ask the user a question. In Claude Code, run
-it with the Monitor tool (`timeout_ms: 3600000`). Otherwise, run it as one long
-command. It ends on its own.
+Exit 2: bad input. Exit 1: handle failed requirements, conflicts, unresolved threads or closure. Restart after handling active failures, pushing or resuming; events persist. Replace existing watcher PID only if events cannot reach you. Rewait silently on nonactionable events.
 
-- **Only the session that owns the PR waits on it.** A delegated subagent (a
-  reviewer, a Sol round) never starts `pr-wait`.
-  This rule covers waiting only; it never skips a review step.
-- **An exit is news, not a merge decision.** Check the merge gate yourself.
+## Access fallback
 
-Start it again after you push, after you handle an exit 1, and after a resume.
-It remembers what it already reported, so nothing that arrived in between is
-lost. If it says another pid already watches the PR, do not start a second one.
-Kill the old one only if its events do not reach you.
+`gh pr create`, `gh pr view` and `gh pr checks` share GraphQL limits. When exhausted, use the separate REST allowance: `gh api` under `repos/<owner>/<repo>/` with `pulls/<n>` or `commits/<sha>/check-runs`.
 
-When an event needs no action, wait again without a message. Never post or say
-"still waiting".
+Private Checks inaccessible with fine-grained PAT? Watcher uses Actions/statuses automatically. Instead of requesting credentials use `gh pr view <n> --json <fields>` excluding `statusCheckRollup`, `gh run list --commit <sha>` and `gh api repos/<owner>/<repo>/actions/runs/<id>/jobs`.
 
-## GitHub rate limits
+## Merge gate
 
-`gh pr create`, `gh pr view`, and `gh pr checks` use GraphQL. When GraphQL is
-used up, the REST limit is separate and usually still has room. Use
-`gh api repos/<owner>/<repo>/pulls/<n>` to read a PR, and
-`gh api repos/<owner>/<repo>/commits/<sha>/check-runs` for checks.
+Watch `main` and rebase as needed. `pr-wait` flags new base commits touching PR files and BEHIND/DIRTY transitions. Superseded by another PR? Stop, report and obtain permission before closing.
 
-## Fine-grained tokens
-
-A fine-grained PAT cannot get the Checks permission. On a private repo,
-`gh pr checks`, plain `gh pr view`, and the `check-runs` API then fail with
-"Resource not accessible by personal access token". `pr-wait` handles this
-itself: it reads Actions jobs and commit statuses instead. By hand, use
-`gh pr view <n> --json <fields>` without `statusCheckRollup`,
-`gh run list --commit <sha>`, and
-`gh api repos/<owner>/<repo>/actions/runs/<id>/jobs`. Do not ask the user for a
-new token because of this error.
-
-## Reviews
-
-Only act on checks and comments newer than the latest push. Verify every bot
-finding against the source before changing code. Fix real findings and CI
-failures, distinguish repository failures from infrastructure flakes, and reply
-with a written reason when dismissing false positives.
-
-If the repo has `.macroscope/check-run-agents/*.md`, read those rules before you
-reply to a Macroscope finding. Its findings cite them.
-
-CodeRabbit is advisory. Treat its findings like any other finding, but never
-wait for it and never hold a merge for it.
-
-If a review bot leaves feedback you believe is not worth addressing, reply with
-a written reason and resolve the comment. Use the `leaving-pr-comments` skill
-for every comment posted on the user's behalf.
-
-Screenshots and videos help as well, when you have a way to upload them.
-
-Keep the PR at the size the user's goal needs. Review loops tend to grow a
-PR one cheap-looking fix at a time. Fix real bugs in the intended case.
-Decline the rest with a written reason, and list them as follow-ups:
-unneeded tests, guards for edge cases that do not matter, extra integration
-or compatibility, and small performance costs. Prefer the fix that deletes or
-narrows code.
-
-## Base branch and merging
-
-Keep an eye on changes to `main` and rebase when needed. `pr-wait` reports when
-new base commits touch this PR's files, and when the PR becomes BEHIND or DIRTY.
-If an overlapping PR makes this one obsolete, stop monitoring, report it to the
-user, and ask before closing the PR unless closure was explicitly authorized.
-
-If nothing has changed, stay quiet rather than posting filler comments. Stop
-when `pr-wait` exits 0. Merge only when the user explicitly requested it;
-otherwise report that the PR is ready. Right before a merge, run `git fetch` and
-check the PR again. Never merge when it is BEHIND or DIRTY, or when base commits
-that landed after the last green run touch this PR's files. Rebase, push, and
-wait for green again.
+Exit 0 ends waiting (condition met or merged), never authorizes merging. Check readiness yourself; report status unless explicitly asked to merge. Immediately beforehand `git fetch` and recheck. BEHIND, DIRTY or overlapping base commits since last green forbid merging: rebase, push and await green again.

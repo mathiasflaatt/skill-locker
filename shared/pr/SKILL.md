@@ -9,183 +9,67 @@ metadata:
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
-## Filing
+## Prepare
 
-Before filing, check whether a PR for this branch already exists. Review the diff against the base branch (usually `origin/main`) and make sure it matches the goal.
+Check for an existing branch PR first. Compare the diff against its base (usually `origin/main`) with the goal. Follow recent merged titles and `git log` conventions. Title the benefit, e.g. `perf(server): cut websocket frame size by 70%+ with gzipping`.
 
-**Title.** PR titles usually become commit messages, so follow the repo's title conventions (see recent merged PRs and `git log`). Say why the change matters, not what you touched:
+## Body
 
-- ❌ `perf(server): negotiate permessage-deflate on the websocket`
-- ✅ `perf(server): cut websocket frame size by 70%+ with gzipping`
-
-**Body.** Use the template below. If the repo has a PR template (`.github/pull_request_template.md`), its sections win; fill them in the style below. End the body with the public model name and harness that made the change, for example `Created with <model> in <harness>.`, and include subagent models that wrote part of it. If the model is unknown, name only the harness.
-
-**Before you submit,** check the title, body, quotes and attachments for secrets and private details.
-
-**Submit** a real PR, not a draft, so review bots run. If `gh pr create` fails because the GraphQL rate limit is used up, use REST: `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`. If the user asked to babysit it, continue with the `babysit-pr` skill. Post a PR comment only when the request needs one, with the `leaving-pr-comments` skill.
-
-## Body template
+`.github/pull_request_template.md` sections take precedence. Keep prose brief, skip preambles and use `GLOSSARY.md` language.
 
 ```markdown
 ## Summary
 
-<diagram, diff-sketch, or tree>
+<diagram, diff sketch or tree>
 
 ## Evidence
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+- **Before:** <failing test/output/screenshot>
+  **After:** <passing test/output/screenshot>
 
 ## Merge Danger
 
 **Door:** <one-way or two-way>
+<optional rollback explanation>
 
-<optional: description>
-
-**Blast Radius:** <one-word description>
-
-<optional: potential ramifications of merge>
+**Blast Radius:** <one word>
+<optional ramifications>
 
 Closes #<issue>
+
+Created with <model> in <harness>.
 ```
 
-## Sections
+**Summary:** Place the smallest clarifying visual beside its explanation. Keep only relevant calls, files, props, states and boundaries. Combine views only when needed:
 
-Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
-
-### Linked issues
-
-End the body with one `Closes #<n>` line for each issue this PR fully implements, so the issue closes on merge. Use `Part of #<n>` for an issue the PR only advances. Find the issues in the branch's commits, the task you were given, and open issues whose finding this diff resolves.
-
-### Summary
-
-Pick the smallest view that makes the key point clear.
-
-- Show logic or an algorithm as pseudocode:
-
-```text
-on(save)
-  if content is unchanged
-    return cached result
-  write new content
-  return fresh result
-```
-
-- Show runtime control flow as a call tree:
-
-```text
-submitForm
-  createSession
-    persistPrompt
-    launchAgent
-  navigateToSession
-```
-
-- Show UI structure as a component tree, including state and module boundaries that matter:
-
-```text
-<SessionPage> (apps/example/src/routes/session.tsx)
-  useSessionEvents()
-  <SessionToolbar>
-    <RunSkillButton> (packages/ui)
-```
-
-- Show file responsibility or a broad refactor as a shallow file tree:
-
-```text
-src/
-├── commands/       # parses user actions
-├── sessions/       # owns session state
-└── transport/      # sends API requests
-```
-
-- Show component interaction, control flow, or data flow with Mermaid:
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant UI
-    participant Daemon
-    User->>UI: choose command
-    UI->>Daemon: send expanded prompt
-    Daemon-->>UI: stream result
-```
-
-- Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
-
-For a component change:
-
-```diff
- <SessionPage>
-   useSessionEvents()
-   <SessionToolbar>
-+    <RunSkillButton />
-   <SessionTimeline>
-+    <SkillResultCard />
-```
-
-For a file-layout change:
-
-```diff
- src/
- ├── commands/
-+│   └── show-me.ts       # expands the slash command
- ├── sessions/
--└── transport.ts
-+└── transport/
-+    ├── client.ts
-+    └── stream.ts
-```
-
-For a call-tree or call-stack change:
-
-```diff
- submitForm
-   createSession
-     persistPrompt
-+    expandSkillMention
-     launchAgent
--  navigateToSession
-+  navigateToSession
-+    subscribeToEvents
-```
-
-For a state or control-flow change:
+- Algorithm → pseudocode; runtime → call tree.
+- UI → component tree showing relevant state and module boundaries.
+- Responsibilities/refactor → shallow annotated file tree.
+- Interactions, control or data flow → Mermaid.
+- Changes within existing structure → `diff` shaped like that structure (component/file tree, stack, state or flow):
 
 ```diff
  on(save)
--  write content
 +  if content is unchanged
 +    return cached result
-+  write new content
+   write content
 +  invalidate cache
 ```
 
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
+Show whole blocks when mostly new, needed to convey ownership/order or meant to copy.
 
-```ts
-function expandSkill(command: string): string {
-  const skillName = command.slice(1);
-  return `use the ${skillName} skill`;
-}
+**Evidence:** Prefer side-by-side screenshots for visual changes. Use `gh pr create --attach './after.png#alt'` or `gh pr edit <n> --attach`; see [media.md](media.md) for placement, video, verification and fallback. Verify `user-attachments/assets/` URLs in posted body. Otherwise show execution output and the exact failing-then-passing test in pseudocode.
+
+**Merge Danger:** Cheap rollback means two-way; destructive or hard-to-reverse means one-way. Assess all plausible impacts including consumer breakage, layout shifts and mobile responsiveness.
+
+**Footer:** Find related issues in task, commits and open findings. One line each: `Closes #<n>` for full implementation, `Part of #<n>` for partial. End with public model and harness, including contributing subagent models; use harness alone when model unknown.
+
+## Submit
+
+Screen title, body, quotes and attachments for secrets/private details. File ready, not draft, to trigger review bots. If GraphQL rate-limits creation, use REST:
+
+```sh
+gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>
 ```
 
-#### Guidance
-
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
-
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
-
-### Evidence
-
-Concrete evidence that the change works. Show a before and after.
-
-Screenshots are S-tier when the change is visual. Attach them with `gh pr create --attach './after.png#alt'` (or `gh pr edit <n> --attach` on an open PR); [media.md](media.md) has placement in the body, video, checks and the fallback. An image is in the PR only when the body shows a `user-attachments/assets/` URL. Put before and after side by side.
-
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
-
-### Merge Danger
-
-Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
-
-The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+If asked to monitor, continue with `babysit-pr`. Comment only when required, via `leaving-pr-comments`.

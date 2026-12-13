@@ -4,51 +4,31 @@ description: "Design an auditable playbook when no narrower one fits: a large mi
 disable-model-invocation: true
 ---
 
-# Figure it out
+Map Cursor names via `~/.agents/pstack/claude-code.md` once/session. First todo: read **poteto-mode** Principles. Add phases A–E.
 
-This skill comes from pstack and uses Cursor names. Read `~/.agents/pstack/claude-code.md` once per session and map each Cursor name with it.
+## A. Frame
 
-When the task matches no playbook, design one. The deliverable before any code is the workflow itself: a sequence of phases that scales rigor to the task, runs the scientific method, and leaves a decision trail a human can audit after stepping away.
+Ground the task. Define falsifiable success (**prove-it-works**), estimate units/effort, list blockers. Bias toward stronger gates and artifacts for irreversible or high-impact decisions. Present framing and tradeoffs before long runs; checkpoint once for multi-hour work. Proceed on reversible steps (**never-block-on-the-human**).
 
-## Start
+## B. Design before coding
 
-Open a todolist whose first item is to read the Principles section of the **poteto-mode** skill. Then add the phases below as todos.
+Write a reviewable playbook of independently landable units, riskiest unknown first. Scaffold and build verification before features; capture pre-change baseline for comparison (**foundational-thinking**).
 
-## Phase A: Frame
+- Irreversible designs: invoke **architect** (runs **arena**). Skip mechanical work and settled designs (**laziness-protocol**).
+- Parallelize sparingly across seams only; isolate workers by worktree or branch (**separate-before-serializing-shared-state**). Choose reasoning and speed per **poteto-mode** Subagents.
 
-Ground first, then commit. Don't start the run until you can state:
+Insert concrete steps between C and D todos.
 
-- The definition of done as a falsifiable predicate (the **prove-it-works** principle skill).
-- Scope, quantified: rough units and effort, plus the blockers grounding surfaced.
-- The rigor level, biased high. One-way doors and high blast radius get more. Reversible low-stakes steps get less. Rigor is gates and artifacts, not "try harder".
+## C. Experiment per unit
 
-Present the framing and tradeoffs before committing to a long run. Reversible work proceeds (the **never-block-on-the-human** principle skill), but a multi-hour run earns one checkpoint.
+State the hypothesis, make the smallest change, then measure the actual artifact against the predicate before starting another unit (**sequence-verifiable-units**). Keep progress; revert otherwise. Never rely on self-reports. If a check passes too easily, inspect the observation method first.
 
-## Phase B: Design the workflow
+Pair workers with judges. Reset gamed attempts and harden contracts. Fix faulty gates separately; never bypass. Record VERIFIED, NOT VERIFIED or INCONCLUSIVE; only VERIFIED passes.
 
-Decompose into atomic, independently-landable units. Sequence riskiest-unknown-first. Scaffold and verification come before features (the **foundational-thinking** principle skill).
+## D. Audit continuously
 
-- Build the verification harness before the work, with the baseline captured from the pre-change state, so the check reads as "old value vs new value".
-- For one-way-door design decisions, run the **architect** skill (it runs **arena**). Skip it for mechanical work whose shape is already concrete. A second arena over a settled design is over-engineering (the **laziness-protocol** principle skill).
-- Decide what fans out. Parallelize only across seams, and give each worker its own worktree or branch (the **separate-before-serializing-shared-state** principle skill). Don't over-fan. Pick each subagent's reasoning level and fast or standard speed for the job, per the Subagents section of the **poteto-mode** skill.
-- Write the designed phase list down. That list is what the human reviews.
+Use **show-me-your-work** as each step lands, one row per decision. Usually commit the trail for PR review.
 
-Then execute the design. Add its steps to the todolist as concrete items between the Phase C and Phase D entries. Run each under the Phase C loop discipline, and weave the Phase D log through them, a row as each step lands, rather than saving the whole trail for the end.
+## E. Hand back
 
-## Phase C: Run the loop
-
-Each unit is an experiment. State the hypothesis, make the smallest change, measure against the predicate on the real artifact, keep it if it advanced, revert it if it didn't. Apply the **sequence-verifiable-units** principle skill, verifying each unit before starting the next instead of batching checks at the end.
-
-- Verify by inspecting the artifact, never a self-report. When something passes too easily, suspect the observation method before the system.
-- Pair delegated work with a judge. If a worker games the gate, reset and harden the contract. If the gate itself is wrong, fix the gate in its own change rather than routing around it.
-- A verdict is VERIFIED, NOT VERIFIED, or INCONCLUSIVE. Inconclusive is not a pass. Don't hide a negative.
-
-## Phase D: Keep the audit trail
-
-Log the run via the **show-me-your-work** skill. figure-it-out's work is usually ambitious enough to commit the trail so the reviewer can read it in the PR. The trail plus the diff is what lets the human come back and trust the work.
-
-## Phase E: Verify and hand back
-
-Check the whole against the Phase A predicate on the real product, not just the harness. Encode any recurring correction as a gate, a lint rule, a check, or a script (the **encode-lessons-in-structure** principle skill).
-
-**Reply:** the playbook you designed, the rigor level and why, the decision-trail path, what's verified against the predicate, and what's still open.
+Verify the whole predicate on the real product. Automate recurring corrections (**encode-lessons-in-structure**). Report playbook, rigor and rationale, decision-trail path, verified outcomes and open items.

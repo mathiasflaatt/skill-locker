@@ -3,28 +3,16 @@ name: grilling
 description: Grill the user relentlessly about a plan, design, or idea. Use when the user says "grill me" (or any 'grill' phrase), or wants to stress-test their thinking.
 ---
 
-When a question turns on domain terms (a name to define, a term to challenge, a decision worth an ADR), call the Skill tool for "domain-modeling" before you ask it.
+Map decisions and dependencies as a **design tree**. Interview in rounds:
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
-
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
-
-Format a round like so:
+1. Dispatch sub-agents for discoverable facts; never ask the user. Pending research blocks only dependent questions. Ask the rest now rather than waiting for exploration to finish.
+2. Ask the entire **frontier** now: every decision with settled prerequisites. Defer anything depending on another open question. Before asking about terminology, naming or ADRs, invoke `domain-modeling`.
+3. Number questions, separating them with `---`. Recommend an answer for each:
 
 ```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q1** - **<title>**: <question and options>
 
-➡️ <your recommended answer>
-
----
-
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
-
-➡️ <your recommended answer>
+➡️ <recommendation>
 ```
 
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
-
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
-
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+Wait for user decisions. Reshape the tree after answers; recompute the frontier as facts arrive. Repeat until every branch is settled, no research pending or assumptions left. Act only after the user confirms shared understanding.

@@ -1,9 +1,7 @@
 ---
 name: planning
-description: Plan work before building it, routed by scope to grill-with-docs, to-spec, a multi-PR plan or wayfinder, always on one Lavish page. Use for /planning, "plan this", "make a plan", or when the user asks which planning skill fits.
+description: Route planning by scope on one Lavish page.
 disable-model-invocation: true
 ---
 
-# Planning
-
-Read `~/.agents/skills/mathito-mode/playbooks/plan.md` and follow it from section 1. Start your reply with `Mode: Plan`.
+Open with `Mode: Plan`. Follow `~/.agents/skills/mathito-mode/playbooks/plan.md` from section 1.

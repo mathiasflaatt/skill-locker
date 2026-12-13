@@ -1,49 +1,23 @@
 ---
 name: orca-cli
 description: >-
-  Operate Orca-managed worktrees, folder contexts, terminals, repos, automations, artifacts,
-  skill sharing, worktree comments, and Orca's embedded browser through the `orca` CLI. Use
-  when the user says "$orca-cli", "Orca worktree", "child worktree", "spawn codex/claude in a
-  worktree", "read/wait/send Orca terminal", "Orca browser", "orca artifacts", or "share skills". Prefer it over raw git
-  worktree, ad hoc PTYs, or Computer Use when Orca state is involved. Use Computer Use only
-  when a visible window needs GUI control that a CLI, filesystem, or API cannot do.
+  Use for "$orca-cli", Orca worktrees (including child worktrees and spawning Codex/Claude), folder contexts,
+  terminals (read/wait/send), repos, automations, artifacts, share skills, worktree comments and Orca browser.
 ---
 
-# Orca CLI
+Prefer CLI over raw git worktrees or PTYs. Reserve Computer Use for visible GUI tasks beyond CLI/filesystem/API. For conversation transfer use `handoff`; here only start its terminal.
 
-To move a thread of this conversation to a new agent session, use the `handoff` skill. It
-calls this skill only to start the Orca terminal.
+Resolve once, first match:
 
-This discovery stub loads the version-matched guide from the Orca executable used for this session.
+1. `ORCA_CLI_COMMAND` environment value if set (Orca exports this in managed WSL sessions).
+2. Dev checkout exposing `ORCA_DEV_REPO_ROOT`: `orca-dev`.
+3. Linux outside managed terminals: `orca-ide`, never `orca` (GNOME screen reader).
+4. Otherwise `orca`.
 
-## Resolve the CLI for this session
+Substitute executable directly for `ORCA` in any shell; never run the placeholder literally or assign a shell variable. If unrunnable, report exact error and stop; never switch builds.
 
-Choose the executable once and reuse it for every later command:
+First load matching guide: `ORCA skills get orca-cli`. Prefer `--json`; consult `--help` for gaps.
 
-- If the `ORCA_CLI_COMMAND` environment variable is set, use its value. Orca exports this
-  for managed WSL sessions.
-- Otherwise, in a dev checkout whose session exposes `ORCA_DEV_REPO_ROOT`, use `orca-dev`.
-- Otherwise, on Linux outside an Orca-managed terminal, use `orca-ide`. Never run bare
-  `orca` there — outside Orca's terminals it normally resolves to the
-  GNOME Orca screen reader (`/usr/bin/orca`) and starts speech on the user's machine.
-- Otherwise, use `orca`.
-
-Below, `ORCA` is a placeholder for the executable you resolved. Substitute it before
-running anything; do not create a shell variable or run `ORCA` literally. This works the
-same way in POSIX shells, PowerShell, and cmd.exe.
-
-If the selected executable cannot run, report its exact error and stop. Do not fall through
-to another executable, which could silently target a different Orca build.
-
-## Load the version-matched guide before running Orca commands
-
-```text
-ORCA skills get orca-cli
-```
-
-Prefer `--json`. Use the selected executable's `--help` for commands or flags the guide does
-not cover. If a command reports that Orca is not running, start it with `ORCA open --json`
-and retry. If it fails with `runtime_access_denied`, your sandbox blocked the connection:
-re-run it with escalated permissions, and do not run `ORCA open` or restart Orca. If
-`skills get` is unknown, explain that updating Orca restores the guide; use `--help` for
-read-only discovery and do not guess unsupported commands.
+- Not running: `ORCA open --json`, retry.
+- `runtime_access_denied`: sandbox block; retry elevated, never open/restart.
+- Unknown `skills get`: explain update restores guide; restrict discovery to read-only `--help`, never guess.
