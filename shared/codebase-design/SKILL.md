@@ -1,9 +1,15 @@
 ---
 name: codebase-design
-description: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
+description: Design software module boundaries and interfaces, scan for deepening opportunities or implement named architecture findings.
 ---
 
 # Codebase Design
+
+Use the vocabulary below for seam questions. Load one additional workflow only when requested:
+
+- Sketch types and boundaries: [architect](architect.md).
+- Find deepening opportunities: [scan](improve-codebase-architecture.md).
+- Implement existing architecture findings: [fix issues](fix-architecture-issues.md). Never start from a scan alone.
 
 Design **deep modules**: lots of behaviour behind a small interface, testable at a clean seam. Use these terms exactly when designing or restructuring code.
 

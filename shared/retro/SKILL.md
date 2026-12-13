@@ -1,7 +1,6 @@
 ---
 name: retro
-description: "Conduct a retrospective on a coding session."
-disable-model-invocation: true
+description: Run a retrospective on a coding session.
 ---
 
 Suggest changes to the coding agent's **environment** that improve future runs.

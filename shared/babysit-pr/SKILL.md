@@ -9,7 +9,7 @@ description: Monitor a pull request through review and CI. Use when the user ask
 
 Handle checks/comments newer than the latest push only. Verify bot findings against source; read `.macroscope/check-run-agents/*.md` if present before Macroscope replies. CodeRabbit is advisory: review without waiting or blocking merge.
 
-Fix in-scope bugs and CI failures; distinguish infrastructure flakes. Prefer deleting/narrowing code. Explain dismissals in writing, resolve declined bot comments and list scope expansion as follow-ups (unneeded tests, irrelevant edge cases, extra compatibility or minor performance costs). Use `leaving-pr-comments` for every posted comment; include visual evidence when available.
+Fix in-scope bugs and CI failures; distinguish infrastructure flakes. Prefer deleting/narrowing code. Explain dismissals in writing, resolve declined bot comments and list scope expansion as follow-ups (unneeded tests, irrelevant edge cases, extra compatibility or minor performance costs). Use `~/.agents/skills/pr/leaving-pr-comments.md` for every posted comment; include visual evidence when available.
 
 ## Wait
 

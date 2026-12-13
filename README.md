@@ -21,6 +21,24 @@ bin/skill-locker           sync CLI
 
 If a skill is in both `shared/` and `machines/<host>/`, that machine uses its own copy. The `skill-locker` skill tells agents to pull before they edit skills and to push after.
 
+## Shared task families
+
+Each shared skill can match a request automatically. Call it directly to select a mode. Only the matching workflow is read; the old mode names are no longer separate commands.
+
+| Entry | Modes |
+|---|---|
+| `planning` | Scope a plan, write a spec, slice tickets, map long-running decisions |
+| `investigate` | Explain how, trace why, rephrase the last answer |
+| `codebase-design` | Design interfaces, sketch architecture, scan or implement findings |
+| `implement` | Current-branch ticket or coordinated integration |
+| `verification` | Create journey checks, create formal proofs, maintain proofs |
+| `sol-loop` | PR feedback, local report, adversarial review, blast radius, review and fix |
+| `pr` | Write or file, refresh a stale PR, post comments with review voice when applicable |
+| `handoff` | Transfer or take over work |
+| `mathito-mode` | Coordinate playbooks, handle unmatched work, ship with full stop or explicit full send |
+
+Other shared skills remain independent. Mathito can call them without duplicating their instructions. Designer and machine-specific skills retain their own scope.
+
 ## Extras
 
 Extras are agent files that are not skills. A machine uses an extra only when the path is in its `machines/<host>/extras` list. Then `link` makes `~/<path> -> <repo>/extras/<path>`.
@@ -57,7 +75,7 @@ Names of private repos, hosts and users stay out of the repo, in `~/.config/skil
 SKILL_LOCKER_PROTECTED_REPOS="my-org/my-repo:main"
 # SSH target that the user's own machine uses to reach this machine.
 SKILL_LOCKER_SSH_TARGET="me@my-host"
-# PR authors whose reviews use the Linus Torvalds voice (linus-review skill).
+# PR authors whose reviews use the Linus Torvalds voice (pr/linus-review.md).
 SKILL_LOCKER_LINUS_AUTHORS="some-login other-login"
 # Most Aspire stacks that agents may run at once on this machine (unset: no cap).
 SKILL_LOCKER_ASPIRE_MAX=2

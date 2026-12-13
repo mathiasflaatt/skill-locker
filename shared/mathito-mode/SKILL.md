@@ -1,7 +1,6 @@
 ---
 name: mathito-mode
-description: Route tasks to standalone skills or playbooks. Use /mathito-mode plan for planning only.
-disable-model-invocation: true
+description: Use for Mathito mode, cross-playbook orchestration, "figure it out", or explicit shipping requests ("ship it", "full stop", "full send").
 ---
 
 # Mathito mode
@@ -14,28 +13,28 @@ Restate goal and smallest solution. Ambiguous/untestable? Run **sharpen**, show 
 
 ## Routing
 
-Load only matching skills via Skill tool; for manual or linked-only skills read `~/.agents/skills/<name>/SKILL.md`. Outside shipping, named skills or narrow requests stop at their deliverable. Otherwise copy the matching `playbooks/<name>.md` steps into your task list.
+Use the narrowest matching family once. If already loaded, follow its selected route directly. Outside shipping, stop at the requested deliverable. For a local playbook copy its steps into your task list.
 
-- PR feedback **review-pr**, review-and-fix/local reports **sol-loop**, stale PR **modernize**, review voice **linus-review**, posting **leaving-pr-comments**.
-- Intake **triage**, current-branch ticket **implement**, assume ownership **takeover**, explicit Orca **orca-cli**.
-- App journeys **create-verification-skill**, formal checks **create-formal-verification-skill**, proof drift **maintain-formal-verification-skill**, TLA+ flows **statechart**.
-- Lessons **teach**, re-explain **wait-what**, session retrospective **retro**. Plans/feedback **lavish**, requested visual walkthroughs **explaining-visually**.
+- Review **sol-loop**; PR filing, rebases and comments **pr**.
+- Intake **triage**, tickets **implement**, explicit Orca **orca-cli**.
+- Journey or formal skill creation and proof drift **verification**, TLA+ flows **statechart**.
+- Lessons **teach**, session retrospective **retro**. Feedback **lavish**, requested visual walkthroughs **explaining-visually**.
 - Linked hosts only: standalone downloads `browser-artifacts`, running services `share-local-service`.
 
-- `plan` (`/mathito-mode plan`): `Mode: Plan`, section 1. **grilling** (docs mode), **to-spec**, multi-PR or **wayfinder**; approved slices **to-tickets**.
-- Huge/unclear/cross-cutting/unmatched: **figure-it-out**.
+- `/mathito-mode plan`, specs, decision maps and ticket slicing: **planning**. Standalone interviews: **grilling**.
+- Cross-cutting work without a narrower route: [figure it out](figure-it-out.md).
 - `prototype`: settle runnable forks via **prototype**.
 - `swarm`: parallel coverage/race/audit.
 - `bug-fix`: crashes/regressions/slowness; **diagnosing-bugs**, **tdd**.
-- `feature`: new behavior via **architect**, **tdd**; written specs **implement-spec**.
-- `refactoring`: structure only; **improve-codebase-architecture**, **fix-architecture-issues**.
+- `feature`: new behavior via **codebase-design**, **tdd**; written specs **implement**.
+- `refactoring`: structure only. Architecture scans and named findings use **codebase-design**.
 - `backlog-refinement`: grooming/sprint readiness **jira**.
-- `investigation`: how or why something works; **how**, **why**, **research**.
+- `investigation`: explanation or clarification **investigate**, external facts **research**.
 - `authoring-a-skill`: skills/agent files **writing-for-agents**, **skill-locker**.
-- Stop/resume/transfer: `pause-safely`, `session-pickup`, **handoff**.
-- `ship`: **full-stop** default; **full-send** only on explicit “full send”. Both enter `ship.md` once. Always **sol-loop**, file **pr**, monitor **babysit-pr**. Check bot claims against code.
+- Pause/resume: `pause-safely`, `session-pickup`. Transfer or takeover: **handoff**.
+- Shipping requests: follow [Ship](playbooks/ship.md) once. Full stop by default, never merge. Only explicit “full send” permits the merge path; confirm first. Both require **sol-loop** approval on the final diff regardless of kickoff. If blocked, stop and ask. File **pr**, monitor **babysit-pr**. Check bot claims against code.
 
-Code: **ponytail** full throughout, including briefs. Data shape first. Boundaries **architect** with **codebase-design**; alternatives **arena**; contested **interrogate**; many callers **blast-radius**.
+Code: **ponytail** full throughout, including briefs. Data shape first. Alternatives **arena**; adversarial review or downstream impact **sol-loop** in the corresponding read-only mode.
 
 - Domain/ADRs/glossary: **domain-modeling**. Library/SDK/CLI/cloud API questions: **find-docs** (ctx7) first.
 - UI: `designer` routes private skills; otherwise **frontend-design**. Verify via browser/iOS Simulator.

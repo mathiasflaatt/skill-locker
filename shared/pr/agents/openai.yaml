@@ -1,3 +1,3 @@
 interface:
   display_name: "PR"
-  short_description: "File a PR with a body that is fast to review"
+  short_description: "Write, file or refresh a PR, or post GitHub comments"

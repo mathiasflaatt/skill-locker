@@ -14,7 +14,7 @@ Before Docker, record `docker ps -aq` and `docker volume ls -q`. After committin
 
 Before Aspire startup run `~/.agents/bin/aspire-stacks prune`. Count remaining stacks against positive `SKILL_LOCKER_ASPIRE_MAX` in `~/.config/skill-locker/local.env` (unset: unlimited). At capacity queue stack work including startup tests; name live stacks when asking. Builds/unit tests can proceed.
 
-For any `implement-spec`, replace final `code-review` with `sol-loop` against the integration base. One implementer subagent fixes findings.
+For `implement` integration mode or a project `implement-spec`, replace final `code-review` with `sol-loop` against the integration base. One implementer subagent fixes findings.
 
 # Leading long runs in T3 Code
 

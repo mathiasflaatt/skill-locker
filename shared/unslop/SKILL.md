@@ -1,7 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from any writing.
-disable-model-invocation: true
+description: Remove AI writing habits when editing prose.
 ---
 
 For pstack, read `~/.agents/pstack/claude-code.md` once per session and map Cursor names. Scan, then rewrite without changing meaning or intended tone. Other skills cite these rule IDs. Preserve gaps.

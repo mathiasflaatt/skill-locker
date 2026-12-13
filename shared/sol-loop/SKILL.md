@@ -1,11 +1,19 @@
 ---
 name: sol-loop
-description: 'Review a change in a loop until approved, running two whole-diff reviewers in parallel: GPT 6.2 Sol alongside Gemini 4 Neon. Use when the user says "sol loop", asks to review and fix their own branch, PR, or work in progress, or asks for a review report on local changes. For feedback on a PR without fixing it, use review-pr.'
+description: Review a PR or local diff, assess blast radius, challenge a design, or review and fix in a sol loop.
 ---
 
 ## Modes
 
-Default: fix minimally between rounds until approved. Report (no fixes): steps 1–2 once, then `rubric.md` report.
+For PRs apply `~/.agents/skills/pr/linus-review.md` once per review. Choose one mode:
+
+- Adversarial challenge: [interrogate](interrogate.md) only.
+- Downstream impact: [blast radius](blast-radius.md) only.
+- PR feedback without edits: [PR review](review-pr.md) only. Post only on request.
+- Local review without edits: steps 1–2 once, then `rubric.md` report.
+- Explicit sol loop, review-and-fix or Ship gate: fix minimally between rounds until approved.
+
+Default to feedback without edits. The following reviewer rules apply to PR feedback, local review and fix loops.
 
 Only two parallel whole-diff seats (including UI): Sol S `gpt-6.2-sol`, Neon N `gemini-4-neon`. Missing model blocks; report it. Match parent effort (inherit or cap).
 
