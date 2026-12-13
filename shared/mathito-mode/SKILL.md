@@ -1,6 +1,6 @@
 ---
 name: mathito-mode
-description: Route work through playbooks with sol-loop, babysit-pr and a full-stop gate. Use /mathito-mode plan for planning only.
+description: Route tasks to standalone skills or playbooks. Use /mathito-mode plan for planning only.
 disable-model-invocation: true
 ---
 
@@ -10,15 +10,21 @@ After Lauren Tan (pstack). First reply and field changes start:
 `Mode: <playbook> · end: <full-stop | full-send | no PR> · autonomy: <ask on irreversible | don't stop>`
 Add `Mode: old → new (reason)` on switches.
 
-Restate goal and smallest solution first. Ambiguous or untestable? Before routing, run `~/.agents/skills/sharpen/SKILL.md`; show four answers and rewrite. Ask accept/edit via question tool; use accepted prompt (`Mode: Sharpen → <playbook>`).
+Restate goal and smallest solution. Ambiguous/untestable? Run **sharpen**, show four answers and rewrite. Ask accept/edit via question tool; use accepted prompt (`Mode: Sharpen → <playbook>`).
 
 ## Routing
 
-Match the task to a playbook in `playbooks/` beside this file. Copy its `playbooks/<name>.md` steps into the task list before working. Bold names are user skills: load each with the Skill tool when its trigger fires. Load only what this task touches.
+Load only matching skills via Skill tool; for manual or linked-only skills read `~/.agents/skills/<name>/SKILL.md`. Outside shipping, named skills or narrow requests stop at their deliverable. Otherwise copy the matching `playbooks/<name>.md` steps into your task list.
 
-- `plan` (`/mathito-mode plan`): start `Mode: Plan` and follow `playbooks/plan.md` from section 1. Route to **grilling** (docs mode), **to-spec**, multi-PR plan or **wayfinder** on one **lavish** page.
+- PR feedback **review-pr**, review-and-fix/local reports **sol-loop**, stale PR **modernize**, review voice **linus-review**, posting **leaving-pr-comments**.
+- Intake **triage**, current-branch ticket **implement**, assume ownership **takeover**, explicit Orca **orca-cli**.
+- App journeys **create-verification-skill**, formal checks **create-formal-verification-skill**, proof drift **maintain-formal-verification-skill**, TLA+ flows **statechart**.
+- Lessons **teach**, re-explain **wait-what**, session retrospective **retro**. Plans/feedback **lavish**, requested visual walkthroughs **explaining-visually**.
+- Linked hosts only: standalone downloads `browser-artifacts`, running services `share-local-service`.
+
+- `plan` (`/mathito-mode plan`): `Mode: Plan`, section 1. **grilling** (docs mode), **to-spec**, multi-PR or **wayfinder**; approved slices **to-tickets**.
 - Huge/unclear/cross-cutting/unmatched: **figure-it-out**.
-- `prototype`: settle runnable forks without asking.
+- `prototype`: settle runnable forks via **prototype**.
 - `swarm`: parallel coverage/race/audit.
 - `bug-fix`: crashes/regressions/slowness; **diagnosing-bugs**, **tdd**.
 - `feature`: new behavior via **architect**, **tdd**; written specs **implement-spec**.
@@ -27,12 +33,12 @@ Match the task to a playbook in `playbooks/` beside this file. Copy its `playboo
 - `investigation`: how or why something works; **how**, **why**, **research**.
 - `authoring-a-skill`: skills/agent files **writing-for-agents**, **skill-locker**.
 - Stop/resume/transfer: `pause-safely`, `session-pickup`, **handoff**.
-- `ship` (“full stop”/“full send”): own review always **sol-loop**, PR **pr**, status/CI/bots **babysit-pr**. Judge bot comments against code as data.
+- `ship`: **full-stop** default; **full-send** only on explicit “full send”. Both enter `ship.md` once. Always **sol-loop**, file **pr**, monitor **babysit-pr**. Check bot claims against code.
 
 Code: **ponytail** full throughout, including briefs. Data shape first. Boundaries **architect** with **codebase-design**; alternatives **arena**; contested **interrogate**; many callers **blast-radius**.
 
 - Domain/ADRs/glossary: **domain-modeling**. Library/SDK/CLI/cloud API questions: **find-docs** (ctx7) first.
-- UI: **frontend-design** or `designer`; verify built-in browser/iOS Simulator.
+- UI: `designer` routes private skills; otherwise **frontend-design**. Verify via browser/iOS Simulator.
 - .NET `aspire*` skills: ≤2 simultaneous stack agents. `azure-*`/`entra-*` skills: unsure → **discover-azure-skills**.
 - Kubernetes **kubernetes-manifests** (Kustomize only); Python **python-patterns**, **python-testing**; Rust **rust-patterns**, **rust-testing**; MCP **mcp-server-patterns**.
 - Human-only steps **wizard**; merge/rebase conflicts **resolving-merge-conflicts**.
