@@ -6,107 +6,56 @@ disable-model-invocation: true
 
 # Variants
 
-This skill takes one described piece of UI and builds three versions that differ on purpose. They go behind a picker in the real page, so you can flip between them and choose.
-
-It produces candidates and never ranks them. Reviewing existing UI is `interface-review` and `better-interface`, stress testing one component is `break` and working through a component's states is `state-machine`.
-
-## Different answers, not different tints
-
-Each variant is a different answer to the same brief, on an axis this collection owns:
-
-| Axis | Owner | What varies |
-| --- | --- | --- |
-| Structure | `better-layout` | Grouping, order, column count, what collapses |
-| Density | `better-layout` | Spacing scale, how much fits |
-| Emphasis | `better-colors` | Where filled color goes, what recedes |
-| Type | `better-typography` | Scale steps, weight contrast, measure |
-| Voice | `better-writing` | Labels, tone, how much copy |
-
-Pick **one primary axis** and give each variant a different position on it. The axis names the picker's group heading. Secondary choices follow from it rather than varying on their own. A dense variant may need a smaller type step, and that is coherence, not a second axis.
-
-## The floor every variant clears
-
-Before a variant enters the picker it clears `better-interface`'s escalation triggers, which are:
-
-- Every control has an accessible name and a visible focus indicator.
-- Keyboard reaches everything a pointer does.
-- Motion and auto-playing content respect `prefers-reduced-motion`.
-- Nothing clips, overlaps or becomes unreachable at 320px width or 200% zoom.
-- Body and control text pass their required contrast ratio.
-- No state or meaning rides on color alone, and no state change on motion alone.
-- A destructive action has a confirmation, an undo or a distinct treatment.
-- Truncated content has a way to reach the full value.
-- Nothing hides past a scroll edge or behind a disclosure with no visible cue.
-- Every error names a way to recover.
-- No semantic color is used against its meaning, such as the danger hue on a non-destructive action.
-
-That floor is identical across variants. It is not an axis and never trades against one. Where a direction can only work by breaking it, say so and drop the direction.
+Build distinct answers to one brief behind a picker on the real page. Don't rank them. For review use `interface-review` and `better-interface`, stress testing `break`, product states `state-machine`.
 
 ## 1. Scope one piece
 
-One piece of UI per run. "The dashboard" is not a piece; the metric card is. Where the request spans several, list the candidates and ask which one to explore.
-
-Restate the brief in one sentence: what the thing is, where it renders, what it has to do.
+Explore the metric card, not the dashboard. If several pieces, list candidates and ask which. Restate piece, location and job in one sentence.
 
 ## 2. Learn the ground
 
-Variants have to look like they could ship tomorrow, so read what they stand on:
-
-- The styling system, the component library and any motion library.
-- The tokens: color, spacing, radius, type scale, easing.
-- The product's density and voice. A dense professional tool bounds how far the boldest variant may go.
-- Where the piece renders: against what background, beside which neighbours, at which widths.
-
-With no project to read, use neutral grays, one accent and the system font stack, and say that is what you did.
+Read styling, component and motion libraries; color, spacing, radius, type and easing tokens; product density and voice; host background, neighbors and widths. Keep directions shippable within those bounds. Without a project, disclose using neutral grays, one accent and system fonts.
 
 ## 3. Name the axis before writing code
 
-Default to three variants. Go to five only when asked.
+Choose one primary axis as picker group heading. Vary secondary choices only as consequences:
 
-Write the set down first, a name and an axis position each. Names say what the direction is, so `Quiet`, `Editorial`, `Dense`, never `Option A`.
+- `better-layout`: structure (grouping, order, columns, collapse) or density (spacing, capacity).
+- `better-colors`: emphasis (filled color versus recession).
+- `better-typography`: type (scale steps, weight contrast, measure).
+- `better-writing`: voice (labels, tone, copy length).
 
-This step is done when no two variants share a position and you can state each one's axis in a phrase.
+List three variants (five only on request), each with a descriptive name like Quiet or Editorial and a distinct position in one phrase. Move or cut cosmetic duplicates.
 
-## 4. Build it into the real page
+## 4. Build
 
-Host the variants on the page that will actually contain the piece, with the real chrome, the real neighbours and realistic data.
+Use real page chrome and neighbors, product copy, plausible names and actual item counts. Avoid lorem ipsum and artificially short lists that hide structural differences. Render one full-size variant at a time; thumbnails distort spacing and scale. Without a host, use one self-contained HTML file with the same picker.
 
-Select with a URL search param such as `?__variant=quiet`, so every variant is a link you can send someone. A grouped list beside the piece sets it. Where there is no room beside the piece, it moves above it as a select with the same groups. [picker.md](picker.md) holds the spec.
+Follow [picker.md](picker.md): shareable URL parameter (`?__variant=quiet`), independently scrolling grouped list beside piece, grouped select above when tight. Keep picker visibly outside project styling. Variants may import production components; only host imports variants; no other harness imports into production.
 
-Render one variant at a time, full size. Thumbnails distort spacing and scale, and spacing is usually the thing you are choosing between.
+Before admission enforce all `better-interface` escalation checks equally. Explain and drop directions that require exceptions:
 
-Variant files may import production components. Only the hosting page imports a variant, and nothing else imports from the harness.
+- Accessible control names, visible focus, keyboard parity with pointer.
+- Motion and autoplay respect `prefers-reduced-motion`.
+- No clipping, overlap or unreachable content at 320px or 200% zoom.
+- Required body/control contrast; no color-only meaning/state or motion-only changes. Respect semantic colors.
+- Destructive actions have confirmation, undo or distinct treatment.
+- Full truncated values accessible; visible cues for scroll overflow and disclosures.
+- Every error explains recovery.
 
-Where no page can host it, build one self-contained HTML file and keep the same picker.
+## 5. Present and stop
 
-Give every variant real content: product-shaped copy, plausible names and the number of items the page will really carry. Lorem ipsum and three rows make every structure look good.
-
-## 5. Present the tradeoffs and stop
-
-Load the page once in a browser already at hand and flip through every variant. Each one renders, each interaction responds and the console is clean. With no browser at hand, say so and hand the URL over for the user to check.
-
-Then hand the decision over:
+Load once in an available browser; flip through all variants. Verify rendering, interactions and clean console. Otherwise disclose and give URL for user verification.
 
 | Variant | Axis position | Right when | Costs |
 | --- | --- | --- | --- |
-| Quiet | Lowest visual weight | The page is used daily | Least memorable |
-| Editorial | Largest type, most space | The moment deserves weight | Eats vertical space |
+| Quiet | Lowest visual weight | Daily use | Less memorable |
+| Editorial | Largest type, most space | A moment deserves weight | Eats vertical space |
 
-Say where the picker is running, which key flips it and which width you judged at. The answer can change between 375px and 1440px.
+Give picker URL, switching key and evaluated width (375px and 1440px may differ). Never mark favorites. If asked directly, base advice on exposure frequency and product personality.
 
-Never mark a favourite in the table. Asked directly, answer from how often the piece is seen and from the product's personality, not from which one you enjoyed building.
+## 6. Promote or iterate
 
-## 6. Promote one, delete the rest
+On selection implement winner in place per project conventions. Remove alternatives, picker and host variant imports. Search variant names and `__variant`; check diff for harness remnants.
 
-On a choice, build that variant properly where it belongs, following the project's own conventions. Then delete the other variants, the picker and the hosting page's import of the variants. Search for the variant names and the `__variant` param, and check the diff leaves nothing of the harness behind.
-
-Asked for another round instead, keep the harness and run **Name the axis before writing code** again, taking new positions around the direction the user leaned toward.
-
-## Before you finish
-
-| Mistake | Fix |
-| --- | --- |
-| Variants differ only in accent color or a few words | Move one to a different position on the primary axis, or cut it |
-| Lorem ipsum, three rows, "Jane Doe" | Real copy and the item count the page will really carry |
-| Picker restyled with the project's tokens | Keep it visibly outside the design system |
-| One long row of tabs, one per variant | A grouped list beside the piece that scrolls on its own; a select above it where the list does not fit |
+For another round keep harness and repeat step 3 around the preferred direction.
