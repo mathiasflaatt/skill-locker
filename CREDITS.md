@@ -44,7 +44,6 @@ Most skills in this repo are copies of work by other authors. Each copy keeps it
 | `create-verification-skill` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill) | MIT | yes |
 | `figure-it-out` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/figure-it-out) | MIT | yes |
 | `how` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/how) | MIT | yes |
-| `in-your-own-words` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/in-your-own-words) | MIT | yes |
 | `interrogate` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/interrogate) | MIT | yes |
 | `maintain-formal-verification-skill` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/maintain-formal-verification-skill) | MIT | yes |
 | `sharpen` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/sharpen) | MIT | yes |
@@ -52,10 +51,8 @@ Most skills in this repo are copies of work by other authors. Each copy keeps it
 | `unslop` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) | MIT | yes |
 | `why` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/why) | MIT | yes |
 | `extras/.agents/pstack/claude-code.md` (Cursor → Claude Code map for the pstack skills) | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/docs/harness/claude-code.md) | MIT | yes |
-| `grill-me` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | yes |
 | `implement` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | yes |
 | `explaining-visually` | Andreas Rødland | [rodlandA/claude-workflow-kit](https://github.com/rodlandA/claude-workflow-kit/tree/main/skills/explaining-visually) | MIT | yes |
-| `grill-with-docs` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | yes |
 | `mathito-mode` (variant of `poteto-mode`, routed to the skills in this repo; `principles/` from the `principle-*` skills, `playbooks/swarm.md` from `swarm`) | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills) | MIT | yes (`principles/` no) |
 | `hallmark` (designer agent) | Together AI | [Nutlope/hallmark](https://github.com/Nutlope/hallmark/tree/main/skills/hallmark) | MIT | yes |
 | `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`, `break`, `build-design`, `explain-interface`, `interface-review`, `state-machine`, `variant` (designer agent) | Jakub Krehel | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | MIT | yes |
@@ -67,7 +64,6 @@ Most skills in this repo are copies of work by other authors. Each copy keeps it
 - `shared/skill-locker/`
 - `shared/fix-architecture-issues/` (runs Matt Pocock's `implement-spec` flow)
 - `shared/linus-review/`
-- `shared/planning/`
 - `shared/review-pr/` (built on `sol-loop` and the tstack `council` skill by Theo Browne)
 - `machines/*/` skills
 - `extras/.agents/AGENTS.md`, `extras/.agents/hooks/`, `extras/.agents/lavish/` (house style for the Lavish skill by Kun Chen)

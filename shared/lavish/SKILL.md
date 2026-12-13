@@ -1,6 +1,6 @@
 ---
 name: lavish
-description: Use lavish-axi for annotatable HTML when presenting plans, comparisons, diagrams, tables, code views/diffs, reports, prototypes, review loops or anything clearer visually.
+description: Use lavish-axi for plans, feedback loops, comparisons, diagrams, tables, diffs, reports and prototypes. Dedicated visual walkthroughs use explaining-visually instead.
 license: MIT
 metadata:
   author: Kun Chen (kunchenguid)

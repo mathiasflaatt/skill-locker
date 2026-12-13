@@ -1,9 +1,9 @@
 ---
 name: grilling
-description: Grill the user relentlessly about a plan, design, or idea. Use when the user says "grill me" (or any 'grill' phrase), or wants to stress-test their thinking.
+description: Use for any "grill" request or to stress-test a plan, design or idea. Docs mode records decisions.
 ---
 
-Map decisions and dependencies as a **design tree**. Interview in rounds:
+Map decisions and dependencies as a **design tree**. In docs mode (planning or requested documentation), invoke `domain-modeling` first and record settled glossary terms and ADRs as you go. Interview in rounds:
 
 1. Dispatch sub-agents for discoverable facts; never ask the user. Pending research blocks only dependent questions. Ask the rest now rather than waiting for exploration to finish.
 2. Ask the entire **frontier** now: every decision with settled prerequisites. Defer anything depending on another open question. Before asking about terminology, naming or ADRs, invoke `domain-modeling`.

@@ -1,26 +1,26 @@
 ### Plan
 
-**You own the plan, not the code. The plan is the deliverable. Do not implement.** The `planning` skill and mathito-mode both run this file.
+**You own the plan, not the code. The plan is the deliverable. Do not implement.**
 
 ## 1. Route
 
-One or two files with an obvious approach: skip the plan, say so, go to Feature or Bug fix.
+One or two files with an obvious approach: give a short plan and wait for approval before switching to Feature or Bug fix.
 
 Otherwise size the scope, then ask the user to pick the route as the first `.question` form on the Lavish page (section 2), not with the harness's question tool. Your recommendation is the `rec` option, and each option has one line on why it fits or not:
 
 | Route | Scope | Output |
 |---|---|---|
-| **grill-with-docs** | An idea or design still loose. The user's thinking needs a stress test before anything is written. | Settled decisions, glossary terms, ADRs |
+| **grilling** (docs mode) | An idea or design still loose. The user's thinking needs a stress test before anything is written. | Settled decisions, glossary terms, ADRs |
 | **to-spec** | One PR's worth, already discussed. | One spec on the issue tracker |
 | **Multi-PR plan** (section 3) | Several PRs or phases, one session can hold it. | A plan page with PRs, dependencies, verification |
 | **wayfinder** | Bigger than one session, wrapped in fog. | A map of decision tickets on the issue tracker |
 
-Routes chain: a loose idea runs grill-with-docs first, then the route its result fits. Put the chosen route in the mode line: `Mode: Plan (grill-with-docs → to-spec)`.
+Routes chain: a loose idea runs grilling in docs mode first, then the route its result fits. Put the chosen route in the mode line: `Mode: Plan (grilling → to-spec)`.
 
 ## 2. Rules for every route
 
 - **Lavish.** Load **lavish** and follow AGENTS.md "Feedback loops use Lavish": one artifact file per topic (`.lavish/<topic>.html`), styled with `paper.css`, laid out by `~/.agents/lavish/GUIDE.md` (Plan mode; grill rounds use the Grill mode). Give the session link. Each route shows its work there, not in chat:
-  - grill-with-docs: each grill question is a `.question` form, recommended answer marked `rec`; decisions and new glossary terms move into **Settled so far** as they settle.
+  - grilling (docs mode): each grill question is a `.question` form, recommended answer marked `rec`; decisions and new glossary terms move into **Settled so far** as they settle.
   - to-spec: the spec as a page (what changes and why, today versus after, steps, where in the code) before you publish it.
   - Multi-PR plan: section 3.
   - wayfinder: the map (destination, decision tickets, which waits on which) as a drawing that links each ticket.

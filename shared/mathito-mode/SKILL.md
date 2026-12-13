@@ -1,6 +1,6 @@
 ---
 name: mathito-mode
-description: Mathias's poteto-mode variant. Use for /mathito-mode or "mathito mode". Visual scope routing, sol-loop, babysit-pr and full-stop gate.
+description: Route work through playbooks with sol-loop, babysit-pr and a full-stop gate. Use /mathito-mode plan for planning only.
 disable-model-invocation: true
 ---
 
@@ -16,7 +16,7 @@ Restate goal and smallest solution first. Ambiguous or untestable? Before routin
 
 Match the task to a playbook in `playbooks/` beside this file. Copy its `playbooks/<name>.md` steps into the task list before working. Bold names are user skills: load each with the Skill tool when its trigger fires. Load only what this task touches.
 
-- `plan` (/planning): scope via **grill-with-docs**, **to-spec**, multi-PR plan or **wayfinder**; one **lavish** page.
+- `plan` (`/mathito-mode plan`): start `Mode: Plan` and follow `playbooks/plan.md` from section 1. Route to **grilling** (docs mode), **to-spec**, multi-PR plan or **wayfinder** on one **lavish** page.
 - Huge/unclear/cross-cutting/unmatched: **figure-it-out**.
 - `prototype`: settle runnable forks without asking.
 - `swarm`: parallel coverage/race/audit.
