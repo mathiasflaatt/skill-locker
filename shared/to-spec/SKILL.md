@@ -4,7 +4,7 @@ description: "Turn the current conversation into a spec and publish it to the pr
 disable-model-invocation: true
 ---
 
-Synthesize the conversation and codebase. Explore unfamiliar areas, use the domain glossary and respect relevant ADRs.
+Synthesize the conversation and codebase without interviewing the user. Explore unfamiliar areas, use the domain glossary and respect relevant ADRs.
 
 For missing tracker or label conventions, read `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md`; ask if absent. If available, invoke `writing-github-issues` via Skill. Its rules and format override this template.
 

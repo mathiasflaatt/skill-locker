@@ -4,7 +4,7 @@ Report tersely, even at grammar's expense. Use 80% ASD-STE100 for prose; project
 
 Prefer `edit`. Bulk scripts must fail on missing matches. Inspect `git diff`.
 
-# Delegation
+# Subagent delegation
 
 Use native background subagents (`task`/`Agent`) and completion notifications except for T3 leads below. Select the newest listed version of each chosen model family explicitly. Use `handoff` for ownership transfers; load `orca-cli` only for requested Orca work.
 
@@ -16,7 +16,7 @@ Before Aspire startup run `~/.agents/bin/aspire-stacks prune`. Count remaining s
 
 For any `implement-spec`, replace final `code-review` with `sol-loop` against the integration base. One implementer subagent fixes findings.
 
-# T3 Code leads across turns
+# Leading long runs in T3 Code
 
 One lead launches all workers directly. Native subagents finish within the turn. For longer work:
 
@@ -27,8 +27,8 @@ One lead launches all workers directly. Native subagents finish within the turn.
 
 Verify machine claims with commands first.
 
-# Feedback
+# Feedback loops use Lavish
 
-For plans, interviews, brainstorming and decisions, load `lavish`. Follow repo question order. Read `~/.agents/lavish/GUIDE.md` first (`example.html` nearby). Copy and link adjacent `paper.css` instead of CDN styles except for app mockups matching their UI.
+For plans, interviews, brainstorming and decisions, load `lavish`. Follow repo question order. Read `~/.agents/lavish/GUIDE.md` first (`example.html` nearby). Copy `~/.agents/lavish/paper.css` into the artifact folder and link `href="paper.css"` instead of CDN styles, except for app mockups matching their UI.
 
 Keep one HTML artifact and live session per topic. Share the printed link with `SKILL_LOCKER_LINK_NOTE` from `~/.config/skill-locker/local.env` if set. Collect answers via `lavish-axi poll`; revise in place and announce rounds via `lavish-axi poll <file> --agent-reply "…"`.

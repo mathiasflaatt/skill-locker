@@ -47,7 +47,7 @@ First read each applicable `principles/<name>.md` fully, including playbook refe
 - `prove-it-works` before completion; `fix-root-causes` debugging; `sequence-verifiable-units` multistep/stacks; `test-behavior-not-implementation` tests; `explain-the-number` before measurement/trust/reporting.
 - `guard-the-context-window` large inputs/outputs/fan-out; `never-block-on-the-human` reversible decisions; `encode-lessons-in-structure` repeated instructions.
 
-Same failure after two fixes: stop. `attack-the-premise`: one review-only Fable agent (Claude Code `fable`; Copilot newest `claude-fable-*`; disclose unavailable → `opus` xhigh). Supply output, attempts and diff. Request shared premise and root cause; base third attempt on diagnosis and name it in reply.
+**Two red runs** (same failure after two fixes): stop. `attack-the-premise`: one review-only Fable agent (Claude Code `fable`; Copilot newest `claude-fable-*`; disclose unavailable → `opus` xhigh). Supply output, attempts and diff. Request shared premise and root cause; base third attempt on diagnosis and name it in reply.
 
 ## Execution
 

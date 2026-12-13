@@ -73,7 +73,7 @@ No top-level effects. Edits/theme/motion changes remount; clean up completely. S
 
 ## Events
 
-Monitor events carry the source line and element, not just the reader's text:
+Monitor events identify the source line and element. Whole-page comments use `GENERAL` instead of `L<line>`.
 
 ```text
 [slug] COMMENT <id> L<line> [<section> › <element>] "<quote>" :: <text>

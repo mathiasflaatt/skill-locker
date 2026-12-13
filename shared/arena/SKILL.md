@@ -10,14 +10,15 @@ Map pstack Cursor names via `~/.agents/pstack/claude-code.md` once/session. Star
 
 ## A. Frame
 
-Define one artifact prompt. Reserve 3–6 task-specific, gradeable criteria for judging.
+1. Define one artifact prompt.
+2. Reserve 3–6 task-specific, gradeable criteria for judging.
+3. Read `arena runners` and `arena cross-judge pool` from `~/.cursor/rules/pstack-models.mdc`; default each missing list to `claude-opus-5-5-xhigh`, `grok-4.7-xhigh-fast`. Families: `claude-*`; `grok-*` includes `cursor-grok-*` and `composer-*`.
 
-Read `arena runners` and `arena cross-judge pool` from `~/.cursor/rules/pstack-models.mdc`; default each missing list to `claude-opus-5-5-xhigh`, `grok-4.7-xhigh-fast`. Families: `claude-*`; `grok-*` includes `cursor-grok-*` and `composer-*`.
+   - `auto`/`inherit-parent`: omit `model`.
+   - Rejected runner: try the family default (Composer → `grok-4.7-xhigh-fast`). If absent or rejected, take the closest valid same-family slug in Task's error message; otherwise drop the seat. Restore a minimum of two seats (one for single-entry lists) by repeating surviving models or omitting `model` if none remain. Report substitutions, drops and additions.
+   - Add runners for multiple directions; repeat models for generation-heavy work. Set reasoning/speed per **poteto-mode** Subagents.
 
-- `auto`/`inherit-parent`: omit `model`.
-- Rejected runner: try the family default (Composer → `grok-4.7-xhigh-fast`). If absent or rejected, take the closest valid same-family slug in Task's error message; otherwise drop the seat. Restore a minimum of two seats (one for single-entry lists) by repeating surviving models or omitting `model` if none remain. Report substitutions, drops and additions.
-- Add runners for multiple directions; repeat models for generation-heavy work. Set reasoning/speed per **poteto-mode** Subagents.
-- Isolate outputs in separate worktrees or `/tmp/arena-<slug>/candidate-<n>/` (**separate-before-serializing-shared-state**).
+4. Isolate outputs in separate worktrees or `/tmp/arena-<slug>/candidate-<n>/` (**separate-before-serializing-shared-state**).
 
 ## B. Fan out
 

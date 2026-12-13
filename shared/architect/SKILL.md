@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Map pstack's Cursor names via `~/.agents/pstack/claude-code.md` once per session. Start a todo per phase.
 
-## A. Ground
+## Phase A: Ground the problem
 
 Run **how** on every affected subsystem and produce its architectural explanation. For ownership or layering changes, run **why** too; treat existing rationale as a constraint. Skip grounding only for isolated greenfield work.
 

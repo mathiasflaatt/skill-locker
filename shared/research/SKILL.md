@@ -1,6 +1,6 @@
 ---
 name: research
-description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
+description: Research a topic, gather documentation or API facts, or delegate background reading.
 ---
 
-Delegate in background; keep working. Require primary citations per claim. Follow repo conventions; otherwise choose and report a sensible location.
+Delegate in background; keep working. Write findings to one Markdown file in the repo. Cite only primary sources per claim: official docs, source code, specs or first-party APIs. Follow repo conventions; otherwise choose and report the location.
