@@ -8,17 +8,29 @@ Before building or changing UI, use **prototype**. Validate the design before pr
 
 Prefer `edit`. Bulk scripts must fail on missing matches. Inspect `git diff`.
 
+# Model routing
+
+Route chats and workers by task where supported. Honor explicit overrides.
+
+- Planning, architecture, complex or high-stakes work: `gpt-6.3-astra`.
+- Routine implementation and fixes: `claude-opus-5.5`.
+- General chat, research and investigation: `gemini-4-neon`.
+- Review loops and judges: `gpt-6.1-sol`.
+- Lightweight lookups, formatting and mechanical edits: `claude-haiku-5.5`.
+
+Route fixes separately. Report unavailable models; never silently substitute.
+
 # Subagent delegation
 
-Use native background subagents (`task`/`Agent`) and completion notifications except for T3 leads below. Select the newest listed version of each chosen model family explicitly. Use `handoff` for ownership transfers.
+Use native background `task`/`Agent` completion notifications except for T3 leads below. Set `model` by role. Transfer ownership via `handoff`.
 
-Give parallel implementers separate `git worktree add` checkouts by absolute path. Review committed diffs. Serialize merger subagents: merge each reviewed slice into integration, resolve conflicts, verify and report merge SHA.
+Give parallel implementers separate absolute `git worktree add` paths. Review committed diffs. Serialize merger agents: integrate reviewed slices, resolve conflicts, verify and report merge SHA.
 
 Before Docker, record `docker ps -aq` and `docker volume ls -q`. After committing, stop your stack, remove only new containers/volumes confirmed yours by name, label or mount, then `git -C <main> worktree remove <your-path>`. Keep branches. Report cleanup; parent finishes interrupted cleanup. Never touch others' resources.
 
 Before Aspire startup run `~/.agents/bin/aspire-stacks prune`. Count remaining stacks against positive `SKILL_LOCKER_ASPIRE_MAX` in `~/.config/skill-locker/local.env` (unset: unlimited). At capacity queue stack work including startup tests; name live stacks when asking. Builds/unit tests can proceed.
 
-For `implement` integration mode or a project `implement-spec`, replace final `code-review` with `sol-loop` against the integration base. One implementer subagent fixes findings.
+For `implement` integration or project `implement-spec`, replace final `code-review` with `sol-loop` against integration base. One implementer fixes findings.
 
 # Leading long runs in T3 Code
 

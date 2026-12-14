@@ -8,7 +8,7 @@ Run **investigate** (how) on every affected subsystem and produce its architectu
 
 ## B. Sketch
 
-Run **arena** with grounding artifacts and `references/runner-prompt.md` for each runner. Substitute `architect runners` from `pstack-models.mdc` for `arena runners`; default to `claude-opus-5-5-xhigh` and `grok-4.7-xhigh-fast` if absent. Apply arena A alias/rejection rules.
+Run **arena** with `gpt-6.3-astra` for architectural design. Give each runner the grounding artifacts and `references/runner-prompt.md`.
 
 Write caller usage first; derive types, class shapes, module boundaries, signatures, `not implemented` bodies and pseudocode. Require at least two structurally distinct designs before synthesis, even if the first works. Vary the whole shape, not individual fixes (**exhaust-the-design-space**).
 

@@ -17,9 +17,9 @@ Leave user's tree untouched. Gather brief title/body intent, standards, load and
 
 From diff, announce door (one-way per sol-loop, otherwise two-way), blast and cumulative depth in one line before dispatch:
 
-- Always: both sol-loop seats (Sol and Neon); highlight risks.
+- Always: both independent Sol seats (A and B); highlight risks.
 - One-way: identify and prove decisive safety fact by execution (blast-radius steps 2,5).
-- Contained (internal single module): no extra seat. Wide (shared, many callers, cross-project/data consumers) or public (external contract, wire format, deployed infra, customer-visible): add `gpt-6.2-sol` blast seat matching parent effort.
+- Contained (internal single module): no extra seat. Wide (shared, many callers, cross-project/data consumers) or public (external contract, wire format, deployed infra, customer-visible): add a separate `gpt-6.1-sol` blast seat matching parent effort.
 
 ## 3. Verify
 

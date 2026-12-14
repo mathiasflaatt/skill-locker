@@ -15,7 +15,7 @@ For PRs apply `~/.agents/skills/pr/linus-review.md` once per review. Choose one 
 
 Default to feedback without edits. The following reviewer rules apply to PR feedback, local review and fix loops.
 
-Only two parallel whole-diff seats (including UI): Sol S `gpt-6.2-sol`, Neon N `gemini-4-neon`. Missing model blocks; report it. Match parent effort (inherit or cap).
+Run two independent whole-diff reviews (A and B, including UI), both `gpt-6.1-sol`. Each applies every lens before seeing the other verdict. Missing Sol blocks approval. Match parent effort (inherit or cap). Assign fixes separately per personal AGENTS.md "Model routing".
 
 Focus on **one-way doors**: schema/migrations, stored-data deletion/rewrites, auth/RLS/tenant isolation, public contracts/wire formats, Terraform state.
 
@@ -47,7 +47,7 @@ Separate spec and standards. Flag unnecessary code/tests/guards.
 Blocker: intended case wrong. Should: likely in-scope bug.
 Nit: rest including other paths, rare cases, minor costs, extra compatibility.
 VERDICT: APPROVE or CHANGES
-<S|N>1 [blocker|should|nit] [spec|standards|bug|risk|scale|test|speed|lean]
+<A|B>1 [blocker|should|nit] [spec|standards|bug|risk|scale|test|speed|lean]
 file:line claim. Case: input -> wrong result. Fix: suggestion.
 ```
 
@@ -59,7 +59,7 @@ Discard caseless findings. Merge duplicates under first ID, noting others. Verif
 - `disagree:` cite file:line, test or output.
 - `declined:` explain nits/exclusions briefly as follow-ups.
 
-Rerun checks and `git diff --shortstat <base>`; trim growth first. Same check red twice after fixes: `mathito-mode` “Two red runs” Fable review before third fix.
+Rerun checks and `git diff --shortstat <base>`; trim growth first. Same check red twice after fixes: use `mathito-mode` “Two red runs” for complex diagnosis before the third fix. Only Sol can approve.
 
 ## 4. Next round
 

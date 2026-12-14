@@ -4,7 +4,7 @@ Map pstack's Cursor names using `~/.agents/pstack/claude-code.md` once per sessi
 
 ## Investigate
 
-For wide changes run `arena`: ask multiple models the same question and synthesize findings.
+For wide changes run `arena` with independent `gpt-6.1-sol` reviewers and synthesize findings.
 
 1. Read the diff and all added, changed or deleted symbols. Pull PR and commits via `~/.agents/skills/investigate/why.md` step 2. Identify implicit behavior changes.
 2. Isolate the one or two facts that would clear most risks. Does eviction really touch only dead entries, with no side effects?

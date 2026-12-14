@@ -52,13 +52,13 @@ First read each applicable `principles/<name>.md` fully, including playbook refe
 - `prove-it-works` before completion; `fix-root-causes` debugging; `sequence-verifiable-units` multistep/stacks; `test-behavior-not-implementation` tests; `explain-the-number` before measurement/trust/reporting.
 - `guard-the-context-window` large inputs/outputs/fan-out; `never-block-on-the-human` reversible decisions; `encode-lessons-in-structure` repeated instructions.
 
-**Two red runs** (same failure after two fixes): stop. `attack-the-premise`: one review-only Fable agent (Claude Code `fable`; Copilot newest `claude-fable-*`; disclose unavailable → `opus` xhigh). Supply output, attempts and diff. Request shared premise and root cause; base third attempt on diagnosis and name it in reply.
+**Two red runs** (same failure after two fixes): stop. `attack-the-premise`: give one read-only `gpt-6.3-astra` diagnostic agent the output, attempts and diff. Request shared premise and root cause; base the third attempt on its diagnosis and name it in reply.
 
 ## Execution
 
 Act reversibly. Pause before shared force-pushes, deploys, deletion, external messages and merges (merge exception: explicit full send). “Don't stop”/“going to bed”/“run until done”: continue to default full stop.
 
-Follow AGENTS.md “Subagent delegation”: background (multi-turn T3 leads instead follow “Leading long runs in T3 Code”), separate worktrees per parallel implementer, newest family model, merger per slice. Start briefs:
+Follow personal AGENTS.md “Model routing” and “Subagent delegation”: background (multi-turn T3 leads instead follow “Leading long runs in T3 Code”), separate worktrees per parallel implementer, merger per slice. Start briefs:
 `Read <path>/worker.md before anything else.` (absolute skill folder), then goal/task and file pointers. Shipping: `full send` or `full stop` plus `Ship playbook applies in full, sol-loop review included`. Read diffs; summarize yourself. Fresh retry/fix agent gets original brief, directive, prior report/branch.
 
 Apply [Unslop](unslop.md) to every text output. Follow AGENTS.md. Lead with impact. Distinguish measurements from inference. Run feasible checks yourself.

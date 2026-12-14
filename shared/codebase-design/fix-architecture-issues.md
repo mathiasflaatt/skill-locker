@@ -12,7 +12,7 @@ Report `deferred`, `needs-triage`, `needs-info`, `ready-for-human` as skipped un
 
 Call `orchestrator_capabilities` once. For each lane head call `delegate_task` (`isolation: "worktree"`, `role: "implementation"`, `mode: "async"`); record `taskId` beside issue. Cap concurrent Aspire users at positive integer `SKILL_LOCKER_ASPIRE_MAX` from `~/.config/skill-locker/local.env`; queue excess. Fill brief via `gh repo view --json nameWithOwner`:
 
-> Implement <owner/repo>#<n> "<title>". Read issue and Related first; follow Proposed deepening. Invoke `implement` in integration mode: issue = spec, unchecked criteria = tickets. One native subagent per ticket, separate `git worktree add`, newest chosen-family `model` each spawn.
+> Implement <owner/repo>#<n> "<title>". Read issue and Related first; follow Proposed deepening. Invoke `implement` in integration mode: issue = spec, unchecked criteria = tickets. One native subagent per ticket, separate `git worktree add`, model per personal AGENTS.md "Model routing".
 >
 > Integrate on `arch/<n>-<slug>`. Use `pr`, include `Closes #<n>`, `gh pr create --draft`; never mark ready (shared deploys). For visible changes invoke `verify-platform` if available. Replace final `code-review` with `sol-loop`. Pass AGENTS.md verification; tick every issue criterion.
 >

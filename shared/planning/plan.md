@@ -26,7 +26,7 @@ Routes chain: a loose idea runs grilling in docs mode first, then the route its 
   - wayfinder: the map (destination, decision tickets, which waits on which) as a drawing that links each ticket.
 
   Collect answers with `lavish-axi poll`, and announce each new round with `--agent-reply`. Loop until every `.question` is answered.
-- **Planner model.** Subagents that plan, design, research for the plan, or review it run one tier above normal work: in Claude Code `model: "fable"`; if the schema or the account rejects it, `model: "opus"` with `effort: "xhigh"`. In Copilot, the newest top-tier model. Name the model in the brief and the report. Implementation after approval goes back to AGENTS.md's normal choice.
+- **Planner model.** Use `gpt-6.3-astra` for planning and design. Route supporting research, reviews and implementation separately per personal AGENTS.md "Model routing". Name the model in the brief and report.
 - **Settle by running.** A question a prototype can answer goes to **prototype**, not to the user. Ask only product or preference calls.
 - **Approve.** Wait for a clear go from the Lavish poll or in chat. Then publish (spec, tickets, map) or hand to the playbook that builds it. Execution starts only on the user's go.
 

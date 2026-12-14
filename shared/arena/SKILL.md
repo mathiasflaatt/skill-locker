@@ -11,11 +11,7 @@ Map pstack Cursor names via `~/.agents/pstack/claude-code.md` once/session. Star
 
 1. Define one artifact prompt.
 2. Reserve 3–6 task-specific, gradeable criteria for judging.
-3. Read `arena runners` and `arena cross-judge pool` from `~/.cursor/rules/pstack-models.mdc`; default each missing list to `claude-opus-5-5-xhigh`, `grok-4.7-xhigh-fast`. Families: `claude-*`; `grok-*` includes `cursor-grok-*` and `composer-*`.
-
-   - `auto`/`inherit-parent`: omit `model`.
-   - Rejected runner: try the family default (Composer → `grok-4.7-xhigh-fast`). If absent or rejected, take the closest valid same-family slug in Task's error message; otherwise drop the seat. Restore a minimum of two seats (one for single-entry lists) by repeating surviving models or omitting `model` if none remain. Report substitutions, drops and additions.
-   - Add runners for multiple directions; repeat models for generation-heavy work. Set reasoning/speed per **poteto-mode** Subagents.
+3. Choose runners by task per personal AGENTS.md "Model routing". Default to two independent runs. Vary design directions rather than forcing different models. Honor explicit counts and models. Report unavailable runners.
 
 4. Isolate outputs in separate worktrees or `/tmp/arena-<slug>/candidate-<n>/` (**separate-before-serializing-shared-state**).
 
@@ -25,9 +21,7 @@ Launch together in one message (`run_in_background: true`): identical task, shar
 
 ## C. Cross-judge
 
-Wait until every candidate has finished writing. Launch one readonly judge in parallel with your reading in D. Never use the parent's family: try eligible pool slugs in order, then eligible defaults; exclude aliases. With defaults, Claude parents get Grok; others try Claude first.
-
-Unknown parent: try real slugs in order and disclose that the family check didn't run. On rejection try Task's closest valid same-model level/speed before advancing. Exhausted? Disclose skip and judge alone.
+Wait until every candidate has finished writing. Launch an independent read-only `gpt-6.1-sol` judge in parallel with your reading in D. If unavailable, disclose the missing judge and report only your assessment.
 
 Provide rubric and path-labeled candidates; request criterion scores and justified base recommendation.
 

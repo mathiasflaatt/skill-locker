@@ -4,7 +4,7 @@ For pstack, read `~/.agents/pstack/claude-code.md` once per session and map Curs
 
 Use `generalPurpose`, `readonly: false` for every spawn. Ask/readonly mode disables MCP investigation and citation checks. Investigators must not write.
 
-Set `model` from the named `pstack-models.mdc` role, defaulting if absent. Omit it for `auto` or `inherit-parent`. If Task rejects the slug, disclose fallback to the default. If rejected again, choose the closest valid same-family slug from the error. Choose reasoning and fast/standard speed per **poteto-mode**, Subagents.
+Follow personal AGENTS.md "Model routing": Neon for research and routine synthesis, Haiku for lightweight lookups, Astra for complex synthesis.
 
 ## Step 1. Understand the target and question
 
@@ -36,7 +36,7 @@ Discover MCPs via Cursor's available-tools map or exposed `mcps/` directory. Cla
 
 Search all seven by default. Document null results. Justify every skip in Sources Consulted: missing MCP (coverage gap) or demonstrable irrelevance only. Answer inline only for a trivial single-commit target fully explained by its PR after explicitly confirming redundancy across all seven categories.
 
-In one message spawn one investigator per available category, each owning one tool or MCP. Role `why investigators`, default `grok-4.7-xhigh-fast`. Supply:
+In one message spawn one investigator per available category, each owning one tool or MCP. Supply:
 
 - Filled `references/investigator-prompt.md`, code anchor and original question.
 - `references/sources/<source>.md` for that source, adapted per `references/source-playbook.md`.
@@ -46,7 +46,7 @@ For example, a build-only script with no runtime path can justify skipping excep
 
 ## Step 4. Synthesize
 
-Spawn one `why synthesizer`, default `claude-opus-5-5-xhigh`. Supply all findings, nulls and justified skips, anchor, original question, mandatory `references/epistemics.md` framework and `references/synthesizer-prompt.md`. Require citation spot-checks.
+Spawn one synthesizer. Supply all findings, nulls and justified skips, anchor, original question, mandatory `references/epistemics.md` framework and `references/synthesizer-prompt.md`. Require citation spot-checks.
 
 ## Step 5. Present
 
