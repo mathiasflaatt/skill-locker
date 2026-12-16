@@ -5,65 +5,126 @@ description: Reviews and fixes keyboard and focus behavior, ARIA, accessible nam
 
 # Accessibility
 
-Complete every flow keyboard-only, then with a screen reader checking each control's name, role and state. Fix in project styles. Prefer platform defaults and less ARIA.
+This skill reviews and fixes semantics, keyboard and focus behavior, accessible names, forms, announcements, motion and zoom. It reports each failure against the WCAG criterion it breaks and writes the fix in the project's styling system.
 
-Findings require a numbered WCAG 2.2 A/AA criterion, concrete blocked assistive-technology task or [reporting.md](reporting.md) escalation trigger. Otherwise recommend, never `HIGH`: AAA, APG conventions, one `<h1>` without skipped levels, submit validation and larger targets.
+Reviewing means two walks. Keyboard-only, where every flow completes without a mouse. Then screen-reader, where every control announces a name, a role and its state. When unsure, take the platform default over a custom rebuild, and remove ARIA rather than add it.
 
-## Structure and names
+Contrast measurement and color fixes belong to `better-colors`. Text sizing, iOS input zoom and language metadata belong to `better-typography`. Spacing between targets and spatial RTL belong to `better-layout`. Label, error and alt-text wording belong to `better-writing`. Animation recipes belong to `better-motion`. Hover styling and scroll containment belong to `better-ui`.
 
-Use descriptive heading outlines and one visible primary `<main>`. Before repeated chrome, make “Skip to content” first focusable.
+## Criteria, not conventions
 
-Use `<button>` for actions and `<a href>` for navigation supporting Cmd/Ctrl/middle-click, never clickable divs/spans. Start accessible names with visible labels; describe icon buttons via `aria-label`. Hide decorations via `aria-hidden="true"`, never focusable elements or ancestors.
+A finding cites a WCAG 2.2 Level A or AA criterion by number, a concrete task an assistive-technology user cannot complete or an escalation trigger listed in [reporting.md](reporting.md). Everything else is a recommendation and never `HIGH`. That covers AAA criteria, APG conventions, the one-`<h1>` and no-skipped-levels outline, validating on submit over a disabled button and the 44px and 40px targets. The criterion thresholds below are exact. The larger targets are heuristics, so keep an established, usable density.
 
-Use native `disabled` for unavailable controls; explain beside them, not by tooltip. If focus must remain, style `aria-disabled="true"` and block pointer, keyboard and form behavior in code. See [semantics-and-aria.md](semantics-and-aria.md).
+## Native elements first
 
-## Keyboard and focus
+The first rule of ARIA: don't use ARIA when a native element exists. `<button>` for actions, `<a href>` for navigation, never `<div onClick>`. A real link must support Cmd/Ctrl/middle-click. See [semantics-and-aria.md](semantics-and-aria.md) for landmarks and button-vs-link.
 
-Provide keyboard equivalents for every pointer path. Implement APG keys: Escape closes overlays, Tab between widgets, arrows within composites, Enter/Space activate buttons. Fix DOM order; only `tabindex="0"` for natural order, `-1` for programmatic focus. Rove `0` among otherwise `-1` items; use `aria-activedescendant` when focus stays in input.
+## Disabled means unavailable
 
-Prefer browser `:focus-visible`. Never remove outlines without verified replacements. Custom rings need explicit token/color (check `currentColor` too), 3:1 against every adjacent color crossed (1.4.11). AAA 2.4.13 targets `2px` solid perimeter with 3:1 contrast change. Preserve forced system colors. Prevent full sticky obstruction (2.4.11): `better-layout` pads scrollers by chrome height.
+Use native `disabled` when a control is genuinely unavailable. Reach for `aria-disabled="true"` only when it should stay focusable, then block pointer, keyboard and form behavior in code and style the state explicitly. The rules are in [semantics-and-aria.md](semantics-and-aria.md).
 
-Trap modal focus via `<dialog>.showModal()` or custom `role="dialog"` with `aria-modal="true"` and background `inert`. Focus inside, restore trigger on close. Client navigation updates `document.title` and focuses new `<h1>` or `<main>`. See [focus-and-keyboard.md](focus-and-keyboard.md).
+## Visible focus rings
 
-## Targets and forms
+Style `:focus-visible`, not bare `:focus`. Keyboard users get a ring and mouse users usually don't. Prefer the browser's unmodified indicator.
 
-2.5.8 AA: 24×24 CSS pixels or [exceptions](hit-areas.md). Aim for 44×44px touch, 40×40px desktop where density permits. Extend via nonoverlapping pseudo-elements; decorative layers need `pointer-events: none`. Provide single-pointer drag alternatives (2.5.7).
+A custom ring needs a project focus token or another explicit color. It must reach 3:1 against every adjacent color it crosses under 1.4.11, and a ring drawn in `currentColor` gets the same check. A `2px` solid perimeter with a 3:1 change of contrast is the 2.4.13 AAA target. Never use `outline: none` without a verified replacement, and preserve system colors in forced-colors mode.
 
-Bind `<label for>` or wrap inputs; no placeholder substitutes or checkbox-label dead zones. Set descriptive `name`, appropriate `type` and `inputmode`, valid `autocomplete` for user details. Allow paste.
+A focused element must never sit fully hidden behind a sticky header, footer or banner (2.4.11). Pad the scroller by the sticky chrome's height, a fix `better-layout` owns. Recipes are in [focus-and-keyboard.md](focus-and-keyboard.md).
 
-Keep submit enabled and validate on submit except destructive confirmations stating one explicit prerequisite. Set `aria-invalid="true"`, associate inline errors via `aria-describedby`, focus first invalid field. See [forms.md](forms.md) for pending requests.
+## Full keyboard support
 
-## Announcements
+Every pointer interaction needs a keyboard path. Follow the ARIA APG patterns: Escape closes overlays, arrow keys move within composite widgets, Tab moves between widgets, Enter and Space activate buttons.
 
-For untied updates use polite `role="status"` (toasts, counts); mount stable empty regions before repeated updates. Reserve `role="alert"` for urgent untied errors; test dynamic alerts on target readers. Images: decorative `alt=""`, informative meaning, functional action. See [screen-readers.md](screen-readers.md).
+Use only `tabindex="0"` to join the natural tab order and `tabindex="-1"` for programmatic focus. Positive values break that order. Composite widgets use roving tabindex, where the active item is `0` and every other is `-1`. Where focus must stay in an input, as in a combobox, use `aria-activedescendant` instead. Key maps per widget are in [focus-and-keyboard.md](focus-and-keyboard.md).
 
-## Color
+## Trap and restore focus
 
-Pair status colors with icons, text or underlines (1.4.1). AA thresholds excluding inactive controls and logos:
+Prefer `<dialog>` opened with `showModal()`, which makes the background inert and handles Escape. A custom overlay sets `inert` on the background, `role="dialog"` and `aria-modal="true"` on itself. Either way, move focus inside on open and return it to the trigger on close.
 
-- 1.4.3 text 4.5:1; 3:1 from `24px` or `18.67px` bold.
-- 1.4.11 UI boundaries, states and meaningful graphics 3:1.
+Client-side route changes reset nothing. Update `document.title` and move focus to the new view's `<h1>` or `<main>`. Both recipes are in [focus-and-keyboard.md](focus-and-keyboard.md).
 
-Use `better-colors` to measure rendered pairs. Report failing pair and criterion; change colors only if asked.
+## Minimum hit area
 
-## Motion and zoom
+WCAG 2.5.8's Level AA baseline is a 24×24 CSS-pixel target, or one of its exceptions. Aim for 44×44px on touch and 40×40px on desktop where density permits. Extend with a pseudo-element when the visible element should stay smaller.
 
-Gate movement, scale and blur with `@media (prefers-reduced-motion: no-preference)` except brief press scale and loading spinners. Allow fades and instant changes. Under reduced motion cross-fade slides/scales and stop autoplay and parallax.
+Never let extended hit areas overlap. Give decorative layers `pointer-events: none`, so a glow never swallows the clicks meant for the control beneath it.
 
-2.2.2: visible pause for moving/blinking/scrolling content exceeding 5 seconds; auto-updates always need pause or frequency control. Keep action/error toasts until dismissed.
+Every drag interaction needs a single-pointer alternative, such as buttons or a menu that reorder or move the same item (2.5.7). Sizes, exceptions and collision rules are in [hit-areas.md](hit-areas.md).
 
-Support 200% text resize (1.4.4), `320px` reflow without horizontal scrolling (1.4.10) and `min-height` over fixed heights. Remove `maximum-scale=1` and `user-scalable=no`. See [motion-and-zoom.md](motion-and-zoom.md).
+## Label and type every control
 
-Route sizing, language metadata and iOS input zoom (`16px`) to `better-typography`; reflow, target spacing and spatial RTL to `better-layout`; label/error/alt wording to `better-writing`; animation recipes to `better-motion`; hover styling and scroll containment to `better-ui`.
+Every input gets a `<label for>` or a wrapping `<label>`. A placeholder is never a label. Label and control share one hit target, with no dead zone between a checkbox and its text.
 
-## Check common failures
+Give fields about the user a valid `autocomplete` token. Add a descriptive `name` attribute, plus the `type` and `inputmode` that summon the right keyboard. Never block paste; users paste passwords and one-time codes. See [forms.md](forms.md).
 
-- If `aria-hidden` hides an interactive descendant, remove it or make the subtree inert.
-- A custom `role="button"` or `role="tab"` without keyboard handling needs a native replacement or the full APG key map.
-- For drag libraries or `onDragStart`, verify that buttons or a menu can move or reorder the same item without dragging.
-- A success toast must not interrupt speech with `aria-live="assertive"`. Update an existing polite region instead.
-- Distinguish ordinary `disabled={!isValid}` from deliberate confirmation gates such as typing the object's name. Explain that single requirement in the label.
+## Errors that announce
 
-## Verify
+Validate on submit, never by disabling submit until the form is valid. A destructive confirmation whose label states its one requirement, such as typing the object's name, may keep its button disabled until that is met. Mark failing fields `aria-invalid="true"`, point `aria-describedby` at the inline error text and focus the first invalid field. Submit behavior while the request runs is in [forms.md](forms.md).
 
-Inspect names, non-native keyboard handlers, focus styles, motion guards and label bindings. In browser verify tab order, visible focus at every stop, computed accessibility-tree names and roles; run automated audit. Mark each unavailable check `Not verified`. Use [reporting.md](reporting.md) for standalone severity and format.
+## Accessible names everywhere
+
+Icon-only buttons need a descriptive `aria-label`. Visible label text must appear in the accessible name. Decorative elements get `aria-hidden="true"`, never on a focusable element.
+
+## Pair color with a second cue
+
+Status needs a redundant cue: an icon, text or an underline alongside the color (1.4.1).
+
+This skill decides which contrast requirement applies:
+
+| Criterion | Applies to | Minimum |
+| --- | --- | --- |
+| 1.4.3 AA | Text | 4.5:1 |
+| 1.4.3 AA | Large text, at least `24px` or `18.67px` bold | 3:1 |
+| 1.4.11 AA | UI component boundaries, states and meaningful graphics | 3:1 |
+
+Inactive controls and logos are exempt. Use `better-colors` to measure the rendered pair. When it fails, report the pair and the criterion it misses, and leave the colors alone unless asked.
+
+## Honor prefers-reduced-motion
+
+Wrap movement, scale and blur in `@media (prefers-reduced-motion: no-preference)` so they are opt-in. Opacity fades, loading spinners, instant state changes and a brief press scale stay outside it. Under reduced motion, replace slides and scales with opacity cross-fades, and kill parallax and autoplay entirely. See [motion-and-zoom.md](motion-and-zoom.md).
+
+## Nothing the user needs runs on a timer
+
+Moving, blinking or scrolling content needs a visible pause control once it lasts more than 5 seconds. Auto-updating content needs one however long it runs, and a frequency control counts (2.2.2). Toasts carrying an action or an error stay until dismissed. The rules are in [motion-and-zoom.md](motion-and-zoom.md).
+
+## Announce dynamic content
+
+Three mechanisms, three jobs. `aria-describedby` carries field-specific validation. A polite live region (`role="status"`) carries non-urgent updates not tied to a control, such as toasts and result counts. `role="alert"` carries urgent untied errors and nothing else.
+
+Repeated polite announcements need a stable empty region rendered before its text updates. Dynamically inserted alerts vary in support, so test them on the screen readers you target. See [screen-readers.md](screen-readers.md).
+
+## Alt text by purpose
+
+Decorative images get `alt=""`. Informative images describe the meaning. Functional images describe the action, never the picture. The full table is in [screen-readers.md](screen-readers.md).
+
+## Structure is navigation
+
+Use headings that describe their sections and form a coherent outline. Expose one visible primary `<main>` landmark. When repeated navigation or chrome precedes it, make a "Skip to content" link the first focusable element.
+
+## Survive zoom and text resize
+
+Text must survive 200% resize (1.4.4), and the page must reflow at 320px width without horizontal scrolling (1.4.10). Text containers take `min-height`, not `height`, and `better-layout` owns the rest of that fix. Never set `maximum-scale=1` or `user-scalable=no` in the viewport meta. iOS input zoom is fixed with `better-typography`'s `16px` rule instead.
+
+## Before you finish
+
+| Pattern | Fix |
+| --- | --- |
+| `outline: none` or `outline-none` with no `focus-visible` replacement nearby | Restore the browser ring or add a verified custom one |
+| `<div onClick` or `<span onClick` | Use `<button>`, or `<a href>` when it navigates |
+| `role="button"` or `role="tab"` with no `onKeyDown` | Use the native element, or implement the APG key map |
+| `tabIndex={1}` or any positive `tabindex` | Fix the DOM order and use `0` |
+| `disabled={!isValid}` on a submit button | Keep it enabled and validate on submit |
+| `{msg && <div role="status">`, region mounted with its text | Render the empty region first and update its text |
+| `aria-live="assertive"` on a success toast | `role="status"` |
+| `<img` with no `alt` attribute | `alt=""` if decorative, otherwise describe the purpose |
+| `aria-label` whose text omits the visible label | Start the name with the visible text |
+| `aria-hidden` on an ancestor of a button, link or input | Remove it, or make the subtree inert |
+| `maximum-scale=1` or `user-scalable=no` | Remove it |
+| Tooltip on a natively `disabled` control | Text beside it, or `aria-disabled` so it stays focusable |
+| `onDragStart` or a drag library with no button alternative | Add a single-pointer path to the same result |
+
+## Reporting
+
+**Verification.** Without a browser: accessible names on every interactive element, keyboard handlers on non-native controls, focus styles, `prefers-reduced-motion` guards and form labels bound to their inputs. With one: tab the flow in order, read computed names and roles from the accessibility tree, confirm a visible focus indicator at every stop and run an automated audit. Report every check you could not run as `Not verified`.
+
+A standalone review takes its severity ladder and format from [reporting.md](reporting.md).

@@ -2,9 +2,9 @@
 
 **You own the answer. Read-only.**
 
-1. Trace the code. Use **investigate** for mechanism or history. External facts: [research](research.md) or **find-docs**.
-2. Answer concisely. Show HTML reports inline per AGENTS.md "Reports and interactive planning". Reserve [commentable walkthroughs](../../planning/explaining-visually.md) for explicit requests.
+1. Trace the code. Mechanism: **how**. Motivation or history: **why**. External facts: **research** or **find-docs**.
+2. Answer in about ten lines when it fits. For non-interactive HTML reports or comparisons in T3 Code, show them inline per AGENTS.md "Non-interactive HTML reports in T3 Code". Larger walkthroughs: offer an **explaining-visually** page (Overview, how it works, where things live, gotchas).
 3. A decision between options: a tradeoffs table and your recommendation.
-4. [Unslop](../unslop.md) the reply.
+4. **unslop** the reply.
 
 A code change follows: hand back and route to Bug fix or Feature.

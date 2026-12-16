@@ -1,24 +1,40 @@
 ---
 name: skill-locker
-description: Sync, pull or push personal skills. Use for user skill changes (~/.agents, ~/.claude, ~/.copilot), personal AGENTS.md, hooks or Lavish files.
+description: Sync user skills and personal agent files through the skill-locker repo. Use when you create, edit, rename or delete a user skill (in ~/.agents/skills, ~/.claude/skills or ~/.copilot/skills), edit ~/.agents/AGENTS.md, a personal hook or ~/.agents/lavish, or when the user asks to sync, pull or push skills.
 ---
 
-User skill links point into the locker. Edit in place. Exclude plugins and project skills.
+# skill-locker
 
-1. Pull before editing:
+User skills live in the skill-locker git repo. `~/.agents/skills/<name>` is a symlink into the repo, and `~/.claude/skills/<name>` is a symlink to that. An edit made through either path is an edit to the repo.
 
-   ```bash
-   SL="$(readlink -f ~/.agents/skills/skill-locker)/../../bin/skill-locker"
-   "$SL" pull
-   ```
+- `shared/<name>/` holds skills for every machine.
+- `machines/<host>/<name>/` holds skills for one machine (`hostname -s`). If the same name is in both, this machine uses its own copy.
+- `extras/<path>` holds other agent files (`AGENTS.md`, hooks, Lavish style), linked to `~/<path>`. A machine uses only the extras listed in `machines/<host>/extras`.
 
-2. Choose scope; ask if unclear:
-   - `shared/<name>/` everywhere. `machines/<host>/<name>/` overrides locally (`hostname -s`). Import local folders with `"$SL" adopt <name>` (add `--machine` for local scope). Rename/delete via `git mv`/`git rm`.
-   - `"$SL" track <path>` syncs home files under `extras/`; `"$SL" use <path>` enables them via `machines/<host>/extras`.
-   - Agent-only skills: `extras/.agents/agent-skills/<agent>/<skill>/`; reference directly from the agent file.
-3. Run `"$SL" push "<conventional commit message>"` to check, commit, rebase, push and relink. Fix check failures; declare external dependencies in `external-skills.txt`.
-4. Verify `"$SL" status`: clean, level with origin, no unmanaged skills. Only for deliberately local skills use `"$SL" ignore <name>`.
+Run the CLI through the skill's own link, so any clone location works:
 
-**Public repo:** exclude secrets, customer data and private identifiers. Keep machine names in `~/.config/skill-locker/local.env` (README). Preserve upstream `LICENSE` files and record copies in `CREDITS.md`.
+```bash
+SL="$(readlink -f ~/.agents/skills/skill-locker)/../../bin/skill-locker"
+"$SL" status
+```
 
-Pull/push back up blocking folders under `~/.skill-locker-backup/<timestamp>/`.
+## Steps
+
+1. **Pull first.** Before you edit or create a skill, run `"$SL" pull`.
+2. **Place the skill.**
+   - To edit a skill, edit it in place. The symlink takes the change to the repo.
+   - To create a skill, write it in `shared/<name>/` in the repo. If it only works on this machine (it uses local paths, hosts or services), write it in `machines/<host>/<name>/`. If the scope is not clear, ask the user.
+   - To take in a skill that exists only as a local folder, run `"$SL" adopt <name>` (add `--machine` for a machine skill).
+   - To delete or rename a skill, use `git mv` or `git rm` in the repo.
+   - To sync a new agent file under `$HOME`, run `"$SL" track <path>`. To use a synced extra on this machine, run `"$SL" use <path>`.
+   - To give a skill to one custom agent only, put it in `extras/.agents/agent-skills/<agent>/<skill>/` and make the agent file read it by path. This keeps it out of the default skill list.
+3. **Push.** Run `"$SL" push "<conventional commit message>"`, for example `feat: add tdd skill`. It runs `"$SL" check` first and stops on an error: fix it, or add a name that lives outside the repo to `external-skills.txt`. Then it commits, rebases on the remote, pushes and links again.
+
+The work is done when `"$SL" status` shows a clean branch that is level with `origin`, and lists no local skills outside the repo. A local skill the user keeps outside the repo on purpose goes in `"$SL" ignore <name>`.
+
+## Gotchas
+
+- `push` and `pull` back up a real folder that blocks a link to `~/.skill-locker-backup/<timestamp>/`. They do not delete it.
+- Plugin skills (from `/plugin`) and repo skills (`.claude/skills` in a project) are not user skills. Leave them out of the locker.
+- This repo is public: keep secrets, tokens, customer data and names of private repos, hosts or users out of it. Put machine-specific names in `~/.config/skill-locker/local.env` (see the README).
+- When you copy a skill from another author, keep its `LICENSE` in the skill folder and add a row to `CREDITS.md`.

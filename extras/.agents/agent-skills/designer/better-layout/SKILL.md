@@ -5,37 +5,84 @@ description: Sets grouping, alignment, reading order, responsive structure and r
 
 # Layout
 
-Use project styling, spacing and density tokens before defaults below. Report demonstrated clipping, overlaps, broken mirrors or misread groups, not deviations alone.
+This skill sets grouping, alignment, spacing and responsive structure. It then stress-tests that structure by resizing it, translating it and mirroring it for RTL.
 
-Route targets and focus to `better-accessibility`, radius and shadows to `better-ui`, animation to `better-motion`, measure, text spacing and truncation mechanics to `better-typography`, copy to `better-writing`.
+Write every fix in the project's styling system. The numbers below apply only where the project has no spacing scale or density system; otherwise use its tokens. A finding needs a failure you can show, such as a clip, an overlap, a broken mirror or a misread group. A value that differs from these starting points is not one.
 
-## Group and order
+Hit areas and focus behavior belong to `better-accessibility`. Radius and shadows belong to `better-ui`, and animation to `better-motion`. Line length, text spacing and truncation mechanics belong to `better-typography`. The words themselves belong to `better-writing`.
 
-- [Group](grouping-and-alignment.md#group-with-space-not-lines) with space first, backgrounds second, separators only if needed. Between-group gaps ≥2× internal gaps (`8px` inside, `16px` between).
-- Distinguish [controls](grouping-and-alignment.md#keep-controls-distinct-from-content) by shape, border, underline or consistent placement like a toolbar.
-- Align content to a small set of [shared edges](grouping-and-alignment.md#align-to-shared-edges). Indent one step (`16px`) per nesting level.
-- [Lead](grouping-and-alignment.md#order-by-importance) with important content near top and start. In rows, identity precedes metadata and actions. Match DOM order; never reorder via `order`, `row-reverse` or grid placement.
-- Give each view one primary action (`better-colors` for emphasis). If there are more than three secondary actions, put them behind a menu. Prefer short views linking deeper.
-- [Cue hidden content](spacing-and-adaptivity.md#hint-at-hidden-content) with established signals, `16–32px` previews or disclosure. Expose needed truncated values through expansion, details or keyboard-accessible tooltips.
+## Group with space, not lines
 
-## Space and mirror
+Space groups first, background shapes second, separator lines last and only where space alone can't carry the structure. The gap between groups is at least 2× the gap within one, so `8px` inside a group means `16px` or more between groups. Recipes are in [grouping-and-alignment.md](grouping-and-alignment.md#group-with-space-not-lines).
 
-[Separate controls](spacing-and-adaptivity.md#borderless-controls-need-more-clearance) by `12px` if bordered/filled, `24px` between borderless glyphs including padding. Compact spacing requires distinct controls and nonoverlapping targets.
+## Keep controls distinct from content
 
-[Bleed media and backgrounds](spacing-and-adaptivity.md#content-bleeds-controls-float), keeping text and controls within margins and safe areas. [Inset full-width buttons](spacing-and-adaptivity.md#inset-buttons-from-the-edges) around `16px` inline on mobile. Edge-to-edge actions must follow platform chrome, respect safe areas and remain distinct from system UI.
+Give every interactive element a background shape, a border, an underline or a consistent placement zone such as a toolbar. A control styled like the static text beside it does not read as a control. See [grouping-and-alignment.md](grouping-and-alignment.md#keep-controls-distinct-from-content).
 
-[Mirror](grouping-and-alignment.md#logical-properties-for-anything-that-mirrors) via logical properties: `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `text-align: start` and `float: inline-start`. Pair physical safe-area insets with matching physical sides, never a logical side. Set viewport meta `viewport-fit=cover` or `env(safe-area-inset-*)` resolves to zero. Override physical placement, `translateX` and background positions under `[dir="rtl"]`.
+## Align to shared edges
 
-## Resize and translate
+Pick a small set of alignment edges and put everything on them. Use one project spacing step per level of nesting, where `16px` is a useful default. See [grouping-and-alignment.md](grouping-and-alignment.md#align-to-shared-edges).
 
-[Collapse](spacing-and-adaptivity.md#hold-structure-until-it-breaks) only when content stops fitting. Test supported extremes first. Prefer parent `@container` queries for components; give shrink-to-fit `container-type: inline-size` parents definite widths to prevent collapse.
+## Logical properties for anything that mirrors
 
-[Allow growth](spacing-and-adaptivity.md#plan-for-growth-and-clipping), especially short labels. Wrap rows; use `max-width`, `min-height` or `max-height` with `overflow-y: auto`, never fixed text boxes. Test pseudo-localization and German or another long-string locale.
+Write direction-dependent layout as leading and trailing: `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `text-align: start`. Reserve physical left and right for physical geometry such as safe-area insets. The mapping table and the RTL progression rules are in [grouping-and-alignment.md](grouping-and-alignment.md#logical-properties-for-anything-that-mirrors).
 
-When long text or wide tables escape a track, replace grid `1fr` with `minmax(0, 1fr)` or set `min-width: 0` on the flex child. Use `width: 100%` instead of `100vw`, which includes desktop scrollbars.
+## Order by importance
 
-Use `100dvh` instead of `100vh` for full-height mobile panes as toolbars change. Keyboards resize only the visual viewport; keep bottom actions in stable chrome. Never let resizing, zoom or scrolling clip critical actions. Keep them in flow or stable chrome. Scroll content beneath sticky headers with `scroll-padding-block-start` matching header height so anchors and focused elements remain visible.
+The most important content sits near the top and the leading edge. Within a row, identifying content leads and metadata and actions trail. Visual order matches DOM order, so never move content out of source sequence with `order`, `row-reverse` or grid placement. See [grouping-and-alignment.md](grouping-and-alignment.md#order-by-importance).
+
+## One primary action per view
+
+Give each view one primary action. Once a view has more than 3 secondary actions, put them behind a menu. Prefer a short view that links deeper over one long view that shows everything at the top level. `better-colors` owns how color marks the primary action.
+
+## Hint at hidden content
+
+Every piece of off-screen or collapsed content needs a visible cue. Use the project's established cue, let the next item peek `16–32px` past the scroll edge or show a disclosure control.
+
+A truncated value the user needs has a way to the full text: an expand control, a detail view or a tooltip that is also keyboard-reachable. Truncation mechanics are `better-typography`'s. Recipes are in [spacing-and-adaptivity.md](spacing-and-adaptivity.md#hint-at-hidden-content).
+
+## Borderless controls need more clearance
+
+Without an established density system, start with `12px` between adjacent bordered or filled controls. Leave `24px` between the visible glyphs of borderless text and icon controls, counting each button's own padding. Compact layouts may use less, as long as hit areas never overlap and the controls stay distinct. See [spacing-and-adaptivity.md](spacing-and-adaptivity.md#borderless-controls-need-more-clearance).
+
+## Inset buttons from the edges
+
+In content layouts, keep full-width buttons inside the layout margins, starting near `16px` inline on mobile. Edge-to-edge actions work when they follow established platform chrome, account for safe areas and stay distinguishable from system UI. See [spacing-and-adaptivity.md](spacing-and-adaptivity.md#inset-buttons-from-the-edges).
+
+## Content bleeds, controls float
+
+Backgrounds and media extend to the viewport edges. Controls and text stay inside the layout margins and safe areas. `env(safe-area-inset-*)` is non-zero only when the viewport meta includes `viewport-fit=cover`.
+
+Content scrolls beneath sticky chrome. Set `scroll-padding-block-start` to the sticky header's height, so anchored targets and focused elements never land under it. See [spacing-and-adaptivity.md](spacing-and-adaptivity.md#content-bleeds-controls-float).
+
+## Hold structure until it breaks
+
+Breakpoints come from the content, not device presets. Keep the expanded layout until it stops fitting, then collapse. Prefer container queries for component-level adaptation, and test the smallest and largest supported sizes first. See [spacing-and-adaptivity.md](spacing-and-adaptivity.md#hold-structure-until-it-breaks).
+
+## Plan for growth and clipping
+
+Translated strings grow, and short ones grow proportionally more, so a one-word button label is the riskiest thing on the screen. Size text containers with `max-width` and `min-height`, never a fixed width or height, and let rows wrap. Test with pseudo-localization and one long-string locale such as German.
+
+Never park a critical action where resizing, zoom or scrolling clips it. Keep it in the normal flow or in stable chrome. See [spacing-and-adaptivity.md](spacing-and-adaptivity.md#plan-for-growth-and-clipping).
+
+## Before you finish
+
+| Detection pattern | Fix |
+| --- | --- |
+| `grid-template-columns: … 1fr` or a flex child holding long text or a wide table, overflowing its track | `minmax(0, 1fr)` on the track, `min-width: 0` on the flex child |
+| `width: 100vw` | `width: 100%`; `100vw` includes the scrollbar and scrolls horizontally on desktop |
+| `height: 100vh` on a full-height mobile pane | `100dvh` tracks the toolbar. The on-screen keyboard resizes only the visual viewport, so keep the bottom action in stable chrome |
+| `height:` with a fixed length on a box holding text | `min-height`, or `max-height` with `overflow-y: auto` |
+| `@media (max-width: …)` inside a reusable component | `@container` on the component's parent |
+| `container-type: inline-size` on a flex item, inline-block or absolute element with no width | Give it a definite width; size containment collapses a shrink-to-fit box to zero |
+| `env(safe-area-inset-*)` with no `viewport-fit=cover` in the viewport meta | Add it, or the insets resolve to `0` |
+| `inset-inline-*` or `*-inline-*` combined with `safe-area-inset-left` or `-right` | Physical `left` or `right` with the matching inset, plus a `[dir="rtl"]` override |
+| `float: left` on mirrored UI | `float: inline-start` |
+| `translateX` or `background-position: left` on mirrored UI | A `[dir="rtl"]` override; neither has a logical form |
+| Sticky header with no `scroll-padding-block-start` | Set it to the header height |
 
 ## Reporting
 
-Check logical properties, queries against supported widths and DOM versus visual order. In-browser test every supported width, 320px, 200% zoom and RTL. Mark skipped checks `Not verified`. Standalone severity and format: [reporting.md](reporting.md).
+**Verification.** Without a browser, check logical properties in place of physical ones, container and media queries against the supported viewport list and DOM order against visual order. With one, check every supported width, 320px, 200% zoom and the RTL mirror. Report every check you could not run as `Not verified`.
+
+A standalone review takes its severity ladder and format from [reporting.md](reporting.md).

@@ -21,24 +21,6 @@ bin/skill-locker           sync CLI
 
 If a skill is in both `shared/` and `machines/<host>/`, that machine uses its own copy. The `skill-locker` skill tells agents to pull before they edit skills and to push after.
 
-## Shared task families
-
-Shared task families can match requests automatically. Call a family directly to select a mode. `/wait-what` is a manual shortcut for `investigate`'s rephrase mode.
-
-| Entry | Modes |
-|---|---|
-| `planning` | Grill an idea, scope a plan, write a spec, slice tickets, map decisions or run visual walkthroughs. T3 Code shows reports inline. Lavish is only for interactive planning. |
-| `investigate` | Explain how, trace why, rephrase the last answer |
-| `codebase-design` | Design interfaces, sketch architecture, scan or implement findings |
-| `implement` | Test-driven development, current-branch ticket or coordinated integration |
-| `verification` | Create journey checks, create formal proofs, maintain proofs |
-| `sol-loop` | PR feedback, local report, adversarial review, blast radius, review and fix |
-| `pr` | Write or file, refresh a stale PR, post comments with review voice when applicable |
-| `handoff` | Transfer or take over work |
-| `mathito-mode` | Debug, model the domain, triage, research, coordinate work, monitor a PR or ship with full stop or explicit full send |
-
-Personal `AGENTS.md` applies Ponytail throughout, Unslop to every text output and `prototype` before UI changes. Mathito has separate `triage` and `research` playbooks. PR monitoring alone never authorizes a merge. Designer and machine-specific skills retain their own scope.
-
 ## Extras
 
 Extras are agent files that are not skills. A machine uses an extra only when the path is in its `machines/<host>/extras` list. Then `link` makes `~/<path> -> <repo>/extras/<path>`.
@@ -75,7 +57,7 @@ Names of private repos, hosts and users stay out of the repo, in `~/.config/skil
 SKILL_LOCKER_PROTECTED_REPOS="my-org/my-repo:main"
 # SSH target that the user's own machine uses to reach this machine.
 SKILL_LOCKER_SSH_TARGET="me@my-host"
-# PR authors whose reviews use the Linus Torvalds voice (pr/linus-review.md).
+# PR authors whose reviews use the Linus Torvalds voice (linus-review skill).
 SKILL_LOCKER_LINUS_AUTHORS="some-login other-login"
 # Most Aspire stacks that agents may run at once on this machine (unset: no cap).
 SKILL_LOCKER_ASPIRE_MAX=2

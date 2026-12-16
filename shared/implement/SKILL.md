@@ -1,16 +1,19 @@
 ---
 name: implement
-description: Implement features, tickets or specs, write integration tests, or develop test-first with TDD and red-green-refactor.
+description: "Implement features, tickets or specs."
+disable-model-invocation: true
 ---
 
-Default implementation to `claude-opus-5.5`. Route complex design, mechanical edits, research and reviews separately per personal AGENTS.md "Model routing".
-
-Before production UI changes validate a **prototype**. Apply [TDD](tdd.md) at agreed seams. For testing alone, stop at the requested tests without committing or starting integration.
+Implement the work described by the user in the spec or tickets.
 
 For implementation, start [Ship](../mathito-mode/playbooks/ship.md) by default, respecting its scope exceptions. Use the steps below for its change step, then continue through its final report.
 
-For a coordinated spec with dependent tickets or explicit integration mode, follow [integration](implement-spec.md) instead of the local steps below.
+If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
-For current-branch work, clarify ambiguous tickets; fetch and announce titles first.
-Frequently typecheck and run focused tests.
-Run the full suite, invoke `code-review`, then commit on the task branch unless the user requested uncommitted changes.
+Call the Skill tool with "tdd" where possible, at pre-agreed seams.
+
+Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+
+Once done, call the Skill tool with "code-review" to review the work.
+
+Commit your work to the task branch unless the user requested uncommitted changes.

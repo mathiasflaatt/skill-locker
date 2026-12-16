@@ -20,7 +20,7 @@ Start every page with `<header>`: `.kicker` (mode · topic), `<h1>`, then `<p cl
 6. **Traps**: `.callout.trap`, one for each real risk.
 7. **Where**: `table.files` with `file` and role.
 
-Include current behavior only as context for an open planning question. Present standalone reports inline in T3 Code.
+**As-built** (explain what exists): lede, a 3–4 item `.tldr`, a **Map** (one overview `.flow` or SVG), then one section per concept (visual first, then at most two sentences and a `file:line`), **Traps**, **Where**.
 
 **Grill / wayfinding round**: lede states what this round decides; one `.question` per open point, each with a small visual of what the answer changes; a **Settled so far** `table` that grows each round. Every round lives in the same file: move answered questions into **Settled so far**, add the new round's forms at the top, and update the kicker to `Grill · <topic> · round N`.
 

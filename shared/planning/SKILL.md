@@ -1,15 +1,9 @@
 ---
 name: planning
-description: Plan work, grill an idea, write specs, slice tickets, map decisions or run visual walkthroughs.
+description: Plan work before building it, routed by scope to grill-with-docs, to-spec, a multi-PR plan or wayfinder, always on one Lavish page. Use for /planning, "plan this", "make a plan", or when the user asks which planning skill fits.
+disable-model-invocation: true
 ---
 
-Read only the requested route. For an open-ended plan, start `Mode: Plan` and follow [scope selection](plan.md) from section 1.
+# Planning
 
-- Stress-test an idea or “grill me”: [grilling](grilling.md). Use docs mode for glossary and ADR decisions.
-- Interactive planning questions: [Lavish](lavish.md). For reports and read-only plans follow AGENTS.md "Reports and interactive planning".
-- Explicitly requested commentable code walkthrough: [explainer](explaining-visually.md).
-- Settled conversation to one spec: [spec](to-spec.md). No interview.
-- Ready plan to dependent implementation tickets: [slicing](to-tickets.md).
-- Unresolved decisions across sessions: [wayfinding](wayfinder.md).
-
-Keep drafts local unless publication is requested or approved. Approval to publish is not approval to implement.
+Read `~/.agents/skills/mathito-mode/playbooks/plan.md` and follow it from section 1. Start your reply with `Mode: Plan`.
