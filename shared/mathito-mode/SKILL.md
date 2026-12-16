@@ -1,6 +1,6 @@
 ---
 name: mathito-mode
-description: Use for Mathito mode, debugging, performance regressions, domain modeling, glossary or ADR work, issue triage, primary-source research, PR monitoring, orchestration, "figure it out", "ship it", "full stop" or "full send".
+description: Use for Mathito mode, debugging, bug fixes, performance regressions, domain modeling, glossary or ADR work, issue triage, primary-source research, PR monitoring, orchestration, "figure it out", "ship it", "full stop" or "full send".
 ---
 
 # Mathito mode
@@ -25,7 +25,7 @@ Load the narrowest matching route once. Stop at the requested deliverable. Copy 
 - Cross-cutting work without a narrower route: [figure it out](figure-it-out.md).
 - `prototype`: use **prototype** before every UI build or change and for runnable design questions.
 - `swarm`: parallel coverage/race/audit.
-- Crashes, regressions or slowness: [debugging](playbooks/bug-fix.md).
+- Bug fixes, crashes, regressions or slowness: [debugging](playbooks/bug-fix.md).
 - `feature`: new behavior via **codebase-design** and **implement** (TDD).
 - `refactoring`: structure only. Architecture scans and named findings use **codebase-design**.
 - `backlog-refinement`: grooming/sprint readiness **jira**.

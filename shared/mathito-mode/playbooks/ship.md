@@ -4,6 +4,10 @@
 
 ## Modes
 
+Implementation and bug-fix requests imply **full stop**. Start Step 0 before editing, then use the originating playbook for step 1. Continue the same Ship run rather than starting another. Only the task owner ships; delegates return their work unless explicitly assigned delivery.
+
+Respect narrower requests: diagnosis, review, tests alone, local-only work or draft-only delivery stop at the requested boundary. Follow a project's dedicated publishing workflow instead when it replaces PRs.
+
 | Mode | Trigger | End state |
 |---|---|---|
 | **full stop** (default) | "full stop", "ship it", or Ship with no mode named | PR ready for review, open and unmerged |
@@ -24,14 +28,17 @@ Full send also grants: merge the PR once the merge gate passes.
 
 Full stop never merges: no merge, no auto-merge, no merge queue, no push to the default branch, no branch-protection bypass, and no subagent doing any of these. Before work starts, turn off auto-merge on the PR and take it out of any merge queue; check again before each push, and report it. If you cannot stop an automatic merge, report that before you go on.
 
+## GitHub access
+
+Use the host's required tools first. If T3 reports an authentication or repository access error and the host permits CLI fallback, check `gh repo view OWNER/REPO --json viewerPermission` for the same repository. Use authenticated `gh` for permitted operations without asking to replace a token. Before retrying a write, check whether it already succeeded. Keep required T3 linking and watch steps. If blocked, name the operation and missing access; never print tokens or switch accounts automatically.
+
 ## Step 0: confirm the target
 
 **Full send always asks first**, with the harness's question tool (see "Asking the user"). The question shows the user's words quoted and the mode you heard; the target (PR link or "new PR", `head-branch → base-branch`, and whether the base is the default branch or another PR's branch); and what each mode does on that base, heard mode first: full send "merges into `<base>` by `<merge method>`", full stop "PR stays open and unmerged; `<base>` is unchanged". Run the mode and target the user picks. No answer: full stop. A worker whose kickoff says the operator confirmed the mode and names `head → base` has its answer: quote it in the first update. Any other kickoff: ask.
 
 **Full stop skips the question** when all of these are true; otherwise ask as above:
 
-- The user said "full stop", or Ship ran with no mode named.
-- The head branch is this task's branch: not the default branch, not a release or shared branch, not another author's.
+- The head is this task's branch or a new task branch you can create from the default branch. Never publish a shared, release or another author's branch by default.
 - The PR is known: the one the user named, the only open PR for the head branch, or "new PR".
 - The base is the default branch, or a PR branch the user named.
 - Auto-merge and merge queue are off, or you can turn them off.

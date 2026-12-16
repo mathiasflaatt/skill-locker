@@ -1,5 +1,7 @@
 # Babysit PR
 
+For T3 access errors follow [GitHub access](ship.md#github-access) without starting Ship.
+
 ## Review first
 
 Handle checks/comments newer than the latest push only. Verify bot findings against source; read `.macroscope/check-run-agents/*.md` if present before Macroscope replies. CodeRabbit is advisory: review without waiting or blocking merge.
