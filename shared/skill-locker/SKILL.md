@@ -28,6 +28,7 @@ SL="$(readlink -f ~/.agents/skills/skill-locker)/../../bin/skill-locker"
    - To delete or rename a skill, use `git mv` or `git rm` in the repo.
    - To sync a new agent file under `$HOME`, run `"$SL" track <path>`. To use a synced extra on this machine, run `"$SL" use <path>`.
    - To give a skill to one custom agent only, put it in `extras/.agents/agent-skills/<agent>/<skill>/` and make the agent file read it by path. This keeps it out of the default skill list.
+   - To link local or private skills into one project only (keeping private repo names and skills out of this public repo), run `"$SL" project <project_dir> <skill_or_pack_dir>`. This stores the mapping in `~/.config/skill-locker/projects`, symlinks into `<project>/.agents/skills` and `<project>/.claude/skills` (including linked git worktrees), and excludes the links in `.git/info/exclude`. Remove with `"$SL" project --remove <project_dir> [source_dir]`.
 3. **Push.** Run `"$SL" push "<conventional commit message>"`, for example `feat: add tdd skill`. It runs `"$SL" check` first and stops on an error: fix it, or add a name that lives outside the repo to `external-skills.txt`. Then it commits, rebases on the remote, pushes and links again.
 
 The work is done when `"$SL" status` shows a clean branch that is level with `origin`, and lists no local skills outside the repo. A local skill the user keeps outside the repo on purpose goes in `"$SL" ignore <name>`.

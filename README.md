@@ -95,6 +95,8 @@ If you remove a path from a machine's `extras` list, `link` removes the link. It
 | `skill-locker adopt <name> [--machine]` | Move a local skill folder into the repo. |
 | `skill-locker track <path>` | Move a file or folder under `$HOME` into `extras/` and use it on this machine. |
 | `skill-locker use <path>` | Use an extra from the repo on this machine. |
+| `skill-locker project <project> <source>` | Link a local skill or skill pack into one project (and its git worktrees), recorded locally in `~/.config/skill-locker/projects`. |
+| `skill-locker project --remove <project> [source]` | Remove a local project skill mapping and clean up its links. |
 | `skill-locker status` | Show repo changes and local skills that the repo does not manage. |
 | `skill-locker link` | Make the links again. Removes links to skills that are gone. |
 

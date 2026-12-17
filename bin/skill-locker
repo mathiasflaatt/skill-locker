@@ -10,6 +10,9 @@ BACKUP_DIR="$HOME/.skill-locker-backup/$(date +%Y%m%d-%H%M%S)"
 SCAN_DIRS=("$AGENTS_DIR" "$CLAUDE_DIR" "$HOME/.copilot/skills")
 EXTRAS_LIST="$REPO/machines/$MACHINE/extras"
 IGNORE_FILE="${SKILL_LOCKER_IGNORE:-$HOME/.config/skill-locker/ignore}"
+PROJECTS_FILE="${SKILL_LOCKER_PROJECTS:-$HOME/.config/skill-locker/projects}"
+PROJECT_STATE="${SKILL_LOCKER_PROJECT_STATE:-$HOME/.config/skill-locker/project-links.state}"
+PROJECT_EXCLUDES_STATE="${SKILL_LOCKER_PROJECT_EXCLUDES_STATE:-$HOME/.config/skill-locker/project-excludes.state}"
 
 usage() {
   cat <<EOF
@@ -18,13 +21,18 @@ Usage: skill-locker <command>
   pull               Pull the latest skills, then link them.
   push [message]     Commit all skill changes, rebase on the remote, push, then link.
   link               Link repo skills into $AGENTS_DIR and $CLAUDE_DIR,
-                     and link this machine's extras into \$HOME.
+                     link this machine's extras into \$HOME, and sync local project skills.
   adopt <name> [--machine]
                      Move a local skill into the repo (shared/ by default,
                      machines/$MACHINE/ with --machine), then link it.
   track <path>       Move a file or folder under \$HOME (for example ~/.agents/AGENTS.md)
                      into extras/ and use it on this machine.
   use <path>         Use an extra that is already in the repo on this machine.
+  project <project> <source>
+                     Link a local skill or skill-pack directory into one project only
+                     (not synced; stored in $PROJECTS_FILE).
+  project --remove <project> [source]
+                     Remove a project skill mapping and clean up its links.
   status             Show repo changes and local skills that the repo does not manage.
   ignore <name>...   Hide local skills from status (not synced; stored in $IGNORE_FILE).
   check              Lint the repo's skills (frontmatter, links, skill names, credits).
@@ -86,6 +94,195 @@ cmd_link() {
   done
 
   link_extras
+  link_projects
+}
+
+expand_home() {
+  case "$1" in
+    "~") printf '%s\n' "$HOME" ;;
+    "~/"*) printf '%s\n' "$HOME/${1:2}" ;;
+    *) printf '%s\n' "$1" ;;
+  esac
+}
+
+compact_home() {
+  local p
+  p="$(expand_home "$1")"
+  p="${p%/}"
+  case "$p" in
+    "$HOME") printf '~\n' ;;
+    "$HOME/"*) printf '~/%s\n' "${p#"$HOME"/}" ;;
+    *) printf '%s\n' "$p" ;;
+  esac
+}
+
+project_mappings() { [[ -f "$PROJECTS_FILE" ]] && grep -vE '^\s*(#|$)' "$PROJECTS_FILE" || true; }
+
+sync_git_exclude() { # <git_common_dir> <newline-separated patterns or empty>
+  local common_dir="$1" entries="$2" exclude="$1/info/exclude" tmp
+  [[ -d "$common_dir" ]] || return 0
+  mkdir -p "$common_dir/info"
+  tmp="$(mktemp)"
+  if [[ -f "$exclude" ]]; then
+    awk '
+      /^# skill-locker:begin$/ { skip=1; next }
+      /^# skill-locker:end$/   { skip=0; next }
+      !skip { print }
+    ' "$exclude" > "$tmp"
+  fi
+  if [[ -n "$entries" ]]; then
+    {
+      echo "# skill-locker:begin"
+      printf '%s\n' "$entries" | sort -u
+      echo "# skill-locker:end"
+    } >> "$tmp"
+  fi
+  if [[ ! -f "$exclude" ]] || ! cmp -s "$exclude" "$tmp"; then
+    mv "$tmp" "$exclude"
+  else
+    rm -f "$tmp"
+  fi
+}
+
+link_projects() {
+  local new_links="" new_excludes="" touched_repos=""
+  local raw_proj raw_src proj src common_dir roots root d name path
+  while IFS=$'\t ' read -r raw_proj raw_src _; do
+    [[ -n "$raw_proj" && -n "$raw_src" ]] || continue
+    proj="$(expand_home "$raw_proj")"; proj="${proj%/}"
+    src="$(expand_home "$raw_src")"; src="${src%/}"
+    if [[ ! -d "$proj" ]]; then
+      echo "warning: project '$proj' does not exist; skipping" >&2
+      continue
+    fi
+    if [[ ! -d "$src" ]]; then
+      echo "warning: project skill source '$src' does not exist; skipping" >&2
+      continue
+    fi
+
+    common_dir=""
+    roots="$proj"
+    if common_dir="$(git -C "$proj" rev-parse --git-common-dir 2>/dev/null)"; then
+      [[ "$common_dir" == /* ]] || common_dir="$proj/$common_dir"
+      common_dir="$(cd "$common_dir" && pwd)"
+      roots="$(git -C "$proj" worktree list --porcelain 2>/dev/null | sed -n 's/^worktree //p')"
+      [[ -n "$roots" ]] || roots="$proj"
+    fi
+
+    local skill_list=""
+    if [[ -f "$src/SKILL.md" ]]; then
+      skill_list="$(basename "$src")"$'\t'"$src"
+    else
+      for d in "$src"/*/; do
+        [[ -d "$d" ]] || continue
+        d="${d%/}"
+        skill_list+="${skill_list:+$'\n'}$(basename "$d")"$'\t'"$d"
+      done
+    fi
+    [[ -n "$skill_list" ]] || continue
+
+    while IFS= read -r root; do
+      [[ -d "$root" ]] || continue
+      mkdir -p "$root/.agents/skills" "$root/.claude/skills"
+      while IFS=$'\t' read -r name path; do
+        [[ -n "$name" ]] || continue
+        ensure_link "$root/.agents/skills/$name" "$path" "project/$(basename "$root")/agents"
+        ensure_link "$root/.claude/skills/$name" "$root/.agents/skills/$name" "project/$(basename "$root")/claude"
+        new_links+="${new_links:+$'\n'}$root/.agents/skills/$name"$'\n'"$root/.claude/skills/$name"
+        if [[ -n "$common_dir" ]]; then
+          new_excludes+="${new_excludes:+$'\n'}$common_dir"$'\t'".agents/skills/$name"$'\n'"$common_dir"$'\t'".claude/skills/$name"
+        fi
+      done <<< "$skill_list"
+    done <<< "$roots"
+
+    if [[ -n "$common_dir" ]] && [[ $'\n'"$touched_repos"$'\n' != *$'\n'"$common_dir"$'\n'* ]]; then
+      touched_repos+="${touched_repos:+$'\n'}$common_dir"
+    fi
+  done < <(project_mappings)
+
+  # Remove stale links created by previous project mappings.
+  if [[ -f "$PROJECT_STATE" ]]; then
+    local old_link
+    while IFS= read -r old_link; do
+      [[ -n "$old_link" ]] || continue
+      if [[ $'\n'"$new_links"$'\n' != *$'\n'"$old_link"$'\n'* && -L "$old_link" ]]; then
+        rm "$old_link"
+        echo "unlinked $old_link"
+      fi
+    done < "$PROJECT_STATE"
+  fi
+  if [[ -n "$new_links" ]]; then
+    mkdir -p "$(dirname "$PROJECT_STATE")"
+    printf '%s\n' "$new_links" | sort -u > "$PROJECT_STATE"
+  elif [[ -f "$PROJECT_STATE" ]]; then
+    rm -f "$PROJECT_STATE"
+  fi
+
+  # Sync managed blocks in each touched git repo's info/exclude and clean up removed repos.
+  local repo_dir patterns
+  if [[ -n "$touched_repos" ]]; then
+    while IFS= read -r repo_dir; do
+      [[ -n "$repo_dir" ]] || continue
+      patterns="$(printf '%s\n' "$new_excludes" | awk -F'\t' -v d="$repo_dir" '$1 == d { print $2 }')"
+      sync_git_exclude "$repo_dir" "$patterns"
+    done <<< "$touched_repos"
+  fi
+  if [[ -f "$PROJECT_EXCLUDES_STATE" ]]; then
+    while IFS= read -r repo_dir; do
+      [[ -n "$repo_dir" ]] || continue
+      if [[ $'\n'"$touched_repos"$'\n' != *$'\n'"$repo_dir"$'\n'* ]]; then
+        sync_git_exclude "$repo_dir" ""
+      fi
+    done < "$PROJECT_EXCLUDES_STATE"
+  fi
+  if [[ -n "$touched_repos" ]]; then
+    mkdir -p "$(dirname "$PROJECT_EXCLUDES_STATE")"
+    printf '%s\n' "$touched_repos" | sort -u > "$PROJECT_EXCLUDES_STATE"
+  elif [[ -f "$PROJECT_EXCLUDES_STATE" ]]; then
+    rm -f "$PROJECT_EXCLUDES_STATE"
+  fi
+}
+
+cmd_project() {
+  if [[ $# -eq 0 ]]; then
+    project_mappings
+    return 0
+  fi
+  if [[ "${1:-}" == "--remove" ]]; then
+    shift
+    local target_proj target_src=""
+    target_proj="$(compact_home "${1:?usage: skill-locker project --remove <project> [source]}")"
+    [[ -n "${2:-}" ]] && target_src="$(compact_home "$2")"
+    if [[ -f "$PROJECTS_FILE" ]]; then
+      local tmp raw_proj raw_src norm_proj norm_src
+      tmp="$(mktemp)"
+      while IFS= read -r line; do
+        if [[ -z "$line" || "$line" == \#* ]]; then
+          printf '%s\n' "$line" >> "$tmp"
+          continue
+        fi
+        IFS=$'\t ' read -r raw_proj raw_src _ <<< "$line"
+        norm_proj="$(compact_home "$raw_proj")"
+        norm_src="$(compact_home "$raw_src")"
+        if [[ "$norm_proj" == "$target_proj" && ( -z "$target_src" || "$norm_src" == "$target_src" ) ]]; then
+          continue
+        fi
+        printf '%s\n' "$line" >> "$tmp"
+      done < "$PROJECTS_FILE"
+      mv "$tmp" "$PROJECTS_FILE"
+    fi
+    link_projects
+    return 0
+  fi
+  local proj src
+  proj="$(compact_home "${1:?usage: skill-locker project <project> <source>}")"
+  src="$(compact_home "${2:?usage: skill-locker project <project> <source>}")"
+  mkdir -p "$(dirname "$PROJECTS_FILE")"
+  local entry="${proj}"$'\t'"${src}"
+  if ! project_mappings | awk -F'[\t ]+' -v p="$proj" -v s="$src" '$1 == p && $2 == s { found=1 } END { exit !found }'; then
+    printf '%s\n' "$entry" >> "$PROJECTS_FILE"
+  fi
+  link_projects
 }
 
 # Extras are paths relative to $HOME, stored at extras/<path>. Each machine opts in
@@ -200,6 +397,10 @@ cmd_status() {
       echo "  $s"
     done
   done
+  if [[ -f "$PROJECTS_FILE" ]] && project_mappings | grep -q .; then
+    echo "Local project skill mappings ($PROJECTS_FILE):"
+    project_mappings | sed 's/^/  /'
+  fi
 }
 
 case "${1:-}" in
@@ -209,6 +410,7 @@ case "${1:-}" in
   adopt) shift; cmd_adopt "$@" ;;
   track) shift; cmd_track "$@" ;;
   use) shift; cmd_use "$@" ;;
+  project) shift; cmd_project "$@" ;;
   status) cmd_status ;;
   check) cmd_check ;;
   ignore) shift; cmd_ignore "$@" ;;
