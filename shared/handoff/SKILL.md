@@ -8,7 +8,7 @@ Move one **thread** of this conversation (the part the user names) into a new ag
 
 1. **Pin the thread.** The arguments name it. If they are missing, or match more than one thread, ask which part moves. Done when you can state the thread in one sentence and say what stays here.
 
-2. **Write the brief** to `/tmp/handoff-<slug>.md`, outside the workspace. It carries only the thread:
+2. **Write the brief** to `/tmp/handoff-<slug>.md`, outside the workspace. Start the brief with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it. It carries only the thread:
    - Goal, and the next concrete step.
    - Settled decisions with the reason for each; open questions.
    - Files, branches, commands and artifacts the thread touches. Reference specs, ADRs, issues, commits and diffs by path or URL; do not copy them.

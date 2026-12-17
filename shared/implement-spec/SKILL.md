@@ -12,6 +12,8 @@ The goal is the entire spec implemented on a single **integration branch**, with
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
+Delegate all hands-on work, including debugging, to subagents, each started with a fresh context window.
+
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
 **Implementer subagents** should be run in the background where possible for maximum concurrency.
@@ -26,7 +28,7 @@ You are the only coordinator: you launch, track and merge every subagent yoursel
 
 3. Create the integration branch with its final name: renaming the branch later closes its PR. For PR delivery, open one integration draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one) if requested or if the issue tracker closes work through PRs, marked as closing the spec and tickets.
 
-4. Use **implementer subagents** to implement each ticket, each in its own worktree on its own branch. Before each launch, check free disk (`df -h`) and load (`uptime`) on the machine it runs on; launch only when there is room for one more worktree and verify gate, and queue the ticket otherwise. Each implementer subagent:
+4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Before each launch, check free disk (`df -h`) and load (`uptime`) on the machine it runs on; launch only when there is room for one more worktree and verify gate, and queue the ticket otherwise. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
    - calls the Skill tool with `tdd` to build the ticket;
    - merges the integration branch tip into its own branch before reporting done
@@ -38,4 +40,4 @@ You are the only coordinator: you launch, track and merge every subagent yoursel
 
 7. Clean up all **implementer subagent** worktrees.
 
-8. Continue [Ship](../mathito-mode/playbooks/ship.md) on the integration branch only (reusing any draft PR), running `sol-loop` against the integration branch base and fixing findings in one **implementer subagent**. For local-only or draft-only delivery, run `sol-loop` against the integration branch base, fix findings in one **implementer subagent**, stop at the requested target, update tickets per the issue tracker, and report the integration branch.
+8. Continue [Ship](../mathito-mode/playbooks/ship.md) on the integration branch only (reusing any draft PR), running `sol-loop` against the integration branch base and fixing findings in one fresh **implementer subagent**. If a draft PR exists, rewrite its body (keeping the closing references), comment the review reports on it, and mark it ready for review. For local-only or draft-only delivery, run `sol-loop` against the integration branch base, fix findings in one fresh **implementer subagent**, stop at the requested target, update tickets per the issue tracker, and report the integration branch.

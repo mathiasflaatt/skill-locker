@@ -7,6 +7,7 @@ Most skills in this repo are copies of work by other authors. Each copy keeps it
 | Skill | Author | Source | License | Changed |
 |---|---|---|---|---|
 | `babysit-pr` | Theo Browne | [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/main/skills/babysit-pr) | MIT | yes |
+| `catch-up` | Theo Browne | [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/main/skills/catch-up) | MIT | no |
 | `codebase-design` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design) | MIT | no |
 | `diagnosing-bugs` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) | MIT | no |
 | `domain-modeling` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) | MIT | no |
@@ -20,10 +21,10 @@ Most skills in this repo are copies of work by other authors. Each copy keeps it
 | `lavish` | Kun Chen | [kunchenguid/lavish-axi](https://github.com/kunchenguid/lavish-axi/tree/main/skills/lavish) | MIT | no |
 | `leaving-pr-comments` | Theo Browne | [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/main/skills/leaving-pr-comments) | MIT | no |
 | `modernize` | Theo Browne | [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/main/skills/modernize) | MIT | yes |
+| `perfect-docs` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/in-progress/perfect-docs) | MIT | no |
 | `pr` | Matt Pocock; filing steps from `file-pr` by Theo Browne; visuals from `show-me` by Dex Horthy | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/pr), [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr) | MIT | yes |
 | `prototype` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype) | MIT | no |
 | `research` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/research) | MIT | no |
-| `resolving-merge-conflicts` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/153fc1b/skills/engineering/resolving-merge-conflicts) (since removed upstream) | MIT | no |
 | `retro` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro) | MIT | no |
 | `sol-loop` | Theo Browne; council mode from `council` by Theo Browne; spec/standards axes and smell baseline from `code-review` by Matt Pocock (`LICENSE-code-review`); lenses and report format from `ponytail-review` by Dietrich Gebert (`LICENSE-ponytail`) | [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/main/skills/sol-loop), [t3dotgg/tstack council](https://github.com/t3dotgg/tstack/tree/main/skills/council), [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review), [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail-review) | MIT | yes |
 | `takeover` | Theo Browne | [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/main/skills/takeover) | MIT | no |
@@ -46,10 +47,11 @@ Most skills in this repo are copies of work by other authors. Each copy keeps it
 | `in-your-own-words` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/in-your-own-words) | MIT | yes |
 | `interrogate` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/interrogate) | MIT | yes |
 | `maintain-formal-verification-skill` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/maintain-formal-verification-skill) | MIT | yes |
-| `sharpen` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/sharpen) | MIT | yes |
-| `statechart` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/statechart) | MIT | yes |
-| `unslop` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) | MIT | yes |
-| `why` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/why) | MIT | yes |
+| `reframe` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/reframe) | MIT | no |
+| `sharpen` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/sharpen) | MIT | no |
+| `statechart` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/statechart) | MIT | no |
+| `unslop` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) | MIT | no |
+| `why` | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/why) | MIT | no |
 | `extras/.agents/pstack/claude-code.md` (Cursor → Claude Code map for the pstack skills) | Lauren Tan | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/docs/harness/claude-code.md) | MIT | yes |
 | `grill-me` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | no |
 | `implement` | Matt Pocock | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | yes |

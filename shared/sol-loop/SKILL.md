@@ -46,8 +46,8 @@ as a blocker.
 - Extend to 5 only for security, permissions, auth, data loss, or
   state/concurrency, while a blocker or should stays open with evidence. Or
   when the user asks.
-- Stop early if a round returns only nits. Declined nits and comment,
-  doc, or format-only fixes need no new round.
+- Stop early if a round returns only nits. Declined nits, comment/doc/format-only
+  fixes, and deleting or trimming low-value tests need no new round.
 - Per round: two reviewer agents in parallel (`S` and `N`). Reviewers must not start subagents.
 - Keep a ledger: id, seat, severity, outcome, usage if returned. Never
   guess it.
@@ -95,9 +95,10 @@ what the model accepts). Elsewhere
 (Claude Code, Codex), use native subagents on the same
 models. Save each `agent_id`. Record model and effort only if exposed.
 
-Do not edit scoped files while reviewers run. Wait for each completion
-notice, then read each result once (`read_agent`). Timeout, error, or no
-reply is not approval. On a failed seat: cancel, verify stop, restart that
+Do not edit scoped files while reviewers run. Verify each seat's findings against
+the code as results arrive, while holding edits until both seats finish. Wait for
+each completion notice, then read each result once (`read_agent`). Timeout, error,
+or no reply is not approval. On a failed seat: cancel, verify stop, restart that
 seat with the ledger.
 
 Brief (use `<id>` = `S` for Sol, `N` for Neon):
@@ -112,8 +113,11 @@ See: git diff <base> [-- <paths>]; git status --short (read untracked).
 Read the code the diff touches: callers of every changed function, the
 functions it calls, the tests. Apply every lens in the rubric. Keep spec
 and standards findings apart from the rest.
-Hold to the smallest change. Flag code, tests, or guards the intent does
-not need. Other paths, rare cases, small perf, extra compat: nits.
+Hold to the smallest change. Flag unneeded code, guards, or low-value/redundant
+tests the intent does not need (say whether to delete, trim, or fold). Do not ask
+for permanent tests on rare cases, UI polish, or nits; ask for a test only when
+you name the realistic future regression and why existing checks miss it. Other
+paths, rare cases, small perf, extra compat: nits.
 blocker = intended case wrong. should = real bug callers will hit, in
 intent. nit = rest.
 Reply:
@@ -127,20 +131,23 @@ VERDICT: APPROVE or CHANGES
 
 Drop any finding with no concrete case before it reaches the ledger. Merge
 duplicates across seats under the first id and note the other. Then check
-each finding and severity yourself. Another path, rare case, or small cost
-is a nit, whatever label it came with. When seats disagree, decide with
-evidence.
+each finding and severity yourself. Another path, rare case, small cost, or a
+bare "add a test" ask that does not clear the repo's testing bar is a nit,
+whatever label it came with. When seats disagree, decide with evidence.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
-  helper, or option. Fix the case that happened. Add one focused test
-  that fails without the fix, if intent needs it.
+  helper, or option. Fix the case that happened and prove the fix (repro,
+  throwaway test, or runtime check). Commit a permanent test only if it clears
+  the repo's testing bar; delete throwaway repro tests after verifying. Never
+  add tests or helpers solely to satisfy optional nits.
 - Disagree: say why, with evidence (file:line, test, output).
 - Out of scope or nit: decline in one line. List as follow-up.
 
 Update the ledger. Re-run checks and `git diff --shortstat <base>`. When
 the same check fails twice after fixes, run the Fable review from the
-`mathito-mode` skill ("Two red runs") before a third fix. If
-review grew the diff, cut first. Do not agree just to end the loop.
+`mathito-mode` skill ("Two red runs") before a third fix. If review fixes
+start growing the diff meaningfully, stop immediately and check with the user
+before doing more. Do not agree just to end the loop.
 
 ## 4. Next round
 

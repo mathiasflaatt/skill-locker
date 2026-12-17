@@ -25,6 +25,7 @@ breadth-first
 code-first
 comp-first
 editorial
+learning-graph
 model-invoked
 modern-minimal
 no-ops

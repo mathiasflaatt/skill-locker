@@ -37,7 +37,9 @@ Pick the skills that match the stack in front of you. Load only what the task to
 | Structure only | `playbooks/refactoring.md`: **improve-codebase-architecture**, **fix-architecture-issues** |
 | Backlog refinement, Jira grooming, sprint readiness | `playbooks/backlog-refinement.md`: **jira** |
 | "How / why does X work" | `playbooks/investigation.md`: **how**, **why**, **research** |
-| Domain words, ADRs, glossary | **domain-modeling** |
+| Domain words, ADRs, glossary | **domain-modeling**, **reframe** |
+| Documentation site structure or audit | **perfect-docs** |
+| Eval or blinded skill/prompt comparison | `playbooks/eval.md` |
 | UI | **frontend-design**, or the `designer` agent; check it in the built-in browser or the iOS Simulator |
 | .NET Aspire | the `aspire*` skills; at most 2 agents run the Aspire stack at once (AGENTS.md) |
 | Azure, Entra | the `azure-*` and `entra-*` skills; **discover-azure-skills** when unsure which |
@@ -45,10 +47,9 @@ Pick the skills that match the stack in front of you. Load only what the task to
 | Python, Rust | **python-patterns** / **python-testing**, **rust-patterns** / **rust-testing** |
 | MCP server | **mcp-server-patterns** |
 | Steps only a human can do | **wizard** |
-| Merge or rebase conflict | **resolving-merge-conflicts** |
 | Ship a change | `playbooks/ship.md` (also "full stop" / "full send"): **sol-loop**, **pr**, **babysit-pr**; full stop unless the user said full send |
 | Skill or agent file | `playbooks/authoring-a-skill.md`: **writing-for-agents**, **skill-locker** |
-| Stop, resume, hand over | `playbooks/pause-safely.md`, `playbooks/session-pickup.md`, **handoff** |
+| Stop, resume, catch up, hand over | `playbooks/pause-safely.md`, `playbooks/session-pickup.md`, **catch-up**, **handoff** |
 
 ## Principles
 

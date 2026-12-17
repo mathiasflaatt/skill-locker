@@ -18,7 +18,7 @@ Before filing, check whether a PR for this branch already exists. Review the dif
 - ❌ `perf(server): negotiate permessage-deflate on the websocket`
 - ✅ `perf(server): cut websocket frame size by 70%+ with gzipping`
 
-**Body.** Use the template below. If the repo has a PR template (`.github/pull_request_template.md`), its sections win; fill them in the style below. End the body with the public model name and harness that made the change, for example `Created with <model> in <harness>.`, and include subagent models that wrote part of it. If the model is unknown, name only the harness.
+**Body.** Use the template below. If the repo has a PR template (`.github/pull_request_template.md`), its sections win; fill them in the style below. End the body with the model name and harness that made the change, for example `Created with <model> in <harness>.`, and include subagent models that wrote part of it. Use the human-readable model name reported by the harness, runtime info, or model catalog rather than a raw slug. Treat models reported by the harness as public by default; never omit or replace a known model name because it is newer than your training cutoff or unfamiliar. Use the harness name alone only when the harness does not expose a model identity, and never substitute another model's name.
 
 **Before you submit,** check the title, body, quotes and attachments for secrets and private details.
 
@@ -182,7 +182,7 @@ Concrete evidence that the change works. Show a before and after.
 
 Screenshots are S-tier when the change is visual. Attach them with `gh pr create --attach './after.png#alt'` (or `gh pr edit <n> --attach` on an open PR); [media.md](media.md) has placement in the body, video, checks and the fallback. An image is in the PR only when the body shows a `user-attachments/assets/` URL. Put before and after side by side.
 
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
+Execution-based evidence is A-tier. Test results, console output, repro command output, or temporary test runs before cleanup. When no permanent test cleared the repo's testing bar, write `Tests kept: none` and show the proof instead.
 
 ### Merge Danger
 
