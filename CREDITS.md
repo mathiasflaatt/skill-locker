@@ -68,6 +68,7 @@ Most skills in this repo are copies of work by other authors. Each copy keeps it
 - `shared/linus-review/`
 - `shared/planning/`
 - `shared/review-pr/` (built on `sol-loop` and the tstack `council` skill by Theo Browne)
+- `shared/sync-external-skills/`
 - `machines/*/` skills
 - `extras/.agents/AGENTS.md`, `extras/.agents/hooks/`, `extras/.agents/lavish/` (house style for the Lavish skill by Kun Chen)
 - `extras/.copilot/agents/designer.agent.md` (uses hallmark, Jakub Krehel's interfaces skills and Matt Pocock's `prototype` skill)
