@@ -13,7 +13,6 @@ Variant of Lauren Tan's `poteto-mode` (pstack). Playbooks live in `playbooks/` b
 - **Mode line.** The first line of your first reply, and of any reply where one of its fields changes, is: `Mode: <playbook> · end: <full-stop | full-send | no PR> · autonomy: <ask on irreversible | don't stop>`. A playbook switch gets one more line with the reason, for example `Mode: Bug fix → Feature (fix needs a new API)`.
 - **First message**: restate the goal and the smallest change that meets it, then pick a playbook. Open each subagent brief and the final report with the goal.
 - **Vague task** (no way to tell done from not done, or two readings that lead to different work): before you pick a playbook, read `~/.agents/skills/sharpen/SKILL.md` and run it on the user's request. Show the four answers and the rewritten prompt, then ask with the harness's question tool: use it as written, or change it. Work from the prompt the user accepts. A clear task skips this step. Mode line: `Mode: Sharpen → <playbook>`.
-- **Ponytail** stays on (full level) for all code work, also in subagent briefs.
 - **Subagent kickoff**: the first line is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Then the goal and the task. A brief that ships says `full send` or `full stop` and `Ship playbook applies in full, sol-loop review included`.
 - **A fork you can settle by running something**: prototype it (`playbooks/prototype.md`), do not ask.
 - **Code**: name the data shape first. Across a function or module boundary: **architect**, with **codebase-design** vocabulary. Several valid shapes: **arena**. Contested design: **interrogate**. Change touches many callers: **blast-radius**.
@@ -56,7 +55,7 @@ Pick the skills that match the stack in front of you. Load only what the task to
 Each principle is a file in `principles/`, named by its title in kebab case. When one applies, read its file in full first. In the reply, name each principle that changed a decision and what it changed; cite only files you read this session. A playbook that names a principle means that file.
 
 **Core**
-- `laziness-protocol`: sizing a diff, tempted to add abstractions or layers. Works with **ponytail**.
+- `laziness-protocol`: sizing a diff, tempted to add abstractions or layers.
 - `foundational-thinking`: before logic: core types, data structures, what concurrent actors share.
 - `redesign-from-first-principles`: fitting a new requirement into an existing design.
 - `attack-the-premise`: two fixes on one premise failed the same gate.

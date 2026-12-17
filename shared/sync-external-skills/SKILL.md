@@ -25,7 +25,7 @@ Run `scripts/audit-external-skills.py` from this skill's folder. Pass `--filter 
 
 ```bash
 python3 ~/.agents/skills/sync-external-skills/scripts/audit-external-skills.py \
-  --filter ponytail --filter mattpocock --filter tstack --filter cursor/plugins
+  --filter mattpocock --filter tstack --filter cursor/plugins
 ```
 
 The script caches blobless clones under `$TMPDIR/skill-locker-upstream/` and prints three lists: differing skills (`U#`), skills removed upstream (`R#`), and uninstalled upstream skills (`N#`).

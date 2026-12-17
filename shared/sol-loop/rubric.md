@@ -30,7 +30,7 @@ Order of importance: correct, safe, holds under load, tested, fast, lean.
    - split: one function doing unrelated jobs. Split by job, never by line
      count.
 
-A `shortcut:` (or older `ponytail:`) comment that names its limit is a
+A `shortcut:` comment that names its limit is a
 decision, not a finding, unless the expected load already crosses it.
 
 ## Evidence

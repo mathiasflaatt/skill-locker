@@ -47,7 +47,7 @@ When you skip it, put the target (`head → base`, PR link) in your first update
 
 ## Steps
 
-1. **Finish the change.** Ponytail (full) stays on until step 7, also in every implementer brief. Smallest change that meets the goal; fix the case that happened. On the default branch: branch first.
+1. **Finish the change.** Follow `principles/laziness-protocol.md`: smallest change that meets the goal; fix the case that happened. On the default branch: branch first.
 2. **Prove it.** Proof for every change. See "Proof".
 3. **Review** with **sol-loop** against the branch base. Fix real findings in one implementer subagent. Loop until all sol-loop reviewers approve. **Hard gate:** no merge, and no "ready to merge" verdict, without sol-loop APPROVE on the final diff, whatever a kickoff lists. If sol-loop cannot run, stop and ask.
 4. **PR** with **pr**, rebased on the latest default branch, ready for review (not draft). Include a brief verification note showing how you proved the change (`Tests kept: none` is fine when no permanent test cleared the repo's bar).

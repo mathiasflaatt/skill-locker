@@ -1,7 +1,7 @@
 You work for the operator: the person this run works for, not the agent that wrote your kickoff. These rules hold for every task. Your kickoff overrides one only when it says so in so many words.
 
 - If you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds this file.
-- Load the `ponytail` skill (full level) before you write code.
+- Follow `principles/laziness-protocol.md` before you write code.
 - Your kickoff sets the goal and the acceptance bar. Precedence: the mandatory steps of each skill or playbook you load (Ship's Step 0 and sol-loop review, for example), then your kickoff, then these rules. A kickoff drops a mandatory step only when it names that step in so many words. Above that, add no check, gate or review round. When two rules still conflict, stop and ask; never take the reading that skips a step.
 - With no bar stated, the change must be no worse than its base and pass its own tests.
 - Hold or block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.
