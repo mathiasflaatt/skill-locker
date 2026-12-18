@@ -10,12 +10,12 @@ Otherwise size the scope, then ask the user to pick the route as the first `.que
 
 | Route | Scope | Output |
 |---|---|---|
-| **grill-with-docs** | An idea or design still loose. The user's thinking needs a stress test before anything is written. | Settled decisions, glossary terms, ADRs |
-| **to-spec** | One PR's worth, already discussed. | One spec on the issue tracker |
-| **Multi-PR plan** (section 3) | Several PRs or phases, one session can hold it. | A plan page with PRs, dependencies, verification |
-| **wayfinder** | Bigger than one session, wrapped in fog. | A map of decision tickets on the issue tracker |
+| `grill-with-docs` (`~/.agents/skills/grill-with-docs/SKILL.md`) | An idea or design still loose. The user's thinking needs a stress test before anything is written. | Settled decisions, glossary terms, ADRs |
+| `to-spec` (`~/.agents/skills/to-spec/SKILL.md`) | One PR's worth, already discussed. | One spec on the issue tracker |
+| Multi-PR plan (section 3) | Several PRs or phases, one session can hold it. | A plan page with PRs, dependencies, verification |
+| `wayfinder` (`~/.agents/skills/wayfinder/SKILL.md`) | Bigger than one session, wrapped in fog. | A map of decision tickets on the issue tracker |
 
-Routes chain: a loose idea runs grill-with-docs first, then the route its result fits. Put the chosen route in the mode line: `Mode: Plan (grill-with-docs → to-spec)`.
+Load each route skill by reading its `~/.agents/skills/<name>/SKILL.md` file directly (these skills set `disable-model-invocation: true`, so the Skill tool hides or refuses them). Routes chain: a loose idea runs grill-with-docs first, then the route its result fits. Put the chosen route in the mode line: `Mode: Plan (grill-with-docs → to-spec)`.
 
 ## 2. Rules for every route
 
@@ -35,6 +35,6 @@ Routes chain: a loose idea runs grill-with-docs first, then the route its result
 1. Open with what changes, the PR ids in landing order, and the dependency graph: which PRs branch from trunk, which wait for which, and the files each may touch.
 2. One section per PR. One PR is one change with its own evidence (`sequence-verifiable-units`). Each has a checkbox list for what it depends on, the files it edits, the one change it builds, the result you see, and its verification.
 3. Tests alone are not verification. A PR is verified when its unit, live and (for perf work) perf boxes are all checked. A live box drives the real surface with a scenario and a pass predicate. A perf box names the metric, the probe, the trunk baseline measured first, and the number that fails.
-4. After approval: **to-tickets** for the PRs, or **implement-spec** to build them.
+4. After approval: read `~/.agents/skills/to-tickets/SKILL.md` for the PRs, or `~/.agents/skills/implement-spec/SKILL.md` to build them.
 
 **Reply:** the route, the page URL, what was published or approved, what stays unproven.

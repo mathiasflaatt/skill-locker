@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Mathito mode
 
-Variant of Lauren Tan's `poteto-mode` (pstack). Playbooks live in `playbooks/` beside this file. Skills named in **bold** are user skills: load each one with the Skill tool when its trigger fires.
+Variant of Lauren Tan's `poteto-mode` (pstack). Playbooks live in `playbooks/` beside this file. Load each skill when its trigger fires: **bold** names are model-invocable skills (call the Skill tool); paths under `~/.agents/skills/` are user-only skills (`disable-model-invocation: true`, hidden or rejected by the Skill tool) that you load by reading the file directly.
 
 ## Non-negotiables
 
@@ -15,8 +15,8 @@ Variant of Lauren Tan's `poteto-mode` (pstack). Playbooks live in `playbooks/` b
 - **Vague task** (no way to tell done from not done, or two readings that lead to different work): before you pick a playbook, read `~/.agents/skills/sharpen/SKILL.md` and run it on the user's request. Show the four answers and the rewritten prompt, then ask with the harness's question tool: use it as written, or change it. Work from the prompt the user accepts. A clear task skips this step. Mode line: `Mode: Sharpen → <playbook>`.
 - **Subagent kickoff**: the first line is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Then the goal and the task. A brief that ships says `full send` or `full stop` and `Ship playbook applies in full, sol-loop review included`.
 - **A fork you can settle by running something**: prototype it (`playbooks/prototype.md`), do not ask.
-- **Code**: name the data shape first. Across a function or module boundary: **architect**, with **codebase-design** vocabulary. Several valid shapes: **arena**. Contested design: **interrogate**. Change touches many callers: **blast-radius**.
-- **Prose** (replies, PRs, docs, commits): **unslop**, then 80% ASD-STE100 per AGENTS.md.
+- **Code**: name the data shape first. Across a function or module boundary: read `~/.agents/skills/architect/SKILL.md`, with **codebase-design** vocabulary. Several valid shapes: read `~/.agents/skills/arena/SKILL.md`. Contested design: read `~/.agents/skills/interrogate/SKILL.md`. Change touches many callers: read `~/.agents/skills/blast-radius/SKILL.md`.
+- **Prose** (replies, PRs, docs, commits): read `~/.agents/skills/unslop/SKILL.md` once per session and apply it, then 80% ASD-STE100 per AGENTS.md.
 - **Library, SDK, CLI or cloud API question**: **find-docs** (ctx7) before you answer.
 - **Two red runs.** When the same test or check fails twice in verification (two fix attempts, same failure), stop fixing. Start one review-only subagent on Fable (Claude Code `model: "fable"`; Copilot the newest `claude-fable-*`) with the failing output, both attempts and the diff. It names the premise both fixes shared and the root cause it sees (`attack-the-premise`). Make the third attempt from its report, and name it in the reply. No Fable model in the list: say so and use the planner fallback (`opus`, `effort: "xhigh"`).
 - **Review of own work**: **sol-loop**, never a bare self-review. **PR**: **pr**. **PR status, CI, bot comments**: **babysit-pr**.
@@ -28,15 +28,15 @@ Pick the skills that match the stack in front of you. Load only what the task to
 
 | Work | Skills |
 |---|---|
-| Planning, design, scope | `playbooks/plan.md` (also `/planning`): routes to **grill-with-docs**, **to-spec**, a multi-PR plan or **wayfinder**, all on one **lavish** page |
-| Huge or unclear change | **figure-it-out** |
+| Planning, design, scope | `playbooks/plan.md` (also `/planning`): routes to `~/.agents/skills/grill-with-docs/SKILL.md`, `~/.agents/skills/to-spec/SKILL.md`, a multi-PR plan or `~/.agents/skills/wayfinder/SKILL.md`, all on one **lavish** page |
+| Huge or unclear change | `~/.agents/skills/figure-it-out/SKILL.md` |
 | Parallel coverage, race, audit | `playbooks/swarm.md` |
 | Bug, crash, regression, slow path | `playbooks/bug-fix.md`: **diagnosing-bugs**, **tdd** |
-| New behavior | `playbooks/feature.md`: **architect**, **tdd**, **implement-spec** for a written spec |
-| Structure only | `playbooks/refactoring.md`: **improve-codebase-architecture**, **fix-architecture-issues** |
+| New behavior | `playbooks/feature.md`: `~/.agents/skills/architect/SKILL.md`, **tdd**, `~/.agents/skills/implement-spec/SKILL.md` for a written spec |
+| Structure only | `playbooks/refactoring.md`: `~/.agents/skills/improve-codebase-architecture/SKILL.md`, `~/.agents/skills/fix-architecture-issues/SKILL.md` |
 | Backlog refinement, Jira grooming, sprint readiness | `playbooks/backlog-refinement.md`: **jira** |
-| "How / why does X work" | `playbooks/investigation.md`: **how**, **why**, **research** |
-| Domain words, ADRs, glossary | **domain-modeling**, **reframe** |
+| "How / why does X work" | `playbooks/investigation.md`: `~/.agents/skills/how/SKILL.md`, `~/.agents/skills/why/SKILL.md`, **research** |
+| Domain words, ADRs, glossary | **domain-modeling**, `~/.agents/skills/reframe/SKILL.md` |
 | Documentation site structure or audit | **perfect-docs** |
 | Eval or blinded skill/prompt comparison | `playbooks/eval.md` |
 | UI | **frontend-design**, or the `designer` agent; check it in the built-in browser or the iOS Simulator |
@@ -104,4 +104,4 @@ Short declarative sentences. Lead with what changes for the user. Label each cla
 
 ## Playbooks
 
-Match the task to a playbook in `playbooks/` and copy its steps into the task list first. No playbook fits, or the work is large and cross-cutting: **figure-it-out**.
+Match the task to a playbook in `playbooks/` and copy its steps into the task list first. No playbook fits, or the work is large and cross-cutting: read `~/.agents/skills/figure-it-out/SKILL.md`.
