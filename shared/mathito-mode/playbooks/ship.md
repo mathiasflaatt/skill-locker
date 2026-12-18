@@ -49,7 +49,7 @@ When you skip it, put the target (`head → base`, PR link) in your first update
 
 1. **Finish the change.** Follow `principles/laziness-protocol.md`: smallest change that meets the goal; fix the case that happened. On the default branch: branch first.
 2. **Prove it.** Proof for every change. See "Proof".
-3. **Review** with **sol-loop** against the branch base. Fix real findings in one implementer subagent. Loop until all sol-loop reviewers approve. **Hard gate:** no merge, and no "ready to merge" verdict, without sol-loop APPROVE on the final diff, whatever a kickoff lists. If sol-loop cannot run, stop and ask.
+3. **Review** with **sol-loop** against the branch base. Fix real findings in one implementer subagent. Loop until Sol approves. **Hard gate:** no merge, and no "ready to merge" verdict, without sol-loop APPROVE on the final diff, whatever a kickoff lists. If sol-loop cannot run, stop and ask.
 4. **PR** with **pr**, rebased on the latest default branch, ready for review (not draft). Include a brief verification note showing how you proved the change (`Tests kept: none` is fine when no permanent test cleared the repo's bar).
 5. **Babysit** with **babysit-pr**: use `watch_pull_request` in T3 Code, or `pr-wait` outside T3 Code. Fix real findings and CI failures, and prove each fix before you push it. A mathito-mode worker skips this step only; steps 3 and 6 still run.
 6. **Gate.** Check the merge gate on the latest commit. Proof and review must cover the final diff; recheck behavior changes and real conflict fixes first. Fetch the base and read the live PR: head, base, checks, reviews, mergeability; open, not draft or `WIP:`, not set to merge without the user. If someone else merged it, report that.
@@ -83,7 +83,7 @@ No way to prove a change means no full confidence: ask the user.
 All true on the latest commit:
 
 - Proof covers every change in the diff.
-- The sol-loop reviewers (Sol and Neon) approved the final diff in step 3.
+- The sol-loop reviewer (Sol) approved the final diff in step 3.
 - Required checks are green.
 - Review bots have finished, and each finding is fixed or dismissed with a written reason. Automated "needs human review" requests can be ignored when you have high confidence.
 - No human review still requests changes.

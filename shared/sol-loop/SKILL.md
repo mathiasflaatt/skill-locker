@@ -1,16 +1,15 @@
 ---
 name: sol-loop
-description: 'Review a change in a loop until approved, running two whole-diff reviewers in parallel: GPT 6.2 Sol alongside Gemini 4 Neon. Use when the user says "sol loop", asks to review and fix their own branch, PR, or work in progress, or asks for a review report on local changes. For feedback on a PR without fixing it, use review-pr.'
+description: 'Review a change in a loop until approved, with one GPT 6.2 Sol reviewer. Use when the user says "sol loop", asks to review and fix their own branch, PR, or work in progress, or asks for a review report on local changes. For feedback on a PR without fixing it, use review-pr.'
 ---
 
 # sol-loop
 
-Review a change in rounds and fix between rounds, until both reviewers
-approve. Each round runs two whole-diff seats in parallel: **Sol**
-alongside **Neon**.
-These are the only reviewers.
+Review a change in rounds and fix between rounds, until the reviewer
+approves. Each round runs one whole-diff seat: **Sol**. It is the only
+reviewer.
 
-Make the smallest changes that satisfy the reviewers. Fight scope creep,
+Make the smallest changes that satisfy the reviewer. Fight scope creep,
 and push back with evidence.
 
 ## Modes
@@ -24,20 +23,18 @@ A **one-way door** is a change that is hard to undo after it ships: a
 schema or migration, deleting or rewriting stored data, auth, RLS or tenant
 isolation, a public API contract or wire format that others read, or
 infrastructure state (Terraform). A one-way door extends the budget (see
-Budget) and tells the seats where to look hardest.
+Budget) and tells the seat where to look hardest.
 
 Report mode runs steps 1–2 once, fixes nothing, and replies in the report
 format of `rubric.md`.
 
-Seats and models (two per round, run in parallel):
+Seat and model (one per round):
 
 - **Sol** (seat id `S`, `gpt-6.2-sol`, matching parent agent effort):
   whole-diff seat for every diff, UI included.
-- **Neon** (seat id `N`, `gemini-4-neon`, matching parent agent effort):
-  second whole-diff seat, in parallel with Sol.
 
-Use these exact model ids. If Sol or Neon is missing, stop and report it
-as a blocker.
+Use this exact model id. If Sol is missing, stop and report it as a
+blocker.
 
 ## Budget
 
@@ -48,8 +45,8 @@ as a blocker.
   when the user asks.
 - Stop early if a round returns only nits. Declined nits, comment/doc/format-only
   fixes, and deleting or trimming low-value tests need no new round.
-- Per round: two reviewer agents in parallel (`S` and `N`). Reviewers must not start subagents.
-- Keep a ledger: id, seat, severity, outcome, usage if returned. Never
+- Per round: one reviewer agent (`S`). The reviewer must not start subagents.
+- Keep a ledger: id, severity, outcome, usage if returned. Never
   guess it.
 
 ## 1. Scope
@@ -71,7 +68,7 @@ Use one diff command all rounds. State intent and out-of-scope in 1-2
 sentences.
 
 Except in report mode, fix known issues before round 1: open PR comments
-and failing checks. Reviewers get the current implementation. Run covering
+and failing checks. The reviewer gets the current implementation. Run covering
 checks; note missing or pre-failing checks in the brief.
 
 Gather for the brief:
@@ -85,23 +82,21 @@ Gather for the brief:
   one script run or many users at once.
 - **Mode:** default or report, from the table above.
 
-## 2. Start reviewers
+## 2. Start the reviewer
 
-Start both seats (`S` and `N`) in one response with the `task` tool:
-`agent_type: "code-review"`, `mode: "background"`, `model` set per seat.
-Match the parent agent's reasoning effort (omit
-`reasoning_effort` to inherit it, or pass the parent's effort capped at
-what the model accepts). Elsewhere
-(Claude Code, Codex), use native subagents on the same
-models. Save each `agent_id`. Record model and effort only if exposed.
+Start the Sol seat (`S`) with the `task` tool: `agent_type: "code-review"`,
+`mode: "background"`, `model: "gpt-6.2-sol"`. Match the parent agent's
+reasoning effort (omit `reasoning_effort` to inherit it, or pass the
+parent's effort capped at what the model accepts). Elsewhere (Claude Code,
+Codex), use a native subagent on the same model. Save the `agent_id`.
+Record model and effort only if exposed.
 
-Do not edit scoped files while reviewers run. Verify each seat's findings against
-the code as results arrive, while holding edits until both seats finish. Wait for
-each completion notice, then read each result once (`read_agent`). Timeout, error,
-or no reply is not approval. On a failed seat: cancel, verify stop, restart that
-seat with the ledger.
+Do not edit scoped files while the reviewer runs. Wait for the completion
+notice, then read the result once (`read_agent`). Timeout, error, or no
+reply is not approval. On a failed seat: cancel, verify stop, restart it
+with the ledger.
 
-Brief (use `<id>` = `S` for Sol, `N` for Neon):
+Brief:
 
 ```
 Review only. Do not edit, commit, push, comment on PRs, or start subagents.
@@ -122,18 +117,17 @@ blocker = intended case wrong. should = real bug callers will hit, in
 intent. nit = rest.
 Reply:
 VERDICT: APPROVE or CHANGES
-<id>1 [blocker|should|nit] [spec|standards|bug|risk|scale|test|speed|lean]
+S1 [blocker|should|nit] [spec|standards|bug|risk|scale|test|speed|lean]
   <file>:<line> <claim>. Case: <input or situation -> wrong result>.
   Fix: <suggestion>
 ```
 
 ## 3. Answer findings
 
-Drop any finding with no concrete case before it reaches the ledger. Merge
-duplicates across seats under the first id and note the other. Then check
-each finding and severity yourself. Another path, rare case, small cost, or a
-bare "add a test" ask that does not clear the repo's testing bar is a nit,
-whatever label it came with. When seats disagree, decide with evidence.
+Drop any finding with no concrete case before it reaches the ledger. Then
+check each finding and severity yourself. Another path, rare case, small
+cost, or a bare "add a test" ask that does not clear the repo's testing
+bar is a nit, whatever label it came with.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
   helper, or option. Fix the case that happened and prove the fix (repro,
@@ -154,17 +148,15 @@ before doing more. Do not agree just to end the loop.
 Start one only if budget remains and a blocker or should is open, behavior
 code changed, or approval does not cover the current behavior diff.
 
-Follow up each saved agent ID (`write_agent` in Copilot CLI), or start
-fresh ones on the same models, in parallel. Re-run both seats whenever
-behavior code changed; if only disputed items remain with no code change,
-follow up only the seat(s) with open items. Send the brief, the ledger
-(`fixed:` / `disagree:` / `declined:` + evidence), the same base diff, and
-the change since last round. Ask for open ids and changed code only, with
-each old id marked `resolved` or `still open: <reason>`.
+Follow up the saved agent ID (`write_agent` in Copilot CLI), or start a
+fresh one on the same model. Send the brief, the ledger (`fixed:` /
+`disagree:` / `declined:` + evidence), the same base diff, and the change
+since last round. Ask for open ids and changed code only, with each old id
+marked `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
 
-Agreed: both seats say APPROVE on the current behavior diff, no
+Agreed: the seat says APPROVE on the current behavior diff, no
 blocker or should is open, and you have no concern of your own. Stuck: an
 item stays disputed after two replies, or budget ends. Show both sides in
 2-3 lines each. The user decides. Budget end is not approval.
@@ -173,10 +165,10 @@ Do not push during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR. If you push to a PR, add above the model
 blurb in the PR description (never as a comment):
 
-`Reviewed with sol-loop: <N> rounds with <models>. Verdict: approved`. Add
+`Reviewed with sol-loop: <N> rounds with <model>. Verdict: approved`. Add
 `on <effort>` only if verified.
 
-Report to the user: mode, rounds, models, what review changed, diff size
+Report to the user: mode, rounds, model, what review changed, diff size
 before/after, fixed and declined findings with reasons, usage if exposed
 (else say not), pushed or not. In report mode, use the report format in
 `rubric.md`.
